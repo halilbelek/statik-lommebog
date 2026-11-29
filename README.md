@@ -2,7 +2,11 @@
 
 Hurtige statiske overslag efter Eurocodes med danske nationale annekser (DK NA). Den er lavet til fagledere, der skal give yngre ingeniører en opgave med forudsætninger, et profil eller tværsnit at regne på og et forventet resultat.
 
-Åbn `index.html` i en browser, eller brug GitHub Pages-linket. Appen virker på telefon og PC uden installation.
+Åbn https://halilbelek.github.io/statik-lommebog/ i en browser.
+
+**Installér som program på PC:** Åbn linket i Edge eller Chrome, og klik på installer-ikonet i adresselinjen (eller vælg menu → Apps → Installer dette websted som en app). Appen får eget vindue og ikon i startmenuen og virker også uden internet. Når du har net, henter den selv den nyeste version.
+
+**Telefon:** Åbn linket og vælg "Føj til hjemmeskærm".
 
 ## Moduler
 | Materiale | Elementer |
