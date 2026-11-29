@@ -1,0 +1,84 @@
+// ===== MODULDEFINITIONER: felter, beregning, find, opgave =====
+const katOpts = KAT.map(k => [k.id, k.navn + (k.q ? ' – ' + f(k.q) + ' kN/m²' : '')]);
+const trOpts = Object.keys(TRAE).map(k => [k, k]);
+const betOpts = Object.keys(FCK).map(k => [k, k]);
+const N = (n, l, v, u = '', step = 'any') => ({ t: 'num', n, l, v, u, step });
+const S = (n, l, opts, v) => ({ t: 'sel', n, l, opts: opts.map(o => (Array.isArray(o) ? o : [o, o])), v });
+const C = (n, l, v = false) => ({ t: 'chk', n, l, v });
+const H = l => ({ t: 'grp', l });
+const W = (fn, felter) => felter.map(x => ({ ...x, when: fn }));
+
+const LAST_LINJE = [H('Laster'), N('opl', 'Oplandsbredde', 3, 'm'), N('g', 'Egenlast g_k', 3.5, 'kN/m²'), N('gLin', 'Ekstra linjelast g_k', 0, 'kN/m'), S('kat', 'Nyttelast', katOpts, 'B'), N('s', 'Sne s', 0, 'kN/m²')];
+const LAST_OPL = (gE, gT) => [H('Normalkraft'), C('fraOpland', 'Beregn fra opland og etager', true),
+  ...W(i => i.fraOpland, [N('Aopl', 'Oplandsareal', 30, 'm²'), N('etager', 'Etager over', 4, ''), N('g', 'Egenlast pr. etage', gE, 'kN/m²'), N('gTag', 'Egenlast tag', gT, 'kN/m²'), S('kat', 'Nyttelast', katOpts, 'B'), N('s', 'Sne s', 0.8, 'kN/m²')]),
+  ...W(i => !i.fraOpland, [N('N', 'N_Ed regningsmæssig', 800, 'kN')])];
+const PROFIL = def => [H('Profil'), S('serie', 'Serie', ['IPE', 'HEA', 'HEB'], def[0]), { t: 'prof', n: 'prof', l: 'Størrelse', v: def[1] }, S('kval', 'Stålkvalitet', ['S235', 'S275', 'S355'], 'S355')];
+
+function stalWrap(r, inp) {
+  r.what = `${r.p.navn} ${inp.kval}, klasse ${r.kl}`;
+  const p = r.p;
+  r.mel = (r.mel || []).concat([['f_y (t_f ' + f(p.tf) + ' mm)', r.fy + ' MPa'], ['A', f(p.A / 100) + ' cm²'], ['I_y / I_z', f(p.Iy / 1e4, 0) + ' / ' + f(p.Iz / 1e4, 0) + ' cm⁴'], ['W_pl,y / W_el,y', f(p.Wpl / 1e3, 0) + ' / ' + f(p.Wel / 1e3, 0) + ' cm³'], ['I_t / I_w', f(p.It / 1e4) + ' cm⁴ / ' + f(p.Iw / 1e9) + '·10³ cm⁶'], ['Egenvægt', f(p.m) + ' kg/m']]);
+  return r;
+}
+const findProf = calc => inp => { for (let i = 0; i < NAVN[inp.serie].length; i++) if (calc({ ...inp, prof: i }).u <= 1) return { prof: i }; return null; };
+const findStep = (n, start, step, max) => calc => inp => { for (let v = start; v <= max + 1e-9; v += step) if (calc({ ...inp, [n]: +v.toFixed(3) }).u <= 1) return { [n]: +v.toFixed(3) }; return null; };
+
+const MODS = {
+  'stal-bjaelke': { mat: 'Stål', navn: 'Bjælke', titel: 'stålbjælke, simpelt understøttet',
+    felter: [...PROFIL(['IPE', 10]), H('Geometri'), N('L', 'Spænd L', 6, 'm'), C('tag', 'Tagbjælke (nedbøjning L/200, ellers L/400)'), ...LAST_LINJE,
+      H('Kipning'), C('fastholdt', 'Trykflangen er fastholdt', true), ...W(i => !i.fastholdt, [N('Lk', 'Afstand mellem sidestøtter (0 = L)', 0, 'm'), C('overflange', 'Last på overflange', true)])],
+    calc: i => { const r = bjaelke(i, snit(i.serie, i.prof)); r.mel = [['Styrende', r.komb.navn], ['q_Ed', f(r.qd, 2) + ' kN/m'], ['M_Ed / V_Ed', f(r.M) + ' kNm / ' + f(r.V) + ' kN']]; return stalWrap(r, i); },
+    find: 'prof', eftervis: 'bøjning, forskydning, kipning/fastholdelse, nedbøjning, vederlag og endesamlinger', norm: 'DS/EN 1993-1-1 DK NA' },
+  'stal-soejle': { mat: 'Stål', navn: 'Søjle', titel: 'stålsøjle, centralt belastet',
+    felter: [...PROFIL(['HEB', 5]), H('Længder'), N('L', 'Søjlehøjde', 3.5, 'm'), N('Ly', 'Knæklængde om y', 3.5, 'm'), N('Lz', 'Knæklængde om z', 3.5, 'm'), ...LAST_OPL(5, 4)],
+    calc: i => { const r = soejle(i, snit(i.serie, i.prof)); r.mel = [['N_Ed', f(r.N) + ' kN'], ['Grundlag', r.forklaring]]; return stalWrap(r, i); },
+    find: 'prof', eftervis: 'søjlevirkning om begge akser, excentricitet fra tilslutninger, fodplade og fundament', norm: 'DS/EN 1993-1-1 DK NA' },
+  'stal-bolte': { mat: 'Stål', navn: 'Bolte', titel: 'boltesamling',
+    felter: [H('Bolte'), S('str', 'Størrelse', Object.keys(BOLT), 'M20'), S('kl', 'Styrkeklasse', Object.keys(BKL), '8.8'), N('n', 'Antal bolte', 4, '', 1), S('snit', 'Snit pr. bolt', ['1', '2'], '1'), N('raekker', 'Bolterækker i kraftretningen', 2, '', 1), C('gevind', 'Gevind i forskydningssnittet', true),
+      H('Plade og afstande'), N('t', 'Tyndeste plade t', 10, 'mm'), S('pl', 'Pladekvalitet', ['S235', 'S275', 'S355'], 'S355'), N('e1', 'Kantafstand e1', 40, 'mm'), N('e2', 'Kantafstand e2', 40, 'mm'), N('p1', 'Boltafstand p1', 70, 'mm'),
+      H('Kræfter (regningsmæssige)'), N('V', 'Forskydning V_Ed', 300, 'kN'), N('N', 'Træk N_t,Ed', 0, 'kN')],
+    calc: i => { const r = bolte({ ...i, snit: +i.snit }); r.what = `${i.n} × ${i.str} ${i.kl}`; r.mel = [['d / d0', r.b.d + ' / ' + r.b.d0 + ' mm'], ['A_s', f(r.b.As) + ' mm²'], ['F_v,Rd pr. snit', f(r.FvRd) + ' kN'], ['F_b,Rd', f(r.FbRd) + ' kN'], ['F_t,Rd', f(r.FtRd) + ' kN']]; return r; },
+    find: ['n', 1, 1, 40], eftervis: 'bolte, hulrand, blokforskydning, nettotværsnit og svejsninger', norm: 'DS/EN 1993-1-8 DK NA' },
+
+  'trae-bjaelke': { mat: 'Træ', navn: 'Bjælke', titel: 'træbjælke, simpelt understøttet',
+    felter: [H('Tværsnit'), S('mat', 'Materiale', trOpts, 'C24'), N('b', 'Bredde b', 45, 'mm'), N('h', 'Højde h', 220, 'mm'), S('ak', 'Anvendelsesklasse', [['1', '1 – opvarmet'], ['2', '2 – uopvarmet, ventileret']], '1'),
+      H('Geometri'), N('L', 'Spænd L', 4, 'm'), C('tag', 'Tagbjælke (sne i stedet for nyttelast i nedbøjning)'), ...LAST_LINJE.map(x => x.n === 'opl' ? { ...x, v: 0.6 } : x.n === 'g' ? { ...x, v: 0.5 } : x.n === 'kat' ? { ...x, v: 'A1' } : x),
+      H('Kipning'), C('fastholdt', 'Trykkant fastholdt (gulv/beklædning)', true), ...W(i => !i.fastholdt, [N('Lk', 'Afstand mellem sidestøtter (0 = L)', 0, 'm'), C('overflange', 'Last på overside', true)])],
+    calc: i => traebjaelke({ ...i, ak: +i.ak }), find: ['h', 95, 5, 1200], eftervis: 'bøjning, forskydning, tryk ⊥ ved vederlag, kipning, nedbøjning og svingninger', norm: 'DS/EN 1995-1-1 DK NA' },
+  'trae-soejle': { mat: 'Træ', navn: 'Søjle', titel: 'træsøjle, centralt belastet',
+    felter: [H('Tværsnit'), S('mat', 'Materiale', trOpts, 'GL24h'), N('b', 'Bredde b (svag akse)', 115, 'mm'), N('h', 'Højde h', 115, 'mm'), H('Længder'), N('L', 'Søjlehøjde', 3, 'm'), N('Ly', 'Knæklængde, stærk akse', 3, 'm'), N('Lz', 'Knæklængde, svag akse', 3, 'm'), ...LAST_OPL(1, 1).map(x => x.n === 'N' ? { ...x, v: 60 } : x.n === 'Aopl' ? { ...x, v: 10 } : x.n === 'etager' ? { ...x, v: 1 } : x)],
+    calc: i => traesoejle(i), find: ['b', 45, 5, 600], findAlle: ['h'], eftervis: 'søjlevirkning om begge akser, tryk ⊥ ved top/fod, samlinger', norm: 'DS/EN 1995-1-1 DK NA' },
+  'trae-samling': { mat: 'Træ', navn: 'Samling', titel: 'samling træ–træ, enkeltsnit',
+    felter: [H('Forbindelse'), S('type', 'Type', [['skrue', 'Træskrue'], ['soem', 'Søm'], ['bolt', 'Bolt']], 'skrue'), N('d', 'd (skrue: d_ef ≈ 1,1 × kernediameter)', 5, 'mm'),
+      ...W(i => i.type === 'bolt', [S('bkl', 'Boltklasse', ['4.6', '8.8'], '4.6')]), ...W(i => i.type !== 'bolt', [N('fu', 'Trådens f_u', 600, 'MPa'), C('forboret', 'Forboret')]),
+      N('n', 'Antal i række', 4, '', 1), N('raekker', 'Antal rækker', 2, '', 1), N('a1', 'Afstand i rækken a1', 70, 'mm'),
+      H('Træ'), S('mat', 'Materiale', trOpts, 'C24'), N('t1', 'Tykkelse side 1 (hoved)', 45, 'mm'), N('t2', 'Indtrængning side 2', 60, 'mm'),
+      H('Kraft'), N('F', 'F_Ed regningsmæssig', 10, 'kN'), S('varig', 'Korteste lastvarighed', [['permanent', 'Permanent'], ['langtids', 'Langtids'], ['mellemlang', 'Mellemlang (nyttelast)'], ['korttids', 'Korttids (sne)']], 'mellemlang')],
+    calc: i => traesamling(i), find: ['raekker', 1, 1, 20], eftervis: 'bæreevne pr. forbindelsesmiddel efter ETA, afstande, indtrængning og evt. blokbrud', norm: 'DS/EN 1995-1-1 DK NA' },
+
+  'beton-bjaelke': { mat: 'Beton', navn: 'Bjælke', titel: 'armeret betonbjælke, simpelt understøttet',
+    felter: [H('Tværsnit'), S('bet', 'Betonklasse', betOpts, 'C30/37'), N('fyk', 'Armering f_yk', 550, 'MPa'), N('b', 'Bredde b', 300, 'mm'), N('h', 'Højde h', 500, 'mm'),
+      H('Armering'), N('n', 'Antal bundjern', 3, '', 1), S('dia', 'Ø bundjern', ['10', '12', '16', '20', '25', '32'], '20'), S('dbo', 'Ø bøjler (0 = ingen)', ['0', '6', '8', '10', '12'], '8'), N('sb', 'Bøjleafstand', 200, 'mm'), N('c', 'Dæklag til bøjle', 30, 'mm'),
+      H('Geometri'), N('L', 'Spænd L', 6, 'm'), ...LAST_LINJE.map(x => x.n === 'g' ? { ...x, v: 5 } : x)],
+    calc: i => betonbjaelke({ ...i, dia: +i.dia, dbo: +i.dbo }), find: ['n', 2, 1, 12], eftervis: 'bøjning, forskydning, forankring ved vederlag, revnevidde og nedbøjning', norm: 'DS/EN 1992-1-1 DK NA' },
+  'beton-soejle': { mat: 'Beton', navn: 'Søjle', titel: 'armeret betonsøjle',
+    felter: [H('Tværsnit'), S('bet', 'Betonklasse', betOpts, 'C30/37'), N('fyk', 'Armering f_yk', 550, 'MPa'), N('b', 'Bredde b', 300, 'mm'), N('h', 'Højde h (momentretning)', 300, 'mm'),
+      H('Armering'), N('npr', 'Jern pr. side (2 sider)', 2, '', 1), S('dia', 'Ø længdejern', ['12', '16', '20', '25', '32'], '16'), S('dbo', 'Ø bøjler', ['6', '8', '10'], '8'), N('c', 'Dæklag til bøjle', 30, 'mm'),
+      H('Længde og moment'), N('L', 'Søjlehøjde', 3.5, 'm'), N('l0', 'Knæklængde l0', 3.5, 'm'), N('phi', 'Effektivt krybetal φ_ef', 1.0, ''), N('M0', 'Ekstra 1. ordens moment M0', 0, 'kNm'), ...LAST_OPL(6, 5).map(x => x.n === 'N' ? { ...x, v: 1500 } : x)],
+    calc: i => betonsoejle({ ...i, dia: +i.dia, dbo: +i.dbo }), find: ['b', 200, 25, 1000], findAlle: ['h'], eftervis: 'N–M med 2. ordens effekter om begge akser, bøjler, stød og konsoller', norm: 'DS/EN 1992-1-1 DK NA' },
+
+  'mur-vaeg': { mat: 'Murværk', navn: 'Væg', titel: 'muret væg, lodret last',
+    felter: [H('Murværk'), S('mat', 'Materiale (Kogebog EC6)', Object.entries(MUR).map(([k, v]) => [k, v.navn]), 't20'), ...W(i => i.mat === 'egen', [N('fk', 'f_k', 5, 'MPa'), N('E', 'E', 2500, 'MPa')]), C('kat2', 'Byggesten kategori II (γ_M 1,70)'),
+      N('t', 'Tykkelse t', 108, 'mm'), N('h', 'Etagehøjde h', 2.6, 'm'), S('rho', 'Fastholdelse ρ_n', [['0.75', '0,75 – betondæk top og bund'], ['1', '1,0 – simpel']], '0.75'),
+      H('Vederlag'), C('ensidig', 'Dæk vederlagt fra én side', true), ...W(i => i.ensidig, [N('a', 'Vederlagsdybde a', 90, 'mm')]),
+      H('Last pr. m væg'), C('fraOpland', 'Beregn fra dæk og etager', true),
+      ...W(i => i.fraOpland, [N('opl', 'Dækopland pr. m væg', 2.5, 'm'), N('etager', 'Etager over', 2, ''), N('g', 'Egenlast dæk', 5, 'kN/m²'), N('gTag', 'Egenlast tag', 2, 'kN/m²'), N('gMur', 'Murværk over (karakt.)', 10, 'kN/m'), S('kat', 'Nyttelast', katOpts, 'A1'), N('s', 'Sne s', 0.8, 'kN/m²')]),
+      ...W(i => !i.fraOpland, [N('N', 'N_Ed i toppen', 40, 'kN/m')])],
+    calc: i => murvaeg({ ...i, rho: +i.rho }), find: ['t', 108, 60, 468], eftervis: 'excentricitet efter DS/INF 167, vindlast og tværbæreevne, koncentreret last under vederlag', norm: 'DS/EN 1996-1-1 DK NA:2019' },
+
+  'fund': { mat: 'Fundament', navn: 'Fundament', titel: 'direkte fundament',
+    felter: [H('Fundament'), S('form', 'Type', [['stribe', 'Stribe (pr. m)'], ['punkt', 'Punkt']], 'stribe'), N('B', 'Bredde B', 0.6, 'm'), ...W(i => i.form === 'punkt', [N('Lf', 'Længde L (0 = kvadrat)', 0, 'm')]), N('D', 'Funderingsdybde D', 0.9, 'm'),
+      H('Last (karakteristisk, uden fundament)'), N('G', 'Permanent G_k', 60, 'kN/m eller kN'), N('Q', 'Variabel Q_k', 20, 'kN/m eller kN'),
+      H('Jord'), N('gam', 'Rumvægt γ', 18, 'kN/m³'), C('gv', 'Grundvand ved fundamentsbund'), N('phi', "φ'_k (0 = ikke drænet)", 32, '°'), N('c', "c'_k", 0, 'kPa'), N('cu', 'c_u,k (0 = ikke ler)', 0, 'kPa')],
+    calc: i => fundament(i), find: ['B', 0.3, 0.05, 6], eftervis: 'bæreevne drænet og udrænet, glidning, excentrisk last og sætninger', norm: 'DS/EN 1997-1 DK NA (DA3, anneks D)' },
+};
