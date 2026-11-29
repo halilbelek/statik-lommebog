@@ -188,6 +188,8 @@ function bolte(inp) {
   ];
   if (inp.N > 0) {
     res.push({ navn: 'Bolt i træk', u: Ft / FtRd, tekst: `F_t,Ed = ${f(Ft)} kN/bolt ≤ F_t,Rd = ${f(FtRd)} kN`, ref: 'EC3-1-8 tab. 3.4' });
+    const Bp = bpRd(inp.str, inp.t, inp.pl);
+    res.push({ navn: 'Gennemlokning', u: Ft / Bp, tekst: `F_t,Ed = ${f(Ft)} kN ≤ B_p,Rd = 0,6·π·d_m·t_p·f_u/γ_M2 = ${f(Bp)} kN`, ref: 'EC3-1-8 tab. 3.4' });
     res.push({ navn: 'Forskydning + træk', u: Fv / (m * FvRd) + Ft / (1.4 * FtRd), tekst: `F_v/F_v,Rd + F_t/(1,4·F_t,Rd) ≤ 1`, ref: 'EC3-1-8 tab. 3.4' });
   }
   const minAfst = { e1: 1.2 * b.d0, e2: 1.2 * b.d0, p1: 2.2 * b.d0 };
