@@ -11,8 +11,8 @@ Hurtige statiske overslag efter Eurocodes med danske nationale annekser (DK NA).
 ## Moduler
 | Materiale | Elementer |
 |---|---|
-| Stål (EC3) | Bjælke med kipning, søjle, boltesamling |
-| Træ (EC5) | Bjælke med kipning og k_def, søjle, samling med skruer, søm eller bolte |
+| Stål (EC3) | Bjælke med kipning og statiske modeller, søjle, taggitter (N-, V- og sadelgitter i SHS/RHS) |
+| Træ (EC5) | Bjælke med kipning, k_def og statiske modeller, søjle |
 | Beton (EC2) | Armeret bjælke, søjle med 2. orden (nominel krumning), væg armeret/uarmeret (12.6.5), præfab-bjælker fra Spæncom- og Peikko DELTABEAM-katalog |
 | Fundament (EC7) | Stribe- og punktfundament, DA3 og anneks D, drænet og udrænet, vandret last, moment og excentricitet (B'), glidning |
 | Samlinger | Bolte i stål (inkl. gennemlokning), kantsvejsning (retningsbestemt metode), anker i beton (klæbeanker og betonskrue efter EN 1992-4), anker i mur (ETA eller prøvning efter TR 053), træsamling (Johansen) |
@@ -32,7 +32,7 @@ Hurtige statiske overslag efter Eurocodes med danske nationale annekser (DK NA).
 
 ## Begrænsninger
 Appen giver overslag, ikke dokumentation:
-- Bjælker regnes simpelt understøttede med jævnt fordelt last. Præfab-bjælker kontrolleres kun for det, kataloget giver (Spæncom: bøjning, spænd, revnemoment, nedbøjning; DELTABEAM: bøjning, forskydning, nedbøjning, brand).
+- Bjælker (stål, træ, beton) kan regnes som simpelt understøttet, indspændt–simpelt, indspændt i begge ender, konsol og kontinuert over 2 eller 3 lige fag, med jævn last og én punktlast; kontinuerte bjælker med mønsterbelastning. Taggitre regnes som stangsystem; knudepunkter kontrolleres ikke. Præfab-bjælker kontrolleres kun for det, kataloget giver (Spæncom: bøjning, spænd, revnemoment, nedbøjning; DELTABEAM: bøjning, forskydning, nedbøjning, brand).
 - Stål- og træsøjler regnes centralt belastede.
 - Fundamenter regnes uden sætninger.
 

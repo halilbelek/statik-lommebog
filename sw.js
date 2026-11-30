@@ -1,5 +1,5 @@
 // Offline: gem appen lokalt, men hent altid nyeste version når der er net
-const CACHE = 'statik-v4';
+const CACHE = 'statik-v5';
 const FILER = ['./', './index.html', './manifest.webmanifest', './ikon-192.png', './ikon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILER))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE).map(n => caches.delete(n))))); self.clients.claim(); });

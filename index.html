@@ -93,6 +93,7 @@ footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 32px;font-size:13px;
     <div class="what" id="what"></div>
     <div class="scale" aria-hidden="true"><div class="track"></div><div class="ptr" id="ptr" style="left:0"></div>
       <span class="tick" style="left:0%">0</span><span class="tick" style="left:37.5%">50</span><span class="tick" style="left:75%">100 %</span><span class="tick" style="left:100%">133</span></div>
+    <div id="fig" style="margin:0 0 14px;color:var(--mute)"></div>
     <div class="checks" id="checks"></div>
     <div class="warn" id="warn"></div>
     <details><summary>Mellemregninger</summary><table id="mel"></table></details>
@@ -100,7 +101,7 @@ footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 32px;font-size:13px;
     <pre id="opg"></pre>
   </section>
 </main>
-<footer>Overslag, ikke dokumentation. Alle partialkoefficienter er efter DK NA og kontrolleret mod PDF'erne på bygningsreglementet.dk (29-11-2026): K_FI og lastkombinationer K1/K2 (DS/EN 1990 DK NA:2024), nyttelaster og α_n (DS/EN 1991-1-1 DK NA:2024), stål γ_M0 = 1,10, γ_M1 = 1,20, γ_M2 = 1,35 og f_y/f_u efter produktstandard, f = 1 ved kipning (DS/EN 1993-1-1 DK NA:2019 og 1-8 DK NA:2023), træ γ_M = 1,35 konstruktionstræ, 1,30 limtræ, 1,35 dornforbindelser, k_cr = 1,0 og nedbøjning L/400 (DS/EN 1995-1-1 DK NA:2024; k_mod/k_def uændret fra EN), beton γ_c = 1,45, γ_s = 1,20 og v_min (DS/EN 1992-1-1 DK NA:2024), uarmeret beton γ_c = 1,60 og α_cc,pl = 1,0, fundament DA3 med γ_φ = 1,2, γ_cu = 1,8 og anneks D (DS/EN 1997-1 DK NA). Ankre i beton efter DS/EN 1992-4 DK NA:2024 tabel 4.1: γ_Ms = 1,2·f_uk/f_yk ≥ 1,5 (træk), f_uk/f_yk ≥ 1,35 (forskydning), γ_Mc = 1,45·γ_inst; revnet beton ved tvivl. Svejsning efter DS/EN 1993-1-8 med β_w fra tabel 4.1 og γ_M2 = 1,35. Ankre i mur: bæreevner og γ_Mm skal tages fra ankerets ETA (typisk γ_Mm = 2,5) – der findes ingen DK NA-regel for ankre i murværk. Alle med γ_0 = 1,0 og γ_3 = 1,0 (normal kontrol). Fundament: K_FI = 1,0 for CC1 (geoteknik), LC1–LC4 inkl. gunstig egenlast 0,9, i_q = (1 − H/(V + A'c'cot φ))², i_γ = i_q². Præfab-bjælker: Spæncom- og Peikko-katalog fra Bjælker/søjler-programmet (DATA rev. L) – UKONTROLLERET. Ikke-NA-værdier: træsamlinger regnes med Johansen uden rebeffekt – brug skruens ETA til endelig dokumentation.</footer>
+<footer>Overslag, ikke dokumentation. Alle partialkoefficienter er efter DK NA og kontrolleret mod PDF'erne på bygningsreglementet.dk (29-11-2026): K_FI og lastkombinationer K1/K2 (DS/EN 1990 DK NA:2024), nyttelaster og α_n (DS/EN 1991-1-1 DK NA:2024), stål γ_M0 = 1,10, γ_M1 = 1,20, γ_M2 = 1,35 og f_y/f_u efter produktstandard, f = 1 ved kipning (DS/EN 1993-1-1 DK NA:2019 og 1-8 DK NA:2023), træ γ_M = 1,35 konstruktionstræ, 1,30 limtræ, 1,35 dornforbindelser, k_cr = 1,0 og nedbøjning L/400 (DS/EN 1995-1-1 DK NA:2024; k_mod/k_def uændret fra EN), beton γ_c = 1,45, γ_s = 1,20 og v_min (DS/EN 1992-1-1 DK NA:2024), uarmeret beton γ_c = 1,60 og α_cc,pl = 1,0, fundament DA3 med γ_φ = 1,2, γ_cu = 1,8 og anneks D (DS/EN 1997-1 DK NA). Ankre i beton efter DS/EN 1992-4 DK NA:2024 tabel 4.1: γ_Ms = 1,2·f_uk/f_yk ≥ 1,5 (træk), f_uk/f_yk ≥ 1,35 (forskydning), γ_Mc = 1,45·γ_inst; revnet beton ved tvivl. Svejsning efter DS/EN 1993-1-8 med β_w fra tabel 4.1 og γ_M2 = 1,35. Ankre i mur: bæreevner og γ_Mm skal tages fra ankerets ETA (typisk γ_Mm = 2,5) – der findes ingen DK NA-regel for ankre i murværk. Alle med γ_0 = 1,0 og γ_3 = 1,0 (normal kontrol). Fundament: K_FI = 1,0 for CC1 (geoteknik), LC1–LC4 inkl. gunstig egenlast 0,9, i_q = (1 − H/(V + A'c'cot φ))², i_γ = i_q². Bjælker: statiske modeller regnes lineært elastisk (bjælkeelementer), kontinuerte bjælker med mønsterbelastning af de variable laster; nedbøjning for konsol 2L/400. Taggitre: stangsystem med SHS/RHS (EN 10219, knækkurve c), knudepunkter ikke kontrolleret. Præfab-bjælker: Spæncom- og Peikko-katalog fra Bjælker/søjler-programmet (DATA rev. L) – UKONTROLLERET. Ikke-NA-værdier: træsamlinger regnes med Johansen uden rebeffekt – brug skruens ETA til endelig dokumentation.</footer>
 <script>
 {
 // ===== KERNE: normværdier, profiler og beregninger (ingen DOM) =====
@@ -845,6 +846,303 @@ function fundament(inp) {
 
 if (false) module.exports = Object.assign(module.exports || {}, { praefab, betonvaeg, fundament, PF_SERIER, pfListe });
 
+// SHS/RHS fra Bjaelker_soejler_Skabelon_10.xlsm, BjProduktdata (eurocodepy, EN 10219 koldformede): [navn, h mm, b mm, t mm, m kg/m, A cm2, Iy cm4, Iz cm4], sorteret efter vægt. Status UKONTROLLERET.
+const ROR = [["RHS 50x30x2,5", 50, 30, 2.5, 2.89, 3.68, 11.8, 5.22], ["SHS 40x40x2,5", 40, 40, 2.5, 2.89, 3.68, 8.54, 8.54], ["RHS 50x30x3", 50, 30, 3, 3.41, 4.34, 13.6, 5.94], ["SHS 40x40x3", 40, 40, 3, 3.41, 4.34, 9.78, 9.78], ["RHS 50x30x3,2", 50, 30, 3.2, 3.61, 4.6, 14.2, 6.2], ["SHS 40x40x3,2", 40, 40, 3.2, 3.61, 4.6, 10.2, 10.2], ["RHS 60x40x2,5", 60, 40, 2.5, 3.68, 4.68, 22.8, 12.1], ["SHS 50x50x2,5", 50, 50, 2.5, 3.68, 4.68, 17.5, 17.5], ["RHS 50x30x3,6", 50, 30, 3.6, 4.01, 5.1, 15.4, 6.67], ["SHS 40x40x3,6", 40, 40, 3.6, 4.01, 5.1, 11.1, 11.1], ["RHS 60x40x3", 60, 40, 3, 4.35, 5.54, 26.5, 13.9], ["SHS 50x50x3", 50, 50, 3, 4.35, 5.54, 20.2, 20.2], ["RHS 50x30x4", 50, 30, 4, 4.39, 5.59, 16.5, 7.08], ["SHS 40x40x4", 40, 40, 4, 4.39, 5.59, 11.8, 11.8], ["RHS 60x40x3,2", 60, 40, 3.2, 4.62, 5.88, 27.8, 14.6], ["SHS 50x50x3,2", 50, 50, 3.2, 4.62, 5.88, 21.2, 21.2], ["RHS 60x40x3,6", 60, 40, 3.6, 5.14, 6.54, 30.4, 15.9], ["SHS 50x50x3,6", 50, 50, 3.6, 5.14, 6.54, 23.2, 23.2], ["RHS 50x30x5", 50, 30, 5, 5.28, 6.73, 18.7, 7.89], ["SHS 40x40x5", 40, 40, 5, 5.28, 6.73, 13.4, 13.4], ["RHS 80x40x3", 80, 40, 3, 5.29, 6.74, 54.2, 18], ["SHS 60x60x3", 60, 60, 3, 5.29, 6.74, 36.2, 36.2], ["RHS 76.2x50.8x3", 76.2, 50.8, 3, 5.62, 7.16, 56.7, 30], ["RHS 80x40x3,2", 80, 40, 3.2, 5.62, 7.16, 57.2, 18.9], ["SHS 60x60x3,2", 60, 60, 3.2, 5.62, 7.16, 38.2, 38.2], ["RHS 60x40x4", 60, 40, 4, 5.64, 7.19, 32.8, 17], ["SHS 50x50x4", 50, 50, 4, 5.64, 7.19, 25, 25], ["RHS 76.2x50.8x3,2", 76.2, 50.8, 3.2, 5.97, 7.61, 59.8, 31.6], ["RHS 90x50x3", 90, 50, 3, 6.24, 7.94, 84.4, 33.5], ["SHS 70x70x3", 70, 70, 3, 6.24, 7.94, 59, 59], ["RHS 80x40x3,6", 80, 40, 3.6, 6.27, 7.98, 62.8, 20.6], ["SHS 60x60x3,6", 60, 60, 3.6, 6.27, 7.98, 41.9, 41.9], ["RHS 90x50x3,2", 90, 50, 3.2, 6.63, 8.44, 89.1, 35.3], ["SHS 70x70x3,2", 70, 70, 3.2, 6.63, 8.44, 62.3, 62.3], ["RHS 76.2x50.8x3,6", 76.2, 50.8, 3.6, 6.66, 8.49, 65.8, 34.6], ["RHS 100x50x3", 100, 50, 3, 6.71, 8.54, 110, 36.8], ["RHS 60x40x5", 60, 40, 5, 6.85, 8.73, 38.1, 19.5], ["SHS 50x50x5", 50, 50, 5, 6.85, 8.73, 28.9, 28.9], ["RHS 80x40x4", 80, 40, 4, 6.9, 8.79, 68.2, 22.2], ["SHS 60x60x4", 60, 60, 4, 6.9, 8.79, 45.4, 45.4], ["RHS 100x50x3,2", 100, 50, 3.2, 7.13, 9.08, 116, 38.8], ["RHS 100x60x3", 100, 60, 3, 7.18, 9.14, 124, 55.7], ["RHS 76.2x50.8x4", 76.2, 50.8, 4, 7.34, 9.35, 71.5, 37.5], ["RHS 90x50x3,6", 90, 50, 3.6, 7.4, 9.42, 98.3, 38.7], ["SHS 70x70x3,6", 70, 70, 3.6, 7.4, 9.42, 68.6, 68.6], ["RHS 100x60x3,2", 100, 60, 3.2, 7.63, 9.72, 131, 58.8], ["SHS 80x80x3,2", 80, 80, 3.2, 7.63, 9.72, 95, 95], ["RHS 100x50x3,6", 100, 50, 3.6, 7.96, 10.1, 128, 42.6], ["RHS 60x40x6", 60, 40, 6, 7.99, 10.2, 42.3, 21.4], ["SHS 50x50x6", 50, 50, 6, 7.99, 10.2, 32, 32], ["RHS 90x50x4", 90, 50, 4, 8.15, 10.4, 107, 41.9], ["SHS 70x70x4", 70, 70, 4, 8.15, 10.4, 74.7, 74.7], ["RHS 60x40x6,3", 60, 40, 6.3, 8.31, 10.6, 43.4, 21.9], ["SHS 50x50x6,3", 50, 50, 6.3, 8.31, 10.6, 32.8, 32.8], ["RHS 80x40x5", 80, 40, 5, 8.42, 10.7, 80.3, 25.7], ["SHS 60x60x5", 60, 60, 5, 8.42, 10.7, 53.3, 53.3], ["RHS 100x60x3,6", 100, 60, 3.6, 8.53, 10.9, 145, 64.8], ["SHS 80x80x3,6", 80, 80, 3.6, 8.53, 10.9, 105, 105], ["RHS 100x50x4", 100, 50, 4, 8.78, 11.2, 140, 46.2], ["RHS 76.2x50.8x5", 76.2, 50.8, 5, 8.97, 11.4, 84.4, 43.9], ["RHS 100x60x4", 100, 60, 4, 9.41, 12, 158, 70.5], ["SHS 80x80x4", 80, 80, 4, 9.41, 12, 114, 114], ["RHS 120x60x3,6", 120, 60, 3.6, 9.66, 12.3, 227, 76.3], ["SHS 90x90x3,6", 90, 90, 3.6, 9.66, 12.3, 152, 152], ["RHS 80x40x6", 80, 40, 6, 9.87, 12.6, 90.5, 28.5], ["SHS 60x60x6", 60, 60, 6, 9.87, 12.6, 59.9, 59.9], ["RHS 90x50x5", 90, 50, 5, 9.99, 12.7, 127, 49.2], ["SHS 70x70x5", 70, 70, 5, 9.99, 12.7, 88.5, 88.5], ["RHS 80x40x6,3", 80, 40, 6.3, 10.3, 13.1, 93.3, 29.2], ["SHS 60x60x6,3", 60, 60, 6.3, 10.3, 13.1, 61.6, 61.6], ["RHS 76.2x50.8x6", 76.2, 50.8, 6, 10.5, 13.4, 95.6, 49.2], ["RHS 120x60x4", 120, 60, 4, 10.7, 13.6, 249, 83.1], ["SHS 90x90x4", 90, 90, 4, 10.7, 13.6, 166, 166], ["RHS 100x50x5", 100, 50, 5, 10.8, 13.7, 167, 54.3], ["RHS 120x80x3,6", 120, 80, 3.6, 10.8, 13.7, 276, 147], ["SHS 100x100x3,6", 100, 100, 3.6, 10.8, 13.7, 212, 212], ["RHS 76.2x50.8x6,3", 76.2, 50.8, 6.3, 11, 14, 98.6, 50.6], ["RHS 100x60x5", 100, 60, 5, 11.6, 14.7, 189, 83.6], ["SHS 80x80x5", 80, 80, 5, 11.6, 14.7, 137, 137], ["RHS 90x50x6", 90, 50, 6, 11.8, 15, 145, 55.4], ["SHS 70x70x6", 70, 70, 6, 11.8, 15, 101, 101], ["RHS 120x80x4", 120, 80, 4, 11.9, 15.2, 303, 161], ["SHS 100x100x4", 100, 100, 4, 11.9, 15.2, 232, 232], ["RHS 90x50x6,3", 90, 50, 6.3, 12.3, 15.6, 150, 57], ["SHS 70x70x6,3", 70, 70, 6.3, 12.3, 15.6, 104, 104], ["RHS 80x40x8", 80, 40, 8, 12.5, 16, 106, 32.1], ["SHS 60x60x8", 60, 60, 8, 12.5, 16, 69.7, 69.7], ["RHS 100x50x6", 100, 50, 6, 12.7, 16.2, 190, 61.2], ["RHS 120x60x5", 120, 60, 5, 13.1, 16.7, 299, 98.8], ["SHS 90x90x5", 90, 90, 5, 13.1, 16.7, 200, 200], ["RHS 100x50x6,3", 100, 50, 6.3, 13.3, 16.9, 197, 63], ["RHS 76.2x50.8x8", 76.2, 50.8, 8, 13.4, 17.1, 113, 57], ["RHS 100x60x6", 100, 60, 6, 13.6, 17.4, 217, 95], ["SHS 80x80x6", 80, 80, 6, 13.6, 17.4, 156, 156], ["RHS 100x60x6,3", 100, 60, 6.3, 14.2, 18.1, 225, 98.1], ["SHS 80x80x6,3", 80, 80, 6.3, 14.2, 18.1, 162, 162], ["RHS 160x80x4", 160, 80, 4, 14.4, 18.4, 612, 207], ["SHS 120x120x4", 120, 120, 4, 14.4, 18.4, 410, 410], ["RHS 120x80x5", 120, 80, 5, 14.7, 18.7, 365, 193], ["SHS 100x100x5", 100, 100, 5, 14.7, 18.7, 279, 279], ["RHS 90x50x8", 90, 50, 8, 15, 19.2, 174, 64.6], ["SHS 70x70x8", 70, 70, 8, 15, 19.2, 120, 120], ["RHS 150x100x4", 150, 100, 4, 15.1, 19.2, 607, 324], ["RHS 120x60x6", 120, 60, 6, 15.5, 19.8, 345, 113], ["SHS 90x90x6", 90, 90, 6, 15.5, 19.8, 230, 230], ["RHS 120x60x6,3", 120, 60, 6.3, 16.2, 20.7, 358, 116], ["SHS 90x90x6,3", 90, 90, 6.3, 16.2, 20.7, 238, 238], ["RHS 100x50x8", 100, 50, 8, 16.3, 20.8, 230, 71.7], ["RHS 120x80x6", 120, 80, 6, 17.4, 22.2, 423, 222], ["SHS 100x100x6", 100, 100, 6, 17.4, 22.2, 323, 323], ["RHS 100x60x8", 100, 60, 8, 17.5, 22.4, 264, 113], ["SHS 80x80x8", 80, 80, 8, 17.5, 22.4, 189, 189], ["RHS 160x80x5", 160, 80, 5, 17.8, 22.7, 744, 249], ["SHS 120x120x5", 120, 120, 5, 17.8, 22.7, 498, 498], ["RHS 120x80x6,3", 120, 80, 6.3, 18.2, 23.2, 440, 230], ["SHS 100x100x6,3", 100, 100, 6.3, 18.2, 23.2, 336, 336], ["RHS 150x100x5", 150, 100, 5, 18.6, 23.7, 739, 392], ["RHS 120x60x8", 120, 60, 8, 20.1, 25.6, 425, 135], ["SHS 90x90x8", 90, 90, 8, 20.1, 25.6, 281, 281], ["SHS 140x140x5", 140, 140, 5, 21, 26.7, 807, 807], ["RHS 160x80x6", 160, 80, 6, 21.2, 27, 868, 288], ["SHS 120x120x6", 120, 120, 6, 21.2, 27, 579, 579], ["RHS 150x100x6", 150, 100, 6, 22.1, 28.2, 862, 456], ["RHS 160x80x6,3", 160, 80, 6.3, 22.2, 28.2, 903, 299], ["SHS 120x120x6,3", 120, 120, 6.3, 22.2, 28.2, 603, 603], ["RHS 120x80x8", 120, 80, 8, 22.6, 28.8, 525, 273], ["RHS 200x100x5", 200, 100, 5, 22.6, 28.7, 1495, 505], ["SHS 100x100x8", 100, 100, 8, 22.6, 28.8, 400, 400], ["SHS 150x150x5", 150, 150, 5, 22.6, 28.7, 1002, 1002], ["RHS 150x100x6,3", 150, 100, 6.3, 23.1, 29.5, 898, 474], ["SHS 160x160x5", 160, 160, 5, 24.1, 30.7, 1225, 1225], ["SHS 140x140x6", 140, 140, 6, 24.9, 31.8, 944, 944], ["SHS 140x140x6,3", 140, 140, 6.3, 26.1, 33.3, 984, 984], ["RHS 200x100x6", 200, 100, 6, 26.8, 34.2, 1754, 589], ["SHS 150x150x6", 150, 150, 6, 26.8, 34.2, 1174, 1174], ["SHS 180x180x5", 180, 180, 5, 27.3, 34.7, 1765, 1765], ["RHS 120x80x10", 120, 80, 10, 27.4, 34.9, 609, 313], ["SHS 100x100x10", 100, 100, 10, 27.4, 34.9, 462, 462], ["RHS 160x80x8", 160, 80, 8, 27.6, 35.2, 1091, 356], ["SHS 120x120x8", 120, 120, 8, 27.6, 35.2, 726, 726], ["RHS 200x100x6,3", 200, 100, 6.3, 28.1, 35.8, 1829, 613], ["SHS 150x150x6,3", 150, 150, 6.3, 28.1, 35.8, 1223, 1223], ["SHS 160x160x6", 160, 160, 6, 28.7, 36.6, 1437, 1437], ["RHS 150x100x8", 150, 100, 8, 28.9, 36.8, 1087, 569], ["SHS 160x160x6,3", 160, 160, 6.3, 30.1, 38.3, 1499, 1499], ["RHS 250x150x5", 250, 150, 5, 30.4, 38.7, 3360, 1527], ["SHS 200x200x5", 200, 200, 5, 30.4, 38.7, 2445, 2445], ["SHS 180x180x6", 180, 180, 6, 32.5, 41.4, 2077, 2077], ["SHS 140x140x8", 140, 140, 8, 32.6, 41.6, 1195, 1195], ["RHS 160x80x10", 160, 80, 10, 33.7, 42.9, 1284, 411], ["SHS 120x120x10", 120, 120, 10, 33.7, 42.9, 852, 852], ["SHS 180x180x6,3", 180, 180, 6.3, 34, 43.3, 2168, 2168], ["RHS 200x100x8", 200, 100, 8, 35.1, 44.8, 2234, 739], ["SHS 150x150x8", 150, 150, 8, 35.1, 44.8, 1491, 1491], ["RHS 150x100x10", 150, 100, 10, 35.3, 44.9, 1282, 665], ["RHS 250x150x6", 250, 150, 6, 36.2, 46.2, 3965, 1796], ["SHS 200x200x6", 200, 200, 6, 36.2, 46.2, 2883, 2883], ["SHS 160x160x8", 160, 160, 8, 37.6, 48, 1831, 1831], ["RHS 250x150x6,3", 250, 150, 6.3, 38, 48.4, 4143, 1874], ["SHS 200x200x6,3", 200, 200, 6.3, 38, 48.4, 3011, 3011], ["RHS 300x200x5", 300, 200, 5, 38.3, 48.7, 6322, 3396], ["SHS 250x250x5", 250, 250, 5, 38.3, 48.7, 4861, 4861], ["RHS 160x80x12", 160, 80, 12, 39.5, 50.3, 1449, 455], ["SHS 120x120x12", 120, 120, 12, 39.5, 50.3, 958, 958], ["SHS 140x140x10", 140, 140, 10, 40, 50.9, 1416, 1416], ["RHS 160x80x12,5", 160, 80, 12.5, 40.9, 52.1, 1485, 465], ["SHS 120x120x12,5", 120, 120, 12.5, 40.9, 52.1, 982, 982], ["RHS 150x100x12", 150, 100, 12, 41.4, 52.7, 1450, 745], ["SHS 180x180x8", 180, 180, 8, 42.7, 54.4, 2661, 2661], ["RHS 150x100x12,5", 150, 100, 12.5, 42.8, 54.6, 1488, 763], ["RHS 200x100x10", 200, 100, 10, 43.1, 54.9, 2664, 869], ["SHS 150x150x10", 150, 150, 10, 43.1, 54.9, 1773, 1773], ["RHS 300x200x6", 300, 200, 6, 45.7, 58.2, 7486, 4013], ["SHS 250x250x6", 250, 250, 6, 45.7, 58.2, 5752, 5752], ["SHS 160x160x10", 160, 160, 10, 46.3, 58.9, 2186, 2186], ["SHS 140x140x12", 140, 140, 12, 47, 59.9, 1609, 1609], ["RHS 250x150x8", 250, 150, 8, 47.7, 60.8, 5111, 2298], ["SHS 200x200x8", 200, 200, 8, 47.7, 60.8, 3709, 3709], ["RHS 300x200x6,3", 300, 200, 6.3, 47.9, 61, 7829, 4193], ["SHS 250x250x6,3", 250, 250, 6.3, 47.9, 61, 6014, 6014], ["SHS 140x140x12,5", 140, 140, 12.5, 48.7, 62.1, 1653, 1653], ["RHS 200x100x12", 200, 100, 12, 50.8, 64.7, 3047, 979], ["SHS 150x150x12", 150, 150, 12, 50.8, 64.7, 2023, 2023], ["SHS 180x180x10", 180, 180, 10, 52.5, 66.9, 3193, 3193], ["RHS 200x100x12,5", 200, 100, 12.5, 52.7, 67.1, 3136, 1004], ["SHS 150x150x12,5", 150, 150, 12.5, 52.7, 67.1, 2080, 2080], ["SHS 160x160x12", 160, 160, 12, 54.6, 69.5, 2502, 2502], ["RHS 400x200x6", 400, 200, 6, 55.1, 70.2, 15000, 5142], ["SHS 300x300x6", 300, 300, 6, 55.1, 70.2, 10080, 10080], ["SHS 160x160x12,5", 160, 160, 12.5, 56.6, 72.1, 2576, 2576], ["RHS 400x200x6,3", 400, 200, 6.3, 57.8, 73.6, 15700, 5376], ["SHS 300x300x6,3", 300, 300, 6.3, 57.8, 73.6, 10550, 10550], ["RHS 250x150x10", 250, 150, 10, 58.8, 74.9, 6174, 2755], ["SHS 200x200x10", 200, 200, 10, 58.8, 74.9, 4471, 4471], ["RHS 300x200x8", 300, 200, 8, 60.3, 76.8, 9717, 5184], ["SHS 250x250x8", 250, 250, 8, 60.3, 76.8, 7455, 7455], ["SHS 180x180x12", 180, 180, 12, 62.1, 79.1, 3677, 3677], ["SHS 180x180x12,5", 180, 180, 12.5, 64.4, 82.1, 3790, 3790], ["RHS 200x100x16", 200, 100, 16, 65.2, 83, 3678, 1147], ["SHS 150x150x16", 150, 150, 16, 65.2, 83, 2430, 2430], ["RHS 250x150x12", 250, 150, 12, 69.6, 88.7, 7154, 3168], ["SHS 200x200x12", 200, 200, 12, 69.6, 88.7, 5171, 5171], ["SHS 160x160x16", 160, 160, 16, 70.2, 89.4, 3028, 3028], ["RHS 250x150x12,5", 250, 150, 12.5, 72.3, 92.1, 7387, 3265], ["SHS 200x200x12,5", 200, 200, 12.5, 72.3, 92.1, 5336, 5336], ["RHS 400x200x8", 400, 200, 8, 72.8, 92.8, 19560, 6660], ["SHS 300x300x8", 300, 300, 8, 72.8, 92.8, 13130, 13130], ["RHS 300x200x10", 300, 200, 10, 74.5, 94.9, 11820, 6278], ["SHS 250x250x10", 250, 250, 10, 74.5, 94.9, 9055, 9055], ["SHS 180x180x16", 180, 180, 16, 80.2, 102, 4504, 4504], ["RHS 450x250x8", 450, 250, 8, 85.4, 109, 30080, 12140], ["SHS 350x350x8", 350, 350, 8, 85.4, 109, 21130, 21130], ["RHS 300x200x12", 300, 200, 12, 88.5, 113, 13800, 7294], ["SHS 250x250x12", 250, 250, 12, 88.5, 113, 10560, 10560], ["RHS 400x200x10", 400, 200, 10, 90.2, 115, 23910, 8084], ["SHS 300x300x10", 300, 300, 10, 90.2, 115, 16030, 16030], ["RHS 250x150x16", 250, 150, 16, 90.3, 115, 8879, 3873], ["SHS 200x200x16", 200, 200, 16, 90.3, 115, 6394, 6394], ["RHS 300x200x12,5", 300, 200, 12.5, 91.9, 117, 14270, 7537], ["SHS 250x250x12,5", 250, 250, 12.5, 91.9, 117, 10920, 10920], ["RHS 500x300x8", 500, 300, 8, 97.9, 125, 43730, 19950], ["SHS 400x400x8", 400, 400, 8, 97.9, 125, 31860, 31860], ["RHS 450x250x10", 450, 250, 10, 106, 135, 36890, 14820], ["SHS 350x350x10", 350, 350, 10, 106, 135, 25880, 25880], ["RHS 400x200x12", 400, 200, 12, 107, 137, 28060, 9418], ["SHS 300x300x12", 300, 300, 12, 107, 137, 18780, 18780], ["RHS 400x200x12,5", 400, 200, 12.5, 112, 142, 29060, 9738], ["SHS 300x300x12,5", 300, 300, 12.5, 112, 142, 19440, 19440], ["RHS 300x200x16", 300, 200, 16, 115, 147, 17390, 9109], ["SHS 250x250x16", 250, 250, 16, 115, 147, 13270, 13270], ["RHS 500x300x10", 500, 300, 10, 122, 155, 53760, 24440], ["SHS 400x400x10", 400, 400, 10, 122, 155, 39130, 39130], ["RHS 450x250x12", 450, 250, 12, 126, 161, 43430, 17360], ["SHS 350x350x12", 350, 350, 12, 126, 161, 30430, 30430], ["RHS 450x250x12,5", 450, 250, 12.5, 131, 167, 45030, 17970], ["SHS 350x350x12,5", 350, 350, 12.5, 131, 167, 31540, 31540], ["RHS 400x200x16", 400, 200, 16, 141, 179, 35740, 11820], ["SHS 300x300x16", 300, 300, 16, 141, 179, 23850, 23850], ["RHS 500x300x12", 500, 300, 12, 145, 185, 63450, 28740], ["SHS 400x400x12", 400, 400, 12, 145, 185, 46130, 46130], ["RHS 500x300x12,5", 500, 300, 12.5, 151, 192, 65810, 29780], ["SHS 400x400x12,5", 400, 400, 12.5, 151, 192, 47840, 47840], ["RHS 450x250x16", 450, 250, 16, 166, 211, 55710, 22040], ["SHS 350x350x16", 350, 350, 16, 166, 211, 38940, 38940], ["RHS 500x300x16", 500, 300, 16, 191, 243, 81780, 36770], ["SHS 400x400x16", 400, 400, 16, 191, 243, 59340, 59340], ["RHS 500x300x20", 500, 300, 20, 235, 300, 98780, 44080], ["SHS 400x400x20", 400, 400, 20, 235, 300, 71530, 71530]];
+
+// ===== KERNE DEL 5: bjælker med statiske modeller (FEM) og taggitre i stål =====
+
+// ---------- Lineær løser (Gauss med pivotering) ----------
+function loes(K, F) {
+  const n = F.length, A = K.map((r, i) => [...r, F[i]]);
+  for (let c = 0; c < n; c++) {
+    let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+    if (Math.abs(A[p][c]) < 1e-12) throw new Error('singulær');
+    [A[c], A[p]] = [A[p], A[c]];
+    for (let r = c + 1; r < n; r++) { const k = A[r][c] / A[c][c]; if (k) for (let j = c; j <= n; j++) A[r][j] -= k * A[c][j]; }
+  }
+  const x = new Array(n).fill(0);
+  for (let r = n - 1; r >= 0; r--) { let s = A[r][n]; for (let j = r + 1; j < n; j++) s -= A[r][j] * x[j]; x[r] = s / A[r][r]; }
+  return x;
+}
+
+// ---------- Statiske modeller ----------
+const MODELLER = [
+  ['simpel', 'Simpelt understøttet'], ['fastsimpel', 'Indspændt – simpelt'], ['indsp', 'Indspændt i begge ender'],
+  ['konsol', 'Udkraget (konsol)'], ['kont2', 'Kontinuert, 2 lige fag'], ['kont3', 'Kontinuert, 3 lige fag'],
+];
+function modelGeo(model, L) {
+  const fag = model === 'kont2' ? 2 : model === 'kont3' ? 3 : 1;
+  // understøtning pr. fagknude: 'p' simpel, 'f' indspændt, 'o' fri
+  const s = { simpel: ['p', 'p'], fastsimpel: ['f', 'p'], indsp: ['f', 'f'], konsol: ['f', 'o'], kont2: ['p', 'p', 'p'], kont3: ['p', 'p', 'p', 'p'] }[model];
+  return { fag, L, s };
+}
+
+// Analyse af én lastsituation: q[fag] kN/m (nedad), P kN i x (m fra venstre ende); EI i kNm²
+function bjaelkeFEM(model, L, q, P, xP, EI) {
+  const g = modelGeo(model, L), ne = 24, nE = g.fag * ne, nN = nE + 1, le = L / ne;
+  const K = Array.from({ length: 2 * nN }, () => new Array(2 * nN).fill(0)), F = new Array(2 * nN).fill(0);
+  const k = EI / le ** 3, ke = [[12, 6 * le, -12, 6 * le], [6 * le, 4 * le * le, -6 * le, 2 * le * le], [-12, -6 * le, 12, -6 * le], [6 * le, 2 * le * le, -6 * le, 4 * le * le]].map(r => r.map(v => v * k));
+  for (let e = 0; e < nE; e++) {
+    const d = [2 * e, 2 * e + 1, 2 * e + 2, 2 * e + 3], qe = q[Math.floor(e / ne)];
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) K[d[i]][d[j]] += ke[i][j];
+    const fe = [qe * le / 2, qe * le * le / 12, qe * le / 2, -qe * le * le / 12];
+    for (let i = 0; i < 4; i++) F[d[i]] += fe[i];
+  }
+  const nP = Math.min(nN - 1, Math.max(0, Math.round(xP / le)));
+  if (P) F[2 * nP] += P;
+  const fast = new Set();
+  g.s.forEach((t, j) => { const n = j * ne; if (t !== 'o') fast.add(2 * n); if (t === 'f') fast.add(2 * n + 1); });
+  const fri = [...Array(2 * nN).keys()].filter(i => !fast.has(i));
+  const u = new Array(2 * nN).fill(0), x = loes(fri.map(i => fri.map(j => K[i][j])), fri.map(i => F[i]));
+  fri.forEach((i, k2) => (u[i] = x[k2]));
+  let Mp = 0, Mn = 0, V = 0;
+  const w = [];
+  for (let e = 0; e < nE; e++) {
+    const d = [2 * e, 2 * e + 1, 2 * e + 2, 2 * e + 3], qe = q[Math.floor(e / ne)];
+    const fe = [qe * le / 2, qe * le * le / 12, qe * le / 2, -qe * le * le / 12];
+    const Fe = ke.map((r, i) => r.reduce((s, v, j) => s + v * u[d[j]], 0) - fe[i]);
+    const M1 = Fe[1], M2 = -Fe[3], Mm = (M1 + M2) / 2 + qe * le * le / 8;
+    for (const m of [M1, M2, Mm]) { Mp = Math.max(Mp, m); Mn = Math.min(Mn, m); }
+    V = Math.max(V, Math.abs(Fe[0]), Math.abs(Fe[2]));
+  }
+  for (let j = 0; j < g.fag; j++) { let m = 0; for (let n = j * ne; n <= (j + 1) * ne; n++) m = Math.max(m, Math.abs(u[2 * n])); w.push(m); }
+  return { Mp, Mn, V, w }; // w i m (EI i kNm², laster kN)
+}
+
+// Kombinationer og mønsterbelastning; returnerer liste af lastsituationer
+function bjaelkeLaster(inp, egen) {
+  const kfi = KFI[inp.cc], ll = linjelast(inp, egen), kat = ll.kat;
+  const fag = modelGeo(inp.model, inp.L).fag;
+  const psiS = kat.id === 'E' ? 0.6 : 0.3, kQ = kat.id === 'E' ? 0.7 : 0.8;
+  const komb = [{ navn: 'K1', fG: 1.2 * kfi, fQ: 0, fS: 0, kmod: 0.6 }];
+  if (ll.qk > 0 || ll.sk > 0 || inp.PQ > 0) komb.push({ navn: 'K2 nyttelast dom.', fG: kfi, fQ: 1.5 * kfi, fS: 1.5 * psiS * kfi, kmod: ll.sk > 0 ? 0.9 : kQ });
+  if (ll.sk > 0) komb.push({ navn: 'K2 sne dom.', fG: kfi, fQ: 1.5 * kat.psi0 * kfi, fS: 1.5 * kfi, kmod: 0.9 });
+  const mønstre = [];
+  for (let m = 1; m < 1 << fag; m++) mønstre.push([...Array(fag).keys()].map(j => !!(m >> j & 1)));
+  const fagP = Math.min(fag - 1, Math.floor(inp.xP / inp.L));
+  const sit = [];
+  for (const k of komb) for (const mo of (k.fQ || k.fS ? mønstre : [mønstre[mønstre.length - 1]])) {
+    sit.push({ ...k, mo, q: mo.map(b => k.fG * ll.gk + (b ? k.fQ * ll.qk + k.fS * ll.sk : 0)), P: k.fG * inp.PG + (mo[fagP] ? k.fQ * inp.PQ : 0) });
+  }
+  return { ll, sit, fag, xP: inp.xP };
+}
+function bjaelkeEnvelope(inp, egen, EI) {
+  const B = bjaelkeLaster(inp, egen), res = [];
+  for (const s of B.sit) res.push({ ...s, ...bjaelkeFEM(inp.model, inp.L, s.q, s.P, inp.xP, EI) });
+  // anvendelse: karakteristisk variabel last, værste mønster; samt egenlast
+  let wV = new Array(B.fag).fill(0);
+  for (let m = 1; m < 1 << B.fag; m++) {
+    const mo = [...Array(B.fag).keys()].map(j => !!(m >> j & 1));
+    const qv = mo.map(b => (b ? (inp.tag ? B.ll.sk : B.ll.qk) : 0));
+    const r = bjaelkeFEM(inp.model, inp.L, qv, mo[Math.min(B.fag - 1, Math.floor(inp.xP / inp.L))] ? inp.PQ : 0, inp.xP, EI);
+    wV = wV.map((v, j) => Math.max(v, r.w[j]));
+  }
+  const wG = bjaelkeFEM(inp.model, inp.L, new Array(B.fag).fill(B.ll.gk), inp.PG, inp.xP, EI).w;
+  const grL = inp.model === 'konsol' ? 2 * inp.L : inp.L; // udkragning: 2L/400 osv.
+  return { B, res, wV, wG, grL, Mmax: Math.max(...res.map(r => Math.max(r.Mp, -r.Mn))), Mp: Math.max(...res.map(r => r.Mp)), Mn: Math.min(...res.map(r => r.Mn)), V: Math.max(...res.map(r => r.V)) };
+}
+const modelNavn = m => MODELLER.find(x => x[0] === m)[1].toLowerCase();
+
+// ---------- STÅLBJÆLKE med statisk model ----------
+function staalbjaelke(inp) {
+  const p = snit(inp.serie, inp.prof);
+  const fy = fyOf(inp.kval, p.tf), kl = klasse(p, fy, false);
+  const W = kl <= 2 ? p.Wpl : p.Wel;
+  const EI = E * p.Iy / 1e9;
+  const env = bjaelkeEnvelope(inp, p.m * 9.81e-3, EI);
+  const M = env.Mmax, V = env.V;
+  const McRd = W * fy / GM.M0 / 1e6, VplRd = p.Av * fy / Math.sqrt(3) / GM.M0 / 1e3;
+  const res = [
+    { navn: 'Bøjning', u: M / McRd, tekst: `M_Ed = ${f(env.Mp)} / ${f(env.Mn)} kNm (felt/støtte) ≤ M_c,Rd = ${f(McRd)} kNm`, ref: 'EC3 6.2.5' },
+    { navn: 'Forskydning', u: V / VplRd, tekst: `V_Ed = ${f(V)} kN ≤ V_pl,Rd = ${f(VplRd)} kN` + (V > 0.5 * VplRd ? ' — over 50 %: M–V samspil skal eftervises' : ''), ref: 'EC3 6.2.6' },
+  ];
+  if (!inp.fastholdt) {
+    const simpel = inp.model === 'simpel';
+    const Lc = (inp.Lk > 0 ? inp.Lk : inp.model === 'konsol' ? 2 * inp.L : inp.L) * 1000;
+    const C1 = simpel ? 1.13 : 1.0, C2 = 0.454, zg = inp.overflange ? p.h / 2 : 0;
+    const Mcr = C1 * Math.PI ** 2 * E * p.Iz / Lc ** 2 * (Math.sqrt(p.Iw / p.Iz + Lc ** 2 * G * p.It / (Math.PI ** 2 * E * p.Iz) + (C2 * zg) ** 2) - C2 * zg) / 1e6;
+    const lam = Math.sqrt(W * fy / 1e6 / Mcr), c = chi(lam, p.h / p.b <= 2 ? 0.34 : 0.49, 0.4, 0.75);
+    const MbRd = c * W * fy / GM.M1 / 1e6;
+    res.push({ navn: 'Kipning', u: M / MbRd, tekst: `L_cr = ${f(Lc / 1000, 2)} m, C1 = ${f(C1, 2)}${simpel ? '' : ' (konservativt)'}, M_cr = ${f(Mcr)} kNm, χ_LT = ${f(c, 2)} → M_b,Rd = ${f(MbRd)} kNm`, ref: 'EC3 6.3.2.3' });
+  }
+  const gr = env.grL * 1000 / (inp.tag ? 200 : 400), wv = Math.max(...env.wV) * 1000;
+  res.push({ navn: 'Nedbøjning', u: wv / gr, tekst: `w (variabel) = ${f(wv, 1)} mm ≤ ${inp.model === 'konsol' ? '2L' : 'L'}/${inp.tag ? 200 : 400} = ${f(gr, 1)} mm; w (egenlast) = ${f(Math.max(...env.wG) * 1000, 1)} mm`, ref: 'EC3 7.2 DK NA' });
+  if (kl === 4) res.push({ navn: 'Tværsnitsklasse 4', u: 9, tekst: 'Klasse 4 er ikke dækket', ref: 'EC3 5.5' });
+  return { res, adv: punktAdv(inp), u: Math.max(...res.map(r => r.u)), what: `${p.navn} ${inp.kval}, ${modelNavn(inp.model)}, L = ${f(inp.L, 2)} m`,
+    mel: [['Statisk model', modelNavn(inp.model) + (env.B.fag > 1 ? `, ${env.B.fag} × ${f(inp.L, 2)} m med mønsterbelastning` : '')], ['M_Ed felt / støtte', `${f(env.Mp)} / ${f(env.Mn)} kNm`], ['V_Ed', f(V) + ' kN'], ['g_k / q_k / s_k', `${f(env.B.ll.gk, 2)} / ${f(env.B.ll.qk, 2)} / ${f(env.B.ll.sk, 2)} kN/m (inkl. profil)`], ['Klasse / f_y', `${kl} / ${fy} MPa`], ['W_pl,y / I_y', `${f(p.Wpl / 1e3, 0)} cm³ / ${f(p.Iy / 1e4, 0)} cm⁴`]] };
+}
+function punktAdv(inp) {
+  const a = [];
+  if (inp.PG || inp.PQ) a.push(`punktlast placeret i nærmeste beregningsknude (fagspænd/24)`);
+  if (inp.xP > modelGeo(inp.model, inp.L).fag * inp.L) a.push('punktlastens placering ligger uden for bjælken');
+  return a;
+}
+
+// ---------- TRÆBJÆLKE med statisk model ----------
+function traebjaelke2(inp) {
+  const m = TRAE[inp.mat], gM = gMtrae(m), b = inp.b, h = inp.h;
+  const EI = m.E0 * b * h ** 3 / 12 / 1e9;
+  const env = bjaelkeEnvelope(inp, b * h * 1e-6 * (m.lim ? 4.5 : 4.2), EI);
+  const W = b * h * h / 6;
+  const kh = m.lim ? Math.min(Math.max((600 / h) ** 0.1, 1), 1.1) : Math.min(Math.max((150 / h) ** 0.2, 1), 1.3);
+  let kcrit = 1;
+  if (!inp.fastholdt) {
+    const lef = (inp.Lk > 0 ? inp.Lk : inp.model === 'konsol' ? 2 * inp.L : inp.L) * 900 + (inp.overflange ? 2 * h : 0);
+    const lr = Math.sqrt(m.fm / (0.78 * b * b * m.E05 / (h * lef)));
+    kcrit = lr <= 0.75 ? 1 : lr <= 1.4 ? 1.56 - 0.75 * lr : 1 / lr ** 2;
+  }
+  const st = env.res.reduce((a, c) => (Math.max(c.Mp, -c.Mn) / c.kmod > Math.max(a.Mp, -a.Mn) / a.kmod ? c : a));
+  const sv = env.res.reduce((a, c) => (c.V / c.kmod > a.V / a.kmod ? c : a));
+  const Ms = Math.max(st.Mp, -st.Mn), sig = Ms * 1e6 / W, fmd = kh * st.kmod * m.fm / gM;
+  const tau = 1.5 * sv.V * 1e3 / (b * h), fvd = sv.kmod * m.fv / gM;
+  const kdef = KDEF[inp.ak], psi2 = PSI2[env.B.ll.kat.id];
+  const gr = env.grL * 1000 / 400;
+  const wG = Math.max(...env.wG) * 1000 * (1 + kdef), wQ = Math.max(...env.wV) * 1000 * (inp.tag ? 1 : 1 + psi2 * kdef);
+  const res = [
+    { navn: inp.fastholdt ? 'Bøjning' : 'Bøjning + kipning', u: sig / (kcrit * fmd), tekst: `σ_m = ${f(sig, 2)} MPa ≤ ${kcrit < 1 ? 'k_crit·' : ''}f_m,d = ${f(kcrit * fmd, 2)} MPa (${st.navn}, k_mod = ${f(st.kmod, 2)})`, ref: 'EC5 6.1.6 / 6.3.3' },
+    { navn: 'Forskydning', u: tau / fvd, tekst: `τ = ${f(tau, 2)} MPa ≤ f_v,d = ${f(fvd, 2)} MPa`, ref: 'EC5 6.1.7' },
+    { navn: 'Nedbøjning, egenlast', u: wG / gr, tekst: `w_fin,G = ${f(wG, 1)} mm ≤ ${f(gr, 1)} mm`, ref: 'EC5 7.2 DK NA' },
+    { navn: inp.tag ? 'Nedbøjning, sne' : 'Nedbøjning, nyttelast', u: wQ / gr, tekst: `w = ${f(wQ, 1)} mm ≤ ${f(gr, 1)} mm`, ref: 'EC5 7.2 DK NA' },
+  ];
+  return { res, adv: punktAdv(inp), u: Math.max(...res.map(r => r.u)), what: `${b}×${h} ${inp.mat}, ${modelNavn(inp.model)}, L = ${f(inp.L, 2)} m`,
+    mel: [['M_Ed felt / støtte', `${f(env.Mp)} / ${f(env.Mn)} kNm`], ['V_Ed', f(env.V) + ' kN'], ['Styrende for bøjning', st.navn], ['k_h / k_crit', `${f(kh, 2)} / ${f(kcrit, 2)}`], ['γ_M', f(gM, 2)]] };
+}
+
+// ---------- BETONBJÆLKE med statisk model ----------
+function betonbjaelke2(inp) {
+  const kfi = KFI[inp.cc], fck = FCK[inp.bet], fcd = fck / GC, fyd = inp.fyk / GS;
+  const b = inp.b, h = inp.h;
+  const dB = h - inp.c - inp.dbo - inp.dia / 2, dT = h - inp.c - inp.dbo - inp.diaT / 2;
+  const EI = 30000 * b * h ** 3 / 12 / 1e9 * 0.5; // skønnet revnet stivhed, kun til fordeling
+  const env = bjaelkeEnvelope(inp, 25 * b * h * 1e-6, EI);
+  const mrd = (n, dia, d) => { const As = n * Math.PI * dia * dia / 4, x = As * fyd / (0.8 * b * fcd); return { As, x, M: As * fyd * (d - 0.4 * x) / 1e6 }; };
+  const Bt = mrd(inp.n, inp.dia, dB), Tp = mrd(inp.nT, inp.diaT, dT);
+  const res = [{ navn: 'Bøjning, felt (bund)', u: env.Mp / Bt.M, tekst: `M_Ed = ${f(env.Mp)} kNm ≤ M_Rd = ${f(Bt.M)} kNm (${inp.n}Ø${inp.dia})`, ref: 'EC2 6.1' }];
+  if (env.Mn < -1e-6) res.push({ navn: 'Bøjning, støtte (top)', u: Tp.M > 0 ? -env.Mn / Tp.M : 9, tekst: `M_Ed = ${f(-env.Mn)} kNm ≤ M_Rd = ${f(Tp.M)} kNm (${inp.nT}Ø${inp.diaT})`, ref: 'EC2 6.1' });
+  const d = Math.min(dB, dT), rho = Math.min(Math.min(Bt.As, Tp.As || Bt.As) / (b * d), 0.02);
+  const kk = Math.min(1 + Math.sqrt(200 / d), 2);
+  const VRdc = Math.max(0.18 / GC * kk * (100 * rho * fck) ** (1 / 3), 0.051 / GC * kk ** 1.5 * Math.sqrt(fck)) * b * d / 1e3;
+  const z = 0.9 * d, fywd = inp.fyk / GS, Asw = inp.dbo > 0 ? 2 * Math.PI * inp.dbo ** 2 / 4 : 0;
+  const VRds = Asw ? Asw / inp.sb * z * fywd * 2.5 / 1e3 : 0, VRdmax = b * z * 0.6 * (1 - fck / 250) * fcd / 2.9 / 1e3;
+  const VRd = Math.min(Math.max(VRdc, VRds), VRdmax);
+  res.push({ navn: 'Forskydning', u: env.V / VRd, tekst: `V_Ed = ${f(env.V)} kN; V_Rd,c = ${f(VRdc)}, V_Rd,s = ${f(VRds)}, V_Rd,max = ${f(VRdmax)} kN`, ref: 'EC2 6.2' });
+  const K = { simpel: 1, fastsimpel: 1.3, indsp: 1.5, konsol: 0.4, kont2: 1.3, kont3: 1.3 }[inp.model];
+  const mu = env.Mp * 1e6 / (b * dB * dB * fcd), Asreq = (1 - Math.sqrt(Math.max(1 - 2 * mu, 0))) * b * dB * fcd / fyd;
+  const r0 = Math.sqrt(fck) * 1e-3, rr = Math.max(Asreq / (b * dB), 1e-6);
+  let ld = K * (rr <= r0 ? 11 + 1.5 * Math.sqrt(fck) * r0 / rr + 3.2 * Math.sqrt(fck) * (r0 / rr - 1) ** 1.5 : 11 + 1.5 * Math.sqrt(fck) * r0 / rr);
+  ld *= Math.min(1.5, (500 / inp.fyk) * Bt.As / Math.max(Asreq, 1));
+  if (inp.L > 7 && inp.model !== 'konsol') ld *= 7 / inp.L;
+  res.push({ navn: 'Nedbøjning (L/d)', u: (inp.L * 1000 / dB) / ld, tekst: `L/d = ${f(inp.L * 1000 / dB, 1)} ≤ ${f(ld, 1)} (K = ${K})`, ref: 'EC2 7.4.2' });
+  const adv = punktAdv(inp);
+  if (env.B.fag > 1 || inp.model !== 'simpel') adv.push('momentfordeling regnet lineært elastisk med konstant stivhed (ingen omlejring)');
+  return { res, adv, u: Math.max(...res.map(r => r.u)), what: `${b}×${h} ${inp.bet}, ${modelNavn(inp.model)}, L = ${f(inp.L, 2)} m`,
+    mel: [['M_Ed felt / støtte', `${f(env.Mp)} / ${f(env.Mn)} kNm`], ['V_Ed', f(env.V) + ' kN'], ['d bund / top', `${f(dB, 0)} / ${f(dT, 0)} mm`], ['Nødv. A_s felt', f(Asreq, 0) + ' mm²']] };
+}
+
+// ---------- TAGGITTER I STÅL (stangsystem, SHS/RHS) ----------
+function gitterGeo(inp) {
+  const n = Math.max(2, Math.round(inp.fag / 2) * 2), L = inp.L, d = L / n;
+  const N = [], S = [], add = (x, y) => (N.push([x, y]), N.length - 1);
+  const B = [...Array(n + 1).keys()].map(i => add(i * d, 0));
+  let T;
+  if (inp.type === 'warren') {
+    T = [...Array(n).keys()].map(i => add((i + 0.5) * d, inp.h));
+    for (let i = 0; i < n; i++) { S.push([B[i], B[i + 1], 'ug']); S.push([B[i], T[i], 'di']); S.push([T[i], B[i + 1], 'di']); }
+    for (let i = 0; i < n - 1; i++) S.push([T[i], T[i + 1], 'og']);
+  } else {
+    const hy = i => inp.type === 'pratt' ? inp.h : inp.he + (inp.h - inp.he) * (1 - Math.abs(2 * i / n - 1));
+    T = [...Array(n + 1).keys()].map(i => (hy(i) < 0.01 ? B[i] : add(i * d, hy(i))));
+    for (let i = 0; i < n; i++) {
+      S.push([B[i], B[i + 1], 'ug']); S.push([T[i], T[i + 1], 'og']);
+      const di = i < n / 2 ? [T[i], B[i + 1]] : [B[i], T[i + 1]];
+      if (di[0] !== di[1] && !(di[0] === B[i] && di[1] === B[i + 1])) S.push([...di, 'di']);
+    }
+    for (let i = 0; i <= n; i++) if (T[i] !== B[i]) S.push([B[i], T[i], 'lo']);
+  }
+  const top = inp.type === 'warren' ? T.map(t => [t, d]) : T.map((t, i) => [t, i === 0 || i === n ? d / 2 : d]);
+  const bund = B.map((t, i) => [t, i === 0 || i === n ? d / 2 : d]);
+  return { N, S, top, bund, sup: [B[0], B[n]], n, d };
+}
+function gitterAnalyse(geo, A, last) { // A[gruppe] mm², last: [node, Fy kN nedad]
+  const nd = geo.N.length, K = Array.from({ length: 2 * nd }, () => new Array(2 * nd).fill(0)), F = new Array(2 * nd).fill(0);
+  const stang = geo.S.map(([i, j, g]) => { const [x1, y1] = geo.N[i], [x2, y2] = geo.N[j], l = Math.hypot(x2 - x1, y2 - y1); return { i, j, g, l, c: (x2 - x1) / l, s: (y2 - y1) / l }; });
+  for (const s of stang) {
+    const k = E * A[s.g] / (s.l * 1000) / 1000; // kN/mm
+    const v = [-s.c, -s.s, s.c, s.s], d = [2 * s.i, 2 * s.i + 1, 2 * s.j, 2 * s.j + 1];
+    for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) K[d[a]][d[b]] += k * v[a] * v[b];
+  }
+  for (const [n, P] of last) F[2 * n + 1] -= P;
+  const fast = new Set([2 * geo.sup[0], 2 * geo.sup[0] + 1, 2 * geo.sup[1] + 1]);
+  const fri = [...Array(2 * nd).keys()].filter(i => !fast.has(i));
+  const u = new Array(2 * nd).fill(0), x = loes(fri.map(i => fri.map(j => K[i][j])), fri.map(i => F[i]));
+  fri.forEach((i, k) => (u[i] = x[k]));
+  const Ns = stang.map(s => E * A[s.g] / (s.l * 1000) / 1000 * ((u[2 * s.j] - u[2 * s.i]) * s.c + (u[2 * s.j + 1] - u[2 * s.i + 1]) * s.s));
+  return { stang, Ns, u };
+}
+const RORF = navn => ROR.find(r => r[0] === navn);
+function gitter(inp) {
+  const kfi = KFI[inp.cc], geo = gitterGeo(inp);
+  const prof = { og: RORF(inp.og), ug: RORF(inp.ug), di: RORF(inp.di), lo: RORF(inp.lo) };
+  const A = Object.fromEntries(Object.entries(prof).map(([k, r]) => [k, r[5] * 100]));
+  const fy = fyOf(inp.kval, 0), eps = Math.sqrt(235 / fy), l1 = Math.PI * Math.sqrt(E / fy);
+  // laster pr. knude (karakteristisk)
+  const stang0 = geo.S.map(([i, j, g]) => ({ i, j, g, l: Math.hypot(geo.N[j][0] - geo.N[i][0], geo.N[j][1] - geo.N[i][1]) }));
+  const egen = new Array(geo.N.length).fill(0);
+  for (const s of stang0) { const w = prof[s.g][4] * 9.81e-3 * s.l / 2; egen[s.i] += w; egen[s.j] += w; }
+  const Gl = [], Sl = [];
+  geo.top.forEach(([n, t]) => { Gl.push([n, inp.g * t * inp.a]); Sl.push([n, inp.s * t * inp.a]); });
+  geo.bund.forEach(([n, t]) => Gl.push([n, inp.gu * t * inp.a]));
+  egen.forEach((w, n) => w && Gl.push([n, w]));
+  let rG, rS;
+  try { rG = gitterAnalyse(geo, A, Gl); rS = gitterAnalyse(geo, A, Sl); } catch (e) { return { res: [{ navn: 'Geometri', u: 9, tekst: 'Gitteret er ustabilt med disse mål', ref: '' }], adv: [], u: 9, what: 'Ustabilt gitter', mel: [] }; }
+  const komb = [{ navn: 'K1', fG: 1.2 * kfi, fS: 0 }, { navn: 'K2 sne dom.', fG: kfi, fS: 1.5 * kfi }];
+  const navn = { og: 'Overgurt', ug: 'Undergurt', di: 'Diagonaler', lo: 'Lodrette' };
+  const res = [], kraft = {};
+  for (const g of ['og', 'ug', 'di', 'lo']) {
+    const idx = rG.stang.map((s, k) => k).filter(k => rG.stang[k].g === g);
+    if (!idx.length) continue;
+    const [nv, h, b, t, mkg, Acm, Iy, Iz] = prof[g];
+    const Am = Acm * 100, iy = Math.sqrt(Iy / Acm) * 10, iz = Math.sqrt(Iz / Acm) * 10;
+    const ct = Math.max(h, b) / t - 3, kl = ct <= 33 * eps ? 1 : ct <= 38 * eps ? 2 : ct <= 42 * eps ? 3 : 4;
+    let worst = { u: 0 }, Nt = 0, Nc = 0;
+    for (const k of idx) {
+      const s = rG.stang[k];
+      for (const c of komb) {
+        const Nd = c.fG * rG.Ns[k] + c.fS * rS.Ns[k];
+        if (Nd >= 0) { Nt = Math.max(Nt, Nd); const u = Nd / (Am * fy / GM.M0 / 1e3); if (u > worst.u) worst = { u, txt: `træk N_Ed = ${f(Nd)} kN ≤ N_t,Rd = ${f(Am * fy / GM.M0 / 1e3)} kN`, c: c.navn }; }
+        else {
+          Nc = Math.min(Nc, Nd);
+          const Lin = s.l * 1000, Lout = g === 'og' && inp.Lz > 0 ? inp.Lz * 1000 : s.l * 1000;
+          const lam = Math.max(Lin / iy, Lout / iz) / l1, ch = chi(lam, 0.49);
+          const NbRd = ch * Am * fy / GM.M1 / 1e3, u = kl === 4 ? 9 : -Nd / NbRd;
+          if (u > worst.u) worst = { u, txt: `tryk N_Ed = ${f(-Nd)} kN ≤ N_b,Rd = ${f(NbRd)} kN (L_cr = ${f(Math.max(Lin, Lout) / 1000, 2)} m, λ̄ = ${f(lam, 2)}, kurve c${kl === 4 ? ', klasse 4!' : ''})`, c: c.navn };
+        }
+      }
+    }
+    kraft[g] = [Nt, Nc];
+    res.push({ navn: `${navn[g]} ${nv}`, u: worst.u, tekst: `${worst.txt} (${worst.c})`, ref: 'EC3 6.2.3 / 6.3.1' });
+  }
+  // nedbøjning midt: knude i undergurt nærmest midten, karakteristisk sne
+  const mid = geo.sup[0] + geo.n / 2, wS = Math.abs(rS.u[2 * mid + 1]), wG = Math.abs(rG.u[2 * mid + 1]);
+  res.push({ navn: 'Nedbøjning, sne', u: wS / (inp.L * 1000 / 200), tekst: `w = ${f(wS, 1)} mm ≤ L/200 = ${f(inp.L * 5, 1)} mm; w (egenlast) = ${f(wG, 1)} mm`, ref: 'EC3 7.2 DK NA' });
+  const masse = stang0.reduce((s, m) => s + prof[m.g][4] * m.l, 0);
+  const R = (Gl.reduce((s, x) => s + x[1], 0) * kfi + Sl.reduce((s, x) => s + x[1], 0) * 1.5 * kfi) / 2;
+  const svg = gitterSVG(geo, rG, rS, kfi);
+  return { res, svg, adv: ['knudepunkter (EC3-1-8 kap. 7) er ikke kontrolleret – ofte styrende for rørgitre', 'vindsug (tryk i undergurt) og montagestadie er ikke medregnet', 'profildata fra Bjælker/søjler-programmet, status UKONTROLLERET'],
+    u: Math.max(...res.map(r => r.u)), what: `${{ pratt: 'Parallelgitter (N)', warren: 'Parallelgitter (V)', sadel: 'Sadelgitter' }[inp.type]} L = ${f(inp.L, 1)} m, h = ${f(inp.h, 2)} m, ${geo.n} fag, ${inp.kval}`,
+    mel: [['Fagbredde', f(geo.d, 2) + ' m'], ['Antal stænger / knuder', `${geo.S.length} / ${geo.N.length}`], ['Gittervægt', `${f(masse, 0)} kg (${f(masse * 9.81e-3 / (inp.L * inp.a), 2)} kN/m² tag)`], ['Reaktion pr. vederlag (K2)', f(R) + ' kN'], ...Object.entries(kraft).map(([g, [t, c]]) => [navn[g] + ' max træk / tryk', `${f(t)} / ${f(-c)} kN`]), ['Knæklængder', 'i planen = stanglængde; overgurt ud af planen = ' + (inp.Lz > 0 ? f(inp.Lz, 2) + ' m' : 'stanglængde (åse i hver knude)')]] };
+}
+function gitterSVG(geo, rG, rS, kfi) {
+  const xs = geo.N.map(n => n[0]), ys = geo.N.map(n => n[1]), W = Math.max(...xs), H = Math.max(...ys) || 1;
+  const sx = 760 / W, sy = Math.min(sx, 160 / H), X = x => 20 + x * sx, Y = y => 20 + (H - y) * sy;
+  const N = rG.Ns.map((n, k) => kfi * n + 1.5 * kfi * rS.Ns[k]), mx = Math.max(...N.map(Math.abs)) || 1;
+  const linjer = rG.stang.map((s, k) => `<line x1="${X(geo.N[s.i][0]).toFixed(1)}" y1="${Y(geo.N[s.i][1]).toFixed(1)}" x2="${X(geo.N[s.j][0]).toFixed(1)}" y2="${Y(geo.N[s.j][1]).toFixed(1)}" stroke="${N[k] >= 0 ? '#2e6f8e' : '#c8102e'}" stroke-width="${(1.5 + 5 * Math.abs(N[k]) / mx).toFixed(1)}" stroke-linecap="round"/>`).join('');
+  const h = Math.round(58 + H * sy);
+  return `<svg viewBox="0 0 800 ${h}" width="100%" role="img" aria-label="Gitter med stangkræfter">${linjer}<path d="M${X(0)} ${Y(0)} l-8 14 h16z M${X(W)} ${Y(0)} l-8 14 h16z" fill="none" stroke="currentColor"/><text x="20" y="${h - 4}" font-size="12" fill="currentColor">Blå = træk, rød = tryk (K2, stregtykkelse ∝ kraft)</text></svg>`;
+}
+
+if (false) module.exports = Object.assign(module.exports || {}, { bjaelkeFEM, staalbjaelke, traebjaelke2, betonbjaelke2, gitter, gitterGeo });
+
 // ===== MODULDEFINITIONER: felter, beregning, find, opgave =====
 const katOpts = KAT.map(k => [k.id, k.navn + (k.q ? ' – ' + f(k.q) + ' kN/m²' : '')]);
 const trOpts = Object.keys(TRAE).map(k => [k, k]);
@@ -859,6 +1157,9 @@ const LAST_LINJE = [H('Laster'), N('opl', 'Oplandsbredde', 3, 'm'), N('g', 'Egen
 const LAST_OPL = (gE, gT) => [H('Normalkraft'), C('fraOpland', 'Beregn fra opland og etager', true),
   ...W(i => i.fraOpland, [N('Aopl', 'Oplandsareal', 30, 'm²'), N('etager', 'Etager over', 4, ''), N('g', 'Egenlast pr. etage', gE, 'kN/m²'), N('gTag', 'Egenlast tag', gT, 'kN/m²'), S('kat', 'Nyttelast', katOpts, 'B'), N('s', 'Sne s', 0.8, 'kN/m²')]),
   ...W(i => !i.fraOpland, [N('N', 'N_Ed regningsmæssig', 800, 'kN')])];
+const MODEL_F = Lv => [S('model', 'Statisk model', MODELLER, 'simpel'), N('L', 'Spænd L (pr. fag / udkragning)', Lv, 'm')];
+const PUNKT_F = xv => [H('Punktlast (valgfri)'), N('PG', 'Permanent P_G,k', 0, 'kN'), N('PQ', 'Variabel P_Q,k', 0, 'kN'), N('xP', 'Afstand fra venstre ende', xv, 'm')];
+const RORNAVNE = ROR.map(r => r[0]).sort((a, b) => a.localeCompare(b, 'da', { numeric: true }));
 const PROFIL = def => [H('Profil'), S('serie', 'Serie', ['IPE', 'HEA', 'HEB'], def[0]), { t: 'prof', n: 'prof', l: 'Størrelse', v: def[1] }, S('kval', 'Stålkvalitet', ['S235', 'S275', 'S355'], 'S355')];
 
 function stalWrap(r, inp) {
@@ -871,10 +1172,10 @@ const findProf = calc => inp => { for (let i = 0; i < NAVN[inp.serie].length; i+
 const findStep = (n, start, step, max) => calc => inp => { for (let v = start; v <= max + 1e-9; v += step) if (calc({ ...inp, [n]: +v.toFixed(3) }).u <= 1) return { [n]: +v.toFixed(3) }; return null; };
 
 const MODS = {
-  'stal-bjaelke': { mat: 'Stål', navn: 'Bjælke', titel: 'stålbjælke, simpelt understøttet',
-    felter: [...PROFIL(['IPE', 10]), H('Geometri'), N('L', 'Spænd L', 6, 'm'), C('tag', 'Tagbjælke (nedbøjning L/200, ellers L/400)'), ...LAST_LINJE,
-      H('Kipning'), C('fastholdt', 'Trykflangen er fastholdt', true), ...W(i => !i.fastholdt, [N('Lk', 'Afstand mellem sidestøtter (0 = L)', 0, 'm'), C('overflange', 'Last på overflange', true)])],
-    calc: i => { const r = bjaelke(i, snit(i.serie, i.prof)); r.mel = [['Styrende', r.komb.navn], ['q_Ed', f(r.qd, 2) + ' kN/m'], ['M_Ed / V_Ed', f(r.M) + ' kNm / ' + f(r.V) + ' kN']]; return stalWrap(r, i); },
+  'stal-bjaelke': { mat: 'Stål', navn: 'Bjælke', titel: 'stålbjælke',
+    felter: [...PROFIL(['IPE', 10]), H('Statisk model'), ...MODEL_F(6), C('tag', 'Tagbjælke (nedbøjning L/200, ellers L/400)'), ...LAST_LINJE, ...PUNKT_F(3),
+      H('Kipning'), C('fastholdt', 'Trykflangen er fastholdt', true), ...W(i => !i.fastholdt, [N('Lk', 'Afstand mellem sidestøtter (0 = L, konsol 2L)', 0, 'm'), C('overflange', 'Last på overflange', true)])],
+    calc: i => staalbjaelke(i),
     find: 'prof', eftervis: 'bøjning, forskydning, kipning/fastholdelse, nedbøjning, vederlag og endesamlinger', norm: 'DS/EN 1993-1-1 DK NA' },
   'stal-soejle': { mat: 'Stål', navn: 'Søjle', titel: 'stålsøjle, centralt belastet',
     felter: [...PROFIL(['HEB', 5]), H('Længder'), N('L', 'Søjlehøjde', 3.5, 'm'), N('Ly', 'Knæklængde om y', 3.5, 'm'), N('Lz', 'Knæklængde om z', 3.5, 'm'), ...LAST_OPL(5, 4)],
@@ -887,11 +1188,16 @@ const MODS = {
     calc: i => { const r = bolte({ ...i, snit: +i.snit }); r.what = `${i.n} × ${i.str} ${i.kl}`; r.mel = [['d / d0', r.b.d + ' / ' + r.b.d0 + ' mm'], ['A_s', f(r.b.As) + ' mm²'], ['F_v,Rd pr. snit', f(r.FvRd) + ' kN'], ['F_b,Rd', f(r.FbRd) + ' kN'], ['F_t,Rd', f(r.FtRd) + ' kN']]; return r; },
     find: ['n', 1, 1, 40], eftervis: 'bolte, hulrand, gennemlokning, blokforskydning, nettotværsnit og svejsninger', norm: 'DS/EN 1993-1-8 DK NA' },
 
-  'trae-bjaelke': { mat: 'Træ', navn: 'Bjælke', titel: 'træbjælke, simpelt understøttet',
+  'stal-gitter': { mat: 'Stål', navn: 'Taggitter', titel: 'taggitter i stål (SHS/RHS)',
+    felter: [H('Gitter'), S('type', 'Type', [['pratt', 'Parallelgitter, N-gitter'], ['warren', 'Parallelgitter, V-gitter'], ['sadel', 'Sadelgitter (trekant/trapez)']], 'pratt'), N('L', 'Spænd L', 18, 'm'), N('h', 'Højde (sadel: i kip)', 1.8, 'm'), ...W(i => i.type === 'sadel', [N('he', 'Højde ved vederlag (0 = spids)', 0.5, 'm')]), N('fag', 'Antal fag (lige tal)', 8, '', 2), N('a', 'Afstand mellem gitre c/c', 6, 'm'), S('kval', 'Stålkvalitet', ['S235', 'S275', 'S355'], 'S355'),
+      H('Laster (karakteristisk)'), N('g', 'Tag egenlast (ekskl. gitter)', 0.6, 'kN/m²'), N('gu', 'Last på undergurt (installationer)', 0.1, 'kN/m²'), N('s', 'Sne s', 0.8, 'kN/m²'),
+      H('Profiler (SHS/RHS, EN 10219)'), S('og', 'Overgurt', RORNAVNE, 'SHS 120x120x5'), S('ug', 'Undergurt', RORNAVNE, 'SHS 100x100x5'), S('di', 'Diagonaler', RORNAVNE, 'SHS 80x80x4'), ...W(i => i.type !== 'warren', [S('lo', 'Lodrette', RORNAVNE, 'SHS 70x70x4')]), N('Lz', 'Overgurt afstivet ud af planen pr. (0 = hver knude)', 0, 'm')],
+    calc: i => gitter({ ...i, fag: Math.max(2, Math.round(i.fag)) }), find: 'gitter', eftervis: 'stænger, knudepunkter efter EC3-1-8 kap. 7, vindsug, stabilitet ud af planen, vederlag og montage', norm: 'DS/EN 1993-1-1 og 1-8 DK NA' },
+  'trae-bjaelke': { mat: 'Træ', navn: 'Bjælke', titel: 'træbjælke',
     felter: [H('Tværsnit'), S('mat', 'Materiale', trOpts, 'C24'), N('b', 'Bredde b', 45, 'mm'), N('h', 'Højde h', 220, 'mm'), S('ak', 'Anvendelsesklasse', [['1', '1 – opvarmet'], ['2', '2 – uopvarmet, ventileret']], '1'),
-      H('Geometri'), N('L', 'Spænd L', 4, 'm'), C('tag', 'Tagbjælke (sne i stedet for nyttelast i nedbøjning)'), ...LAST_LINJE.map(x => x.n === 'opl' ? { ...x, v: 0.6 } : x.n === 'g' ? { ...x, v: 0.5 } : x.n === 'kat' ? { ...x, v: 'A1' } : x),
-      H('Kipning'), C('fastholdt', 'Trykkant fastholdt (gulv/beklædning)', true), ...W(i => !i.fastholdt, [N('Lk', 'Afstand mellem sidestøtter (0 = L)', 0, 'm'), C('overflange', 'Last på overside', true)])],
-    calc: i => traebjaelke({ ...i, ak: +i.ak }), find: ['h', 95, 5, 1200], eftervis: 'bøjning, forskydning, tryk ⊥ ved vederlag, kipning, nedbøjning og svingninger', norm: 'DS/EN 1995-1-1 DK NA' },
+      H('Statisk model'), ...MODEL_F(4), C('tag', 'Tagbjælke (sne i stedet for nyttelast i nedbøjning)'), ...LAST_LINJE.map(x => x.n === 'opl' ? { ...x, v: 0.6 } : x.n === 'g' ? { ...x, v: 0.5 } : x.n === 'kat' ? { ...x, v: 'A1' } : x), ...PUNKT_F(2),
+      H('Kipning'), C('fastholdt', 'Trykkant fastholdt (gulv/beklædning)', true), ...W(i => !i.fastholdt, [N('Lk', 'Afstand mellem sidestøtter (0 = L, konsol 2L)', 0, 'm'), C('overflange', 'Last på overside', true)])],
+    calc: i => traebjaelke2({ ...i, ak: +i.ak }), find: ['h', 95, 5, 1200], eftervis: 'bøjning, forskydning, tryk ⊥ ved vederlag, kipning, nedbøjning og svingninger', norm: 'DS/EN 1995-1-1 DK NA' },
   'trae-soejle': { mat: 'Træ', navn: 'Søjle', titel: 'træsøjle, centralt belastet',
     felter: [H('Tværsnit'), S('mat', 'Materiale', trOpts, 'GL24h'), N('b', 'Bredde b (svag akse)', 115, 'mm'), N('h', 'Højde h', 115, 'mm'), H('Længder'), N('L', 'Søjlehøjde', 3, 'm'), N('Ly', 'Knæklængde, stærk akse', 3, 'm'), N('Lz', 'Knæklængde, svag akse', 3, 'm'), ...LAST_OPL(1, 1).map(x => x.n === 'N' ? { ...x, v: 60 } : x.n === 'Aopl' ? { ...x, v: 10 } : x.n === 'etager' ? { ...x, v: 1 } : x)],
     calc: i => traesoejle(i), find: ['b', 45, 5, 600], findAlle: ['h'], eftervis: 'søjlevirkning om begge akser, tryk ⊥ ved top/fod, samlinger', norm: 'DS/EN 1995-1-1 DK NA' },
@@ -903,11 +1209,11 @@ const MODS = {
       H('Kraft'), N('F', 'F_Ed regningsmæssig', 10, 'kN'), S('varig', 'Korteste lastvarighed', [['permanent', 'Permanent'], ['langtids', 'Langtids'], ['mellemlang', 'Mellemlang (nyttelast)'], ['korttids', 'Korttids (sne)']], 'mellemlang')],
     calc: i => traesamling(i), find: ['raekker', 1, 1, 20], eftervis: 'bæreevne pr. forbindelsesmiddel efter ETA, afstande, indtrængning og evt. blokbrud', norm: 'DS/EN 1995-1-1 DK NA' },
 
-  'beton-bjaelke': { mat: 'Beton', navn: 'Bjælke', titel: 'armeret betonbjælke, simpelt understøttet',
+  'beton-bjaelke': { mat: 'Beton', navn: 'Bjælke', titel: 'armeret betonbjælke',
     felter: [H('Tværsnit'), S('bet', 'Betonklasse', betOpts, 'C30/37'), N('fyk', 'Armering f_yk', 550, 'MPa'), N('b', 'Bredde b', 300, 'mm'), N('h', 'Højde h', 500, 'mm'),
       H('Armering'), N('n', 'Antal bundjern', 3, '', 1), S('dia', 'Ø bundjern', ['10', '12', '16', '20', '25', '32'], '20'), S('dbo', 'Ø bøjler (0 = ingen)', ['0', '6', '8', '10', '12'], '8'), N('sb', 'Bøjleafstand', 200, 'mm'), N('c', 'Dæklag til bøjle', 30, 'mm'),
-      H('Geometri'), N('L', 'Spænd L', 6, 'm'), ...LAST_LINJE.map(x => x.n === 'g' ? { ...x, v: 5 } : x)],
-    calc: i => betonbjaelke({ ...i, dia: +i.dia, dbo: +i.dbo }), find: ['n', 2, 1, 12], eftervis: 'bøjning, forskydning, forankring ved vederlag, revnevidde og nedbøjning', norm: 'DS/EN 1992-1-1 DK NA' },
+      H('Statisk model'), ...MODEL_F(6), ...W(i => i.model !== 'simpel', [N('nT', 'Antal topjern over støtte', 3, '', 1), S('diaT', 'Ø topjern', ['10', '12', '16', '20', '25', '32'], '16')]), ...LAST_LINJE.map(x => x.n === 'g' ? { ...x, v: 5 } : x), ...PUNKT_F(3)],
+    calc: i => betonbjaelke2({ ...i, dia: +i.dia, dbo: +i.dbo, diaT: +i.diaT, nT: i.model === 'simpel' ? 0 : i.nT }), find: ['n', 2, 1, 12], eftervis: 'bøjning, forskydning, forankring ved vederlag, revnevidde og nedbøjning', norm: 'DS/EN 1992-1-1 DK NA' },
   'beton-soejle': { mat: 'Beton', navn: 'Søjle', titel: 'armeret betonsøjle',
     felter: [H('Tværsnit'), S('bet', 'Betonklasse', betOpts, 'C30/37'), N('fyk', 'Armering f_yk', 550, 'MPa'), N('b', 'Bredde b', 300, 'mm'), N('h', 'Højde h (momentretning)', 300, 'mm'),
       H('Armering'), N('npr', 'Jern pr. side (2 sider)', 2, '', 1), S('dia', 'Ø længdejern', ['12', '16', '20', '25', '32'], '16'), S('dbo', 'Ø bøjler', ['6', '8', '10'], '8'), N('c', 'Dæklag til bøjle', 30, 'mm'),
@@ -951,7 +1257,7 @@ const MODS = {
     calc: i => ankerMur({ ...i, navn: 'ankre' }), find: ['n', 1, 1, 40], eftervis: 'bæreevne efter ankerets ETA for den faktiske sten, kant- og stenafstande, udtræk af hel sten og evt. prøvning', norm: 'ankerets ETA (EAD 330076) og DS/EN 1996-1-1 DK NA' },
 };
 const MATORDER = ['Stål', 'Træ', 'Beton', 'Fundament', 'Samlinger'];
-const SUBORDER = ['beton-bjaelke', 'beton-soejle', 'beton-vaeg', 'praefab', 'stal-bolte', 'svejs', 'anker-beton', 'anker-mur', 'trae-samling'];
+const SUBORDER = ['stal-bjaelke', 'stal-soejle', 'stal-gitter', 'beton-bjaelke', 'beton-soejle', 'beton-vaeg', 'praefab', 'stal-bolte', 'svejs', 'anker-beton', 'anker-mur', 'trae-samling'];
 
 const $ = s => document.querySelector(s);
 const MATS = MATORDER;
@@ -989,7 +1295,7 @@ function build() {
   const v = vals(cur), i = inp(cur);
   $('#form').innerHTML = '<div class="g2">' + felter(cur).map(x => field(x, v[x.n], i)).join('') + '</div>';
   const m = MODS[cur];
-  $('#find').textContent = m.find === 'pfprof' ? 'Find letteste bjælke der holder' : m.find === 'prof' ? 'Find mindste profil der holder' : { n: 'Find antal der holder', h: 'Find mindste højde', b: 'Find mindste tværsnit', t: 'Find mindste tykkelse', B: 'Find mindste bredde', raekker: 'Find antal rækker', a: 'Find mindste halsmål', hef: 'Find mindste forankringsdybde' }[m.find[0]];
+  $('#find').textContent = m.find === 'gitter' ? 'Find letteste profiler' : m.find === 'pfprof' ? 'Find letteste bjælke der holder' : m.find === 'prof' ? 'Find mindste profil der holder' : { n: 'Find antal der holder', h: 'Find mindste højde', b: 'Find mindste tværsnit', t: 'Find mindste tykkelse', B: 'Find mindste bredde', raekker: 'Find antal rækker', a: 'Find mindste halsmål', hef: 'Find mindste forankringsdybde' }[m.find[0]];
   $('#mat').innerHTML = MATS.map(t => { const k = t === 'Samlinger' ? 'stal-bolte' : Object.keys(MODS).find(k => MODS[k].mat === t); return `<a href="#${k}"${MODS[cur].mat === t ? ' aria-current="page"' : ''}>${t}</a>`; }).join('');
   const subs = Object.keys(MODS).filter(k => MODS[k].mat === m.mat).sort((a, b) => SUBORDER.indexOf(a) - SUBORDER.indexOf(b));
   $('#sub').innerHTML = subs.length > 1 ? subs.map(k => `<a href="#${k}"${k === cur ? ' aria-current="page"' : ''}>${MODS[k].navn}</a>`).join('') : '';
@@ -1011,6 +1317,7 @@ function calc() {
   const styr = r.res.reduce((a, c) => (c.u > a.u ? c : a));
   $('#what').textContent = `${r.what} — styrende: ${styr.navn.toLowerCase()}`;
   $('#checks').innerHTML = r.res.map(c => `<div class="chkrow${c.u > 1 ? ' over' : ''}"><b>${esc(c.navn)}</b><div class="bar"><i style="width:${Math.min(100, (isFinite(c.u) ? c.u : 9) * 100)}%"></i></div><span class="pct num">${!isFinite(c.u) || c.u > 5 ? '>500' : Math.round(c.u * 100)} %</span><div class="detail">${esc(c.tekst)} · ${esc(c.ref)}</div></div>`).join('');
+  $('#fig').innerHTML = r.svg || '';
   $('#warn').textContent = r.adv && r.adv.length ? 'Bemærk: ' + r.adv.join('; ') : '';
   $('#mel').innerHTML = [['K_FI (' + i.cc + ')', f(KFI[i.cc], 1)], ...r.mel].map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
   $('#opg').textContent = opgave(m, i, r);
@@ -1048,7 +1355,9 @@ $('#form').addEventListener('input', e => {
 });
 $('#find').addEventListener('click', () => {
   const m = MODS[cur], i = inp(cur);
-  const res = m.find === 'pfprof' ? (() => { const L = pfListe(i.serie), idx = L.map((r, k) => k).sort((a, b) => (L[a][3] || 0) - (L[b][3] || 0) || L[a][1] - L[b][1]); for (const k of idx) if (m.calc({ ...i, prof: k }).u <= 1) return { prof: k }; return null; })() : m.find === 'prof' ? findProf(m.calc)(i) : (() => { const [n, a, st, mx] = m.find; for (let x = a; x <= mx + 1e-9; x += st) { const xv = +x.toFixed(3), o = { [n]: xv }; for (const k of m.findAlle || []) o[k] = xv; if (m.calc({ ...i, ...o }).u <= 1) return o; } return null; })();
+  const res = m.find === 'gitter' ? (() => { const o = { og: i.og, ug: i.ug, di: i.di, lo: i.lo }, navn = { og: 'Overgurt', ug: 'Undergurt', di: 'Diagonaler', lo: 'Lodrette' }, liste = ROR.filter(r => r[0].startsWith('SHS')).map(r => r[0]);
+    for (let pas = 0; pas < 2; pas++) for (const g of ['og', 'ug', 'di', 'lo']) { if (g === 'lo' && i.type === 'warren') continue; const bmax = (g === 'di' || g === 'lo') ? Math.min(RORF(o.og)[2], RORF(o.ug)[2]) : 1e9; for (const nv of liste) { if (RORF(nv)[2] > bmax) continue; o[g] = nv; const r = m.calc({ ...i, ...o }), c = r.res.find(x => x.navn.startsWith(navn[g])); if (c && c.u <= 1) break; } }
+    return m.calc({ ...i, ...o }).u <= 1 ? o : null; })() : m.find === 'pfprof' ? (() => { const L = pfListe(i.serie), idx = L.map((r, k) => k).sort((a, b) => (L[a][3] || 0) - (L[b][3] || 0) || L[a][1] - L[b][1]); for (const k of idx) if (m.calc({ ...i, prof: k }).u <= 1) return { prof: k }; return null; })() : m.find === 'prof' ? findProf(m.calc)(i) : (() => { const [n, a, st, mx] = m.find; for (let x = a; x <= mx + 1e-9; x += st) { const xv = +x.toFixed(3), o = { [n]: xv }; for (const k of m.findAlle || []) o[k] = xv; if (m.calc({ ...i, ...o }).u <= 1) return o; } return null; })();
   if (!res) { $('#msg').textContent = 'Ingen løsning inden for området'; return; }
   Object.assign(vals(cur), res); save(); build();
 });

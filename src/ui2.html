@@ -89,6 +89,7 @@ footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 32px;font-size:13px;
     <div class="what" id="what"></div>
     <div class="scale" aria-hidden="true"><div class="track"></div><div class="ptr" id="ptr" style="left:0"></div>
       <span class="tick" style="left:0%">0</span><span class="tick" style="left:37.5%">50</span><span class="tick" style="left:75%">100 %</span><span class="tick" style="left:100%">133</span></div>
+    <div id="fig" style="margin:0 0 14px;color:var(--mute)"></div>
     <div class="checks" id="checks"></div>
     <div class="warn" id="warn"></div>
     <details><summary>Mellemregninger</summary><table id="mel"></table></details>
@@ -96,7 +97,7 @@ footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 32px;font-size:13px;
     <pre id="opg"></pre>
   </section>
 </main>
-<footer>Overslag, ikke dokumentation. Alle partialkoefficienter er efter DK NA og kontrolleret mod PDF'erne på bygningsreglementet.dk (29-11-2026): K_FI og lastkombinationer K1/K2 (DS/EN 1990 DK NA:2024), nyttelaster og α_n (DS/EN 1991-1-1 DK NA:2024), stål γ_M0 = 1,10, γ_M1 = 1,20, γ_M2 = 1,35 og f_y/f_u efter produktstandard, f = 1 ved kipning (DS/EN 1993-1-1 DK NA:2019 og 1-8 DK NA:2023), træ γ_M = 1,35 konstruktionstræ, 1,30 limtræ, 1,35 dornforbindelser, k_cr = 1,0 og nedbøjning L/400 (DS/EN 1995-1-1 DK NA:2024; k_mod/k_def uændret fra EN), beton γ_c = 1,45, γ_s = 1,20 og v_min (DS/EN 1992-1-1 DK NA:2024), uarmeret beton γ_c = 1,60 og α_cc,pl = 1,0, fundament DA3 med γ_φ = 1,2, γ_cu = 1,8 og anneks D (DS/EN 1997-1 DK NA). Ankre i beton efter DS/EN 1992-4 DK NA:2024 tabel 4.1: γ_Ms = 1,2·f_uk/f_yk ≥ 1,5 (træk), f_uk/f_yk ≥ 1,35 (forskydning), γ_Mc = 1,45·γ_inst; revnet beton ved tvivl. Svejsning efter DS/EN 1993-1-8 med β_w fra tabel 4.1 og γ_M2 = 1,35. Ankre i mur: bæreevner og γ_Mm skal tages fra ankerets ETA (typisk γ_Mm = 2,5) – der findes ingen DK NA-regel for ankre i murværk. Alle med γ_0 = 1,0 og γ_3 = 1,0 (normal kontrol). Fundament: K_FI = 1,0 for CC1 (geoteknik), LC1–LC4 inkl. gunstig egenlast 0,9, i_q = (1 − H/(V + A'c'cot φ))², i_γ = i_q². Præfab-bjælker: Spæncom- og Peikko-katalog fra Bjælker/søjler-programmet (DATA rev. L) – UKONTROLLERET. Ikke-NA-værdier: træsamlinger regnes med Johansen uden rebeffekt – brug skruens ETA til endelig dokumentation.</footer>
+<footer>Overslag, ikke dokumentation. Alle partialkoefficienter er efter DK NA og kontrolleret mod PDF'erne på bygningsreglementet.dk (29-11-2026): K_FI og lastkombinationer K1/K2 (DS/EN 1990 DK NA:2024), nyttelaster og α_n (DS/EN 1991-1-1 DK NA:2024), stål γ_M0 = 1,10, γ_M1 = 1,20, γ_M2 = 1,35 og f_y/f_u efter produktstandard, f = 1 ved kipning (DS/EN 1993-1-1 DK NA:2019 og 1-8 DK NA:2023), træ γ_M = 1,35 konstruktionstræ, 1,30 limtræ, 1,35 dornforbindelser, k_cr = 1,0 og nedbøjning L/400 (DS/EN 1995-1-1 DK NA:2024; k_mod/k_def uændret fra EN), beton γ_c = 1,45, γ_s = 1,20 og v_min (DS/EN 1992-1-1 DK NA:2024), uarmeret beton γ_c = 1,60 og α_cc,pl = 1,0, fundament DA3 med γ_φ = 1,2, γ_cu = 1,8 og anneks D (DS/EN 1997-1 DK NA). Ankre i beton efter DS/EN 1992-4 DK NA:2024 tabel 4.1: γ_Ms = 1,2·f_uk/f_yk ≥ 1,5 (træk), f_uk/f_yk ≥ 1,35 (forskydning), γ_Mc = 1,45·γ_inst; revnet beton ved tvivl. Svejsning efter DS/EN 1993-1-8 med β_w fra tabel 4.1 og γ_M2 = 1,35. Ankre i mur: bæreevner og γ_Mm skal tages fra ankerets ETA (typisk γ_Mm = 2,5) – der findes ingen DK NA-regel for ankre i murværk. Alle med γ_0 = 1,0 og γ_3 = 1,0 (normal kontrol). Fundament: K_FI = 1,0 for CC1 (geoteknik), LC1–LC4 inkl. gunstig egenlast 0,9, i_q = (1 − H/(V + A'c'cot φ))², i_γ = i_q². Bjælker: statiske modeller regnes lineært elastisk (bjælkeelementer), kontinuerte bjælker med mønsterbelastning af de variable laster; nedbøjning for konsol 2L/400. Taggitre: stangsystem med SHS/RHS (EN 10219, knækkurve c), knudepunkter ikke kontrolleret. Præfab-bjælker: Spæncom- og Peikko-katalog fra Bjælker/søjler-programmet (DATA rev. L) – UKONTROLLERET. Ikke-NA-værdier: træsamlinger regnes med Johansen uden rebeffekt – brug skruens ETA til endelig dokumentation.</footer>
 <script>
 {
 /*CORE*/
@@ -104,6 +105,8 @@ footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 32px;font-size:13px;
 /*CORE3*/
 /*DATA*/
 /*CORE4*/
+/*ROR*/
+/*CORE5*/
 /*MODS*/
 const $ = s => document.querySelector(s);
 const MATS = MATORDER;
@@ -141,7 +144,7 @@ function build() {
   const v = vals(cur), i = inp(cur);
   $('#form').innerHTML = '<div class="g2">' + felter(cur).map(x => field(x, v[x.n], i)).join('') + '</div>';
   const m = MODS[cur];
-  $('#find').textContent = m.find === 'pfprof' ? 'Find letteste bjælke der holder' : m.find === 'prof' ? 'Find mindste profil der holder' : { n: 'Find antal der holder', h: 'Find mindste højde', b: 'Find mindste tværsnit', t: 'Find mindste tykkelse', B: 'Find mindste bredde', raekker: 'Find antal rækker', a: 'Find mindste halsmål', hef: 'Find mindste forankringsdybde' }[m.find[0]];
+  $('#find').textContent = m.find === 'gitter' ? 'Find letteste profiler' : m.find === 'pfprof' ? 'Find letteste bjælke der holder' : m.find === 'prof' ? 'Find mindste profil der holder' : { n: 'Find antal der holder', h: 'Find mindste højde', b: 'Find mindste tværsnit', t: 'Find mindste tykkelse', B: 'Find mindste bredde', raekker: 'Find antal rækker', a: 'Find mindste halsmål', hef: 'Find mindste forankringsdybde' }[m.find[0]];
   $('#mat').innerHTML = MATS.map(t => { const k = t === 'Samlinger' ? 'stal-bolte' : Object.keys(MODS).find(k => MODS[k].mat === t); return `<a href="#${k}"${MODS[cur].mat === t ? ' aria-current="page"' : ''}>${t}</a>`; }).join('');
   const subs = Object.keys(MODS).filter(k => MODS[k].mat === m.mat).sort((a, b) => SUBORDER.indexOf(a) - SUBORDER.indexOf(b));
   $('#sub').innerHTML = subs.length > 1 ? subs.map(k => `<a href="#${k}"${k === cur ? ' aria-current="page"' : ''}>${MODS[k].navn}</a>`).join('') : '';
@@ -163,6 +166,7 @@ function calc() {
   const styr = r.res.reduce((a, c) => (c.u > a.u ? c : a));
   $('#what').textContent = `${r.what} — styrende: ${styr.navn.toLowerCase()}`;
   $('#checks').innerHTML = r.res.map(c => `<div class="chkrow${c.u > 1 ? ' over' : ''}"><b>${esc(c.navn)}</b><div class="bar"><i style="width:${Math.min(100, (isFinite(c.u) ? c.u : 9) * 100)}%"></i></div><span class="pct num">${!isFinite(c.u) || c.u > 5 ? '>500' : Math.round(c.u * 100)} %</span><div class="detail">${esc(c.tekst)} · ${esc(c.ref)}</div></div>`).join('');
+  $('#fig').innerHTML = r.svg || '';
   $('#warn').textContent = r.adv && r.adv.length ? 'Bemærk: ' + r.adv.join('; ') : '';
   $('#mel').innerHTML = [['K_FI (' + i.cc + ')', f(KFI[i.cc], 1)], ...r.mel].map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
   $('#opg').textContent = opgave(m, i, r);
@@ -200,7 +204,9 @@ $('#form').addEventListener('input', e => {
 });
 $('#find').addEventListener('click', () => {
   const m = MODS[cur], i = inp(cur);
-  const res = m.find === 'pfprof' ? (() => { const L = pfListe(i.serie), idx = L.map((r, k) => k).sort((a, b) => (L[a][3] || 0) - (L[b][3] || 0) || L[a][1] - L[b][1]); for (const k of idx) if (m.calc({ ...i, prof: k }).u <= 1) return { prof: k }; return null; })() : m.find === 'prof' ? findProf(m.calc)(i) : (() => { const [n, a, st, mx] = m.find; for (let x = a; x <= mx + 1e-9; x += st) { const xv = +x.toFixed(3), o = { [n]: xv }; for (const k of m.findAlle || []) o[k] = xv; if (m.calc({ ...i, ...o }).u <= 1) return o; } return null; })();
+  const res = m.find === 'gitter' ? (() => { const o = { og: i.og, ug: i.ug, di: i.di, lo: i.lo }, navn = { og: 'Overgurt', ug: 'Undergurt', di: 'Diagonaler', lo: 'Lodrette' }, liste = ROR.filter(r => r[0].startsWith('SHS')).map(r => r[0]);
+    for (let pas = 0; pas < 2; pas++) for (const g of ['og', 'ug', 'di', 'lo']) { if (g === 'lo' && i.type === 'warren') continue; const bmax = (g === 'di' || g === 'lo') ? Math.min(RORF(o.og)[2], RORF(o.ug)[2]) : 1e9; for (const nv of liste) { if (RORF(nv)[2] > bmax) continue; o[g] = nv; const r = m.calc({ ...i, ...o }), c = r.res.find(x => x.navn.startsWith(navn[g])); if (c && c.u <= 1) break; } }
+    return m.calc({ ...i, ...o }).u <= 1 ? o : null; })() : m.find === 'pfprof' ? (() => { const L = pfListe(i.serie), idx = L.map((r, k) => k).sort((a, b) => (L[a][3] || 0) - (L[b][3] || 0) || L[a][1] - L[b][1]); for (const k of idx) if (m.calc({ ...i, prof: k }).u <= 1) return { prof: k }; return null; })() : m.find === 'prof' ? findProf(m.calc)(i) : (() => { const [n, a, st, mx] = m.find; for (let x = a; x <= mx + 1e-9; x += st) { const xv = +x.toFixed(3), o = { [n]: xv }; for (const k of m.findAlle || []) o[k] = xv; if (m.calc({ ...i, ...o }).u <= 1) return o; } return null; })();
   if (!res) { $('#msg').textContent = 'Ingen løsning inden for området'; return; }
   Object.assign(vals(cur), res); save(); build();
 });

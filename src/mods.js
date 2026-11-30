@@ -12,6 +12,9 @@ const LAST_LINJE = [H('Laster'), N('opl', 'Oplandsbredde', 3, 'm'), N('g', 'Egen
 const LAST_OPL = (gE, gT) => [H('Normalkraft'), C('fraOpland', 'Beregn fra opland og etager', true),
   ...W(i => i.fraOpland, [N('Aopl', 'Oplandsareal', 30, 'm²'), N('etager', 'Etager over', 4, ''), N('g', 'Egenlast pr. etage', gE, 'kN/m²'), N('gTag', 'Egenlast tag', gT, 'kN/m²'), S('kat', 'Nyttelast', katOpts, 'B'), N('s', 'Sne s', 0.8, 'kN/m²')]),
   ...W(i => !i.fraOpland, [N('N', 'N_Ed regningsmæssig', 800, 'kN')])];
+const MODEL_F = Lv => [S('model', 'Statisk model', MODELLER, 'simpel'), N('L', 'Spænd L (pr. fag / udkragning)', Lv, 'm')];
+const PUNKT_F = xv => [H('Punktlast (valgfri)'), N('PG', 'Permanent P_G,k', 0, 'kN'), N('PQ', 'Variabel P_Q,k', 0, 'kN'), N('xP', 'Afstand fra venstre ende', xv, 'm')];
+const RORNAVNE = ROR.map(r => r[0]).sort((a, b) => a.localeCompare(b, 'da', { numeric: true }));
 const PROFIL = def => [H('Profil'), S('serie', 'Serie', ['IPE', 'HEA', 'HEB'], def[0]), { t: 'prof', n: 'prof', l: 'Størrelse', v: def[1] }, S('kval', 'Stålkvalitet', ['S235', 'S275', 'S355'], 'S355')];
 
 function stalWrap(r, inp) {
@@ -24,10 +27,10 @@ const findProf = calc => inp => { for (let i = 0; i < NAVN[inp.serie].length; i+
 const findStep = (n, start, step, max) => calc => inp => { for (let v = start; v <= max + 1e-9; v += step) if (calc({ ...inp, [n]: +v.toFixed(3) }).u <= 1) return { [n]: +v.toFixed(3) }; return null; };
 
 const MODS = {
-  'stal-bjaelke': { mat: 'Stål', navn: 'Bjælke', titel: 'stålbjælke, simpelt understøttet',
-    felter: [...PROFIL(['IPE', 10]), H('Geometri'), N('L', 'Spænd L', 6, 'm'), C('tag', 'Tagbjælke (nedbøjning L/200, ellers L/400)'), ...LAST_LINJE,
-      H('Kipning'), C('fastholdt', 'Trykflangen er fastholdt', true), ...W(i => !i.fastholdt, [N('Lk', 'Afstand mellem sidestøtter (0 = L)', 0, 'm'), C('overflange', 'Last på overflange', true)])],
-    calc: i => { const r = bjaelke(i, snit(i.serie, i.prof)); r.mel = [['Styrende', r.komb.navn], ['q_Ed', f(r.qd, 2) + ' kN/m'], ['M_Ed / V_Ed', f(r.M) + ' kNm / ' + f(r.V) + ' kN']]; return stalWrap(r, i); },
+  'stal-bjaelke': { mat: 'Stål', navn: 'Bjælke', titel: 'stålbjælke',
+    felter: [...PROFIL(['IPE', 10]), H('Statisk model'), ...MODEL_F(6), C('tag', 'Tagbjælke (nedbøjning L/200, ellers L/400)'), ...LAST_LINJE, ...PUNKT_F(3),
+      H('Kipning'), C('fastholdt', 'Trykflangen er fastholdt', true), ...W(i => !i.fastholdt, [N('Lk', 'Afstand mellem sidestøtter (0 = L, konsol 2L)', 0, 'm'), C('overflange', 'Last på overflange', true)])],
+    calc: i => staalbjaelke(i),
     find: 'prof', eftervis: 'bøjning, forskydning, kipning/fastholdelse, nedbøjning, vederlag og endesamlinger', norm: 'DS/EN 1993-1-1 DK NA' },
   'stal-soejle': { mat: 'Stål', navn: 'Søjle', titel: 'stålsøjle, centralt belastet',
     felter: [...PROFIL(['HEB', 5]), H('Længder'), N('L', 'Søjlehøjde', 3.5, 'm'), N('Ly', 'Knæklængde om y', 3.5, 'm'), N('Lz', 'Knæklængde om z', 3.5, 'm'), ...LAST_OPL(5, 4)],
@@ -40,11 +43,16 @@ const MODS = {
     calc: i => { const r = bolte({ ...i, snit: +i.snit }); r.what = `${i.n} × ${i.str} ${i.kl}`; r.mel = [['d / d0', r.b.d + ' / ' + r.b.d0 + ' mm'], ['A_s', f(r.b.As) + ' mm²'], ['F_v,Rd pr. snit', f(r.FvRd) + ' kN'], ['F_b,Rd', f(r.FbRd) + ' kN'], ['F_t,Rd', f(r.FtRd) + ' kN']]; return r; },
     find: ['n', 1, 1, 40], eftervis: 'bolte, hulrand, gennemlokning, blokforskydning, nettotværsnit og svejsninger', norm: 'DS/EN 1993-1-8 DK NA' },
 
-  'trae-bjaelke': { mat: 'Træ', navn: 'Bjælke', titel: 'træbjælke, simpelt understøttet',
+  'stal-gitter': { mat: 'Stål', navn: 'Taggitter', titel: 'taggitter i stål (SHS/RHS)',
+    felter: [H('Gitter'), S('type', 'Type', [['pratt', 'Parallelgitter, N-gitter'], ['warren', 'Parallelgitter, V-gitter'], ['sadel', 'Sadelgitter (trekant/trapez)']], 'pratt'), N('L', 'Spænd L', 18, 'm'), N('h', 'Højde (sadel: i kip)', 1.8, 'm'), ...W(i => i.type === 'sadel', [N('he', 'Højde ved vederlag (0 = spids)', 0.5, 'm')]), N('fag', 'Antal fag (lige tal)', 8, '', 2), N('a', 'Afstand mellem gitre c/c', 6, 'm'), S('kval', 'Stålkvalitet', ['S235', 'S275', 'S355'], 'S355'),
+      H('Laster (karakteristisk)'), N('g', 'Tag egenlast (ekskl. gitter)', 0.6, 'kN/m²'), N('gu', 'Last på undergurt (installationer)', 0.1, 'kN/m²'), N('s', 'Sne s', 0.8, 'kN/m²'),
+      H('Profiler (SHS/RHS, EN 10219)'), S('og', 'Overgurt', RORNAVNE, 'SHS 120x120x5'), S('ug', 'Undergurt', RORNAVNE, 'SHS 100x100x5'), S('di', 'Diagonaler', RORNAVNE, 'SHS 80x80x4'), ...W(i => i.type !== 'warren', [S('lo', 'Lodrette', RORNAVNE, 'SHS 70x70x4')]), N('Lz', 'Overgurt afstivet ud af planen pr. (0 = hver knude)', 0, 'm')],
+    calc: i => gitter({ ...i, fag: Math.max(2, Math.round(i.fag)) }), find: 'gitter', eftervis: 'stænger, knudepunkter efter EC3-1-8 kap. 7, vindsug, stabilitet ud af planen, vederlag og montage', norm: 'DS/EN 1993-1-1 og 1-8 DK NA' },
+  'trae-bjaelke': { mat: 'Træ', navn: 'Bjælke', titel: 'træbjælke',
     felter: [H('Tværsnit'), S('mat', 'Materiale', trOpts, 'C24'), N('b', 'Bredde b', 45, 'mm'), N('h', 'Højde h', 220, 'mm'), S('ak', 'Anvendelsesklasse', [['1', '1 – opvarmet'], ['2', '2 – uopvarmet, ventileret']], '1'),
-      H('Geometri'), N('L', 'Spænd L', 4, 'm'), C('tag', 'Tagbjælke (sne i stedet for nyttelast i nedbøjning)'), ...LAST_LINJE.map(x => x.n === 'opl' ? { ...x, v: 0.6 } : x.n === 'g' ? { ...x, v: 0.5 } : x.n === 'kat' ? { ...x, v: 'A1' } : x),
-      H('Kipning'), C('fastholdt', 'Trykkant fastholdt (gulv/beklædning)', true), ...W(i => !i.fastholdt, [N('Lk', 'Afstand mellem sidestøtter (0 = L)', 0, 'm'), C('overflange', 'Last på overside', true)])],
-    calc: i => traebjaelke({ ...i, ak: +i.ak }), find: ['h', 95, 5, 1200], eftervis: 'bøjning, forskydning, tryk ⊥ ved vederlag, kipning, nedbøjning og svingninger', norm: 'DS/EN 1995-1-1 DK NA' },
+      H('Statisk model'), ...MODEL_F(4), C('tag', 'Tagbjælke (sne i stedet for nyttelast i nedbøjning)'), ...LAST_LINJE.map(x => x.n === 'opl' ? { ...x, v: 0.6 } : x.n === 'g' ? { ...x, v: 0.5 } : x.n === 'kat' ? { ...x, v: 'A1' } : x), ...PUNKT_F(2),
+      H('Kipning'), C('fastholdt', 'Trykkant fastholdt (gulv/beklædning)', true), ...W(i => !i.fastholdt, [N('Lk', 'Afstand mellem sidestøtter (0 = L, konsol 2L)', 0, 'm'), C('overflange', 'Last på overside', true)])],
+    calc: i => traebjaelke2({ ...i, ak: +i.ak }), find: ['h', 95, 5, 1200], eftervis: 'bøjning, forskydning, tryk ⊥ ved vederlag, kipning, nedbøjning og svingninger', norm: 'DS/EN 1995-1-1 DK NA' },
   'trae-soejle': { mat: 'Træ', navn: 'Søjle', titel: 'træsøjle, centralt belastet',
     felter: [H('Tværsnit'), S('mat', 'Materiale', trOpts, 'GL24h'), N('b', 'Bredde b (svag akse)', 115, 'mm'), N('h', 'Højde h', 115, 'mm'), H('Længder'), N('L', 'Søjlehøjde', 3, 'm'), N('Ly', 'Knæklængde, stærk akse', 3, 'm'), N('Lz', 'Knæklængde, svag akse', 3, 'm'), ...LAST_OPL(1, 1).map(x => x.n === 'N' ? { ...x, v: 60 } : x.n === 'Aopl' ? { ...x, v: 10 } : x.n === 'etager' ? { ...x, v: 1 } : x)],
     calc: i => traesoejle(i), find: ['b', 45, 5, 600], findAlle: ['h'], eftervis: 'søjlevirkning om begge akser, tryk ⊥ ved top/fod, samlinger', norm: 'DS/EN 1995-1-1 DK NA' },
@@ -56,11 +64,11 @@ const MODS = {
       H('Kraft'), N('F', 'F_Ed regningsmæssig', 10, 'kN'), S('varig', 'Korteste lastvarighed', [['permanent', 'Permanent'], ['langtids', 'Langtids'], ['mellemlang', 'Mellemlang (nyttelast)'], ['korttids', 'Korttids (sne)']], 'mellemlang')],
     calc: i => traesamling(i), find: ['raekker', 1, 1, 20], eftervis: 'bæreevne pr. forbindelsesmiddel efter ETA, afstande, indtrængning og evt. blokbrud', norm: 'DS/EN 1995-1-1 DK NA' },
 
-  'beton-bjaelke': { mat: 'Beton', navn: 'Bjælke', titel: 'armeret betonbjælke, simpelt understøttet',
+  'beton-bjaelke': { mat: 'Beton', navn: 'Bjælke', titel: 'armeret betonbjælke',
     felter: [H('Tværsnit'), S('bet', 'Betonklasse', betOpts, 'C30/37'), N('fyk', 'Armering f_yk', 550, 'MPa'), N('b', 'Bredde b', 300, 'mm'), N('h', 'Højde h', 500, 'mm'),
       H('Armering'), N('n', 'Antal bundjern', 3, '', 1), S('dia', 'Ø bundjern', ['10', '12', '16', '20', '25', '32'], '20'), S('dbo', 'Ø bøjler (0 = ingen)', ['0', '6', '8', '10', '12'], '8'), N('sb', 'Bøjleafstand', 200, 'mm'), N('c', 'Dæklag til bøjle', 30, 'mm'),
-      H('Geometri'), N('L', 'Spænd L', 6, 'm'), ...LAST_LINJE.map(x => x.n === 'g' ? { ...x, v: 5 } : x)],
-    calc: i => betonbjaelke({ ...i, dia: +i.dia, dbo: +i.dbo }), find: ['n', 2, 1, 12], eftervis: 'bøjning, forskydning, forankring ved vederlag, revnevidde og nedbøjning', norm: 'DS/EN 1992-1-1 DK NA' },
+      H('Statisk model'), ...MODEL_F(6), ...W(i => i.model !== 'simpel', [N('nT', 'Antal topjern over støtte', 3, '', 1), S('diaT', 'Ø topjern', ['10', '12', '16', '20', '25', '32'], '16')]), ...LAST_LINJE.map(x => x.n === 'g' ? { ...x, v: 5 } : x), ...PUNKT_F(3)],
+    calc: i => betonbjaelke2({ ...i, dia: +i.dia, dbo: +i.dbo, diaT: +i.diaT, nT: i.model === 'simpel' ? 0 : i.nT }), find: ['n', 2, 1, 12], eftervis: 'bøjning, forskydning, forankring ved vederlag, revnevidde og nedbøjning', norm: 'DS/EN 1992-1-1 DK NA' },
   'beton-soejle': { mat: 'Beton', navn: 'Søjle', titel: 'armeret betonsøjle',
     felter: [H('Tværsnit'), S('bet', 'Betonklasse', betOpts, 'C30/37'), N('fyk', 'Armering f_yk', 550, 'MPa'), N('b', 'Bredde b', 300, 'mm'), N('h', 'Højde h (momentretning)', 300, 'mm'),
       H('Armering'), N('npr', 'Jern pr. side (2 sider)', 2, '', 1), S('dia', 'Ø længdejern', ['12', '16', '20', '25', '32'], '16'), S('dbo', 'Ø bøjler', ['6', '8', '10'], '8'), N('c', 'Dæklag til bøjle', 30, 'mm'),
@@ -104,4 +112,4 @@ const MODS = {
     calc: i => ankerMur({ ...i, navn: 'ankre' }), find: ['n', 1, 1, 40], eftervis: 'bæreevne efter ankerets ETA for den faktiske sten, kant- og stenafstande, udtræk af hel sten og evt. prøvning', norm: 'ankerets ETA (EAD 330076) og DS/EN 1996-1-1 DK NA' },
 };
 const MATORDER = ['Stål', 'Træ', 'Beton', 'Fundament', 'Samlinger'];
-const SUBORDER = ['beton-bjaelke', 'beton-soejle', 'beton-vaeg', 'praefab', 'stal-bolte', 'svejs', 'anker-beton', 'anker-mur', 'trae-samling'];
+const SUBORDER = ['stal-bjaelke', 'stal-soejle', 'stal-gitter', 'beton-bjaelke', 'beton-soejle', 'beton-vaeg', 'praefab', 'stal-bolte', 'svejs', 'anker-beton', 'anker-mur', 'trae-samling'];
