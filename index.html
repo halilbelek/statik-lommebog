@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statik-lommebog</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rolig, præcis, som et måleinstrument på faglederens skrivebord.
+   IDEA: en udnyttelsesmåler — én lang skala 0–100 % med en orange viser.
+   PICTURE: det store resultat + skalaen, og under den hver eftervisning som en lille måler.
+   COLOUR and TYPE: aluminium, sort og orange viser; Geist 500 + Geist Mono til tal.
+   LAYOUT: indtastning til venstre, aflæsning til højre; stablet på telefon. */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1d1f22);--ink:light-dark(#111,#ececee);--mute:light-dark(#5b5f66,#9ca1a9);--line:light-dark(#c9ccd1,#33363b);--acc:#ff4f00;--ok:light-dark(#1d7a46,#4cc27f);--bad:light-dark(#c8102e,#ff6a6a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+.num{font-family:"Geist Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+header{padding:20px max(4vw,16px) 0;max-width:1240px;margin:auto}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.05;margin:0 0 4px;font-weight:600;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+nav a{padding:10px 14px;border-radius:8px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--panel);font-weight:500;min-height:44px;display:flex;align-items:center}
+nav a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav.sub a{min-height:38px;padding:6px 12px;font-size:14px;background:transparent}
+nav.sub{margin-top:8px}
+nav.sub a[aria-current]{background:var(--ink);color:var(--bg)}
+.cc{margin-left:auto;display:flex!important;gap:8px;align-items:center;font-size:14px;color:var(--mute)}.cc select{margin:0}
+main{max-width:1240px;margin:auto;padding:16px max(4vw,16px) 40px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.cc{margin-left:0}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+fieldset{border:0;margin:0 0 6px;padding:0}
+legend.lg{grid-column:1/-1;font-weight:600;font-size:15px;padding-top:12px;margin-top:4px;border-top:1px solid var(--line);color:var(--ink)}
+legend.lg:first-of-type{border:0;padding-top:0}
+label.full{grid-column:1/-1}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px}
+label{display:block;font-size:13px;color:var(--mute)}
+label>input,label>select,label>button{display:block;margin-top:4px}
+label.chk{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:15px;color:var(--ink);min-height:44px}
+input,select{font:16px Geist,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--acc)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.unit{font-size:12px}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+button{font:500 15px Geist,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.sec{background:transparent;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.readout{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.big{font-size:clamp(56px,9vw,96px);line-height:1;font-weight:500}
+.verdict{font-size:22px;font-weight:600}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
+.what{color:var(--mute);margin:6px 0 14px}
+.scale{position:relative;height:56px;margin:8px 0 18px}
+.scale .track{position:absolute;left:0;right:0;top:22px;height:10px;border-radius:5px;background:linear-gradient(90deg,light-dark(#d4d7db,#2b2e33) 0 75%,light-dark(#f2c9b4,#4a2a1c) 75% 100%)}
+.scale .tick{position:absolute;top:36px;font-size:12px;color:var(--mute);transform:translateX(-50%)}
+.scale .ptr{position:absolute;top:8px;width:4px;height:38px;background:var(--acc);border-radius:2px;transform:translateX(-50%);transition:left .35s ease}
+@media(prefers-reduced-motion:reduce){.scale .ptr{transition:none}}
+.checks{display:grid;gap:10px}
+.chkrow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em;gap:10px;align-items:center}
+.chkrow .bar{height:8px;border-radius:4px;background:light-dark(#dcdfe3,#2b2e33);overflow:hidden}
+.chkrow .bar i{display:block;height:100%;background:var(--ink)}
+.chkrow.over .bar i{background:var(--bad)}
+.chkrow b{font-weight:500}
+.chkrow .pct{text-align:right;white-space:nowrap}
+.detail{grid-column:1/-1;font-size:13px;color:var(--mute);margin-top:-4px}
+details{margin-top:14px}summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;font-size:14px}td{padding:5px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:right;white-space:nowrap}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;font:13px/1.5 "Geist Mono",monospace;margin:10px 0 0}
+.warn{font-size:13px;color:var(--bad);margin:8px 0 0}
+footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 32px;font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+@media(max-width:600px){.chkrow{grid-template-columns:minmax(0,1fr) 4.5em}.chkrow .bar{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Statik-lommebog</h1>
+  <p class="sub">Hurtige overslag før du sætter en ingeniør i gang. Stål, træ, beton, murværk og fundament efter Eurocodes med DK NA.</p>
+  <nav id="mat"></nav>
+  <nav id="sub" class="sub"></nav>
+</header>
+<main>
+  <section class="card"><form id="form" onsubmit="return false"></form>
+    <div class="row" style="margin-top:12px"><button type="button" class="sec" id="find">Find mindste der holder</button><button type="button" class="sec" id="reset">Nulstil felter</button></div>
+  </section>
+  <section class="card" id="out" aria-live="polite">
+    <div class="readout"><span class="big" id="pct" style="font-variant-numeric:tabular-nums">–</span><span class="verdict" id="verdict"></span></div>
+    <div class="what" id="what"></div>
+    <div class="scale" aria-hidden="true"><div class="track"></div><div class="ptr" id="ptr" style="left:0"></div>
+      <span class="tick" style="left:0%">0</span><span class="tick" style="left:37.5%">50</span><span class="tick" style="left:75%">100 %</span><span class="tick" style="left:100%">133</span></div>
+    <div class="checks" id="checks"></div>
+    <div class="warn" id="warn"></div>
+    <details><summary>Mellemregninger</summary><table id="mel"></table></details>
+    <div class="row" style="margin-top:14px"><button type="button" id="copy">Kopiér som opgave</button><span id="msg" class="what" style="margin:0"></span></div>
+    <pre id="opg"></pre>
+  </section>
+</main>
+<footer>Overslag, ikke dokumentation. Alle partialkoefficienter er efter DK NA og kontrolleret mod PDF'erne på bygningsreglementet.dk (29-11-2026): K_FI og lastkombinationer K1/K2 (DS/EN 1990 DK NA:2024), nyttelaster og α_n (DS/EN 1991-1-1 DK NA:2024), stål γ_M0 = 1,10, γ_M1 = 1,20, γ_M2 = 1,35 og f_y/f_u efter produktstandard, f = 1 ved kipning (DS/EN 1993-1-1 DK NA:2019 og 1-8 DK NA:2023), træ γ_M = 1,35 konstruktionstræ, 1,30 limtræ, 1,35 dornforbindelser, k_cr = 1,0 og nedbøjning L/400 (DS/EN 1995-1-1 DK NA:2024; k_mod/k_def uændret fra EN), beton γ_c = 1,45, γ_s = 1,20 og v_min (DS/EN 1992-1-1 DK NA:2024), murværk γ_M = 1,60/1,70 (DS/EN 1996-1-1 DK NA:2019), fundament DA3 med γ_φ = 1,2, γ_cu = 1,8 og anneks D (DS/EN 1997-1 DK NA). Ankre i beton efter DS/EN 1992-4 DK NA:2024 tabel 4.1: γ_Ms = 1,2·f_uk/f_yk ≥ 1,5 (træk), f_uk/f_yk ≥ 1,35 (forskydning), γ_Mc = 1,45·γ_inst; revnet beton ved tvivl. Svejsning efter DS/EN 1993-1-8 med β_w fra tabel 4.1 og γ_M2 = 1,35. Ankre i mur: bæreevner og γ_Mm skal tages fra ankerets ETA (typisk γ_Mm = 2,5) – der findes ingen DK NA-regel for ankre i murværk. Alle med γ_0 = 1,0 og γ_3 = 1,0 (normal kontrol). Ikke-NA-værdier: murværkets f_k og E er Kogebog EC6-eksempler; træsamlinger regnes med Johansen uden rebeffekt – brug skruens ETA til endelig dokumentation.</footer>
+<script>
+{
+// ===== KERNE: normværdier, profiler og beregninger (ingen DOM) =====
+const E = 210000, G = 81000; // MPa
+const KFI = { CC1: 0.9, CC2: 1.0, CC3: 1.1 }; // DS/EN 1990 DK NA tab. A1.2(B+C)
+const GM = { M0: 1.10, M1: 1.20, M2: 1.35 }; // DS/EN 1993-1-1/1-8 DK NA, γ0=1,0 (K1/K2), γ3=1,0
+
+// Nyttelast DS/EN 1991-1-1 DK NA tab. 6.2 + ψ fra DS/EN 1990 DK NA tab. A1.1
+const KAT = [
+  { id: 'A1', navn: 'A1 Bolig', q: 1.5, Q: 2.0, psi0: 0.5 },
+  { id: 'A4', navn: 'A4 Trapper/adgangsveje', q: 3.0, Q: 2.0, psi0: 0.5 },
+  { id: 'A5', navn: 'A5 Altaner', q: 2.5, Q: 2.0, psi0: 0.5 },
+  { id: 'B', navn: 'B Kontor', q: 2.5, Q: 2.5, psi0: 0.6 },
+  { id: 'C1', navn: 'C1 Samling, borde', q: 2.5, Q: 3.0, psi0: 0.6 },
+  { id: 'C2', navn: 'C2 Samling, faste pladser', q: 4.0, Q: 3.0, psi0: 0.6 },
+  { id: 'C3', navn: 'C3–C5 Samling, åbent', q: 5.0, Q: 4.0, psi0: 0.6 },
+  { id: 'D1', navn: 'D1 Mindre butik', q: 4.0, Q: 4.0, psi0: 0.6 },
+  { id: 'D2', navn: 'D2 Større butik/arkiv', q: 5.0, Q: 7.0, psi0: 0.6 },
+  { id: 'E', navn: 'E Lager/erhverv', q: 7.5, Q: 7.0, psi0: 0.8 },
+  { id: 'H', navn: 'H Tag (ikke samtidig m. sne)', q: 0, Q: 1.5, psi0: 0 },
+  { id: '0', navn: 'Ingen nyttelast', q: 0, Q: 0, psi0: 0 },
+];
+
+// Profiler: h, b, tw, tf, r [mm]
+const PROF = {
+  IPE: [[80,46,3.8,5.2,5],[100,55,4.1,5.7,7],[120,64,4.4,6.3,7],[140,73,4.7,6.9,7],[160,82,5,7.4,9],[180,91,5.3,8,9],[200,100,5.6,8.5,12],[220,110,5.9,9.2,12],[240,120,6.2,9.8,15],[270,135,6.6,10.2,15],[300,150,7.1,10.7,15],[330,160,7.5,11.5,18],[360,170,8,12.7,18],[400,180,8.6,13.5,21],[450,190,9.4,14.6,21],[500,200,10.2,16,21],[550,210,11.1,17.2,24],[600,220,12,19,24]],
+  HEA: [[96,100,5,8,12],[114,120,5,8,12],[133,140,5.5,8.5,12],[152,160,6,9,15],[171,180,6,9.5,15],[190,200,6.5,10,18],[210,220,7,11,18],[230,240,7.5,12,21],[250,260,7.5,12.5,24],[270,280,8,13,24],[290,300,8.5,14,27],[310,300,9,15.5,27],[330,300,9.5,16.5,27],[350,300,10,17.5,27],[390,300,11,19,27],[440,300,11.5,21,27],[490,300,12,23,27]],
+  HEB: [[100,100,6,10,12],[120,120,6.5,11,12],[140,140,7,12,12],[160,160,8,13,15],[180,180,8.5,14,15],[200,200,9,15,18],[220,220,9.5,16,18],[240,240,10,17,21],[260,260,10,17.5,24],[280,280,10.5,18,24],[300,300,11,19,27],[320,300,11.5,20.5,27],[340,300,12,21.5,27],[360,300,12.5,22.5,27],[400,300,13.5,24,27],[450,300,14,26,27],[500,300,14.5,28,27]],
+};
+const NAVN = { IPE: [80,100,120,140,160,180,200,220,240,270,300,330,360,400,450,500,550,600], HEA: [100,120,140,160,180,200,220,240,260,280,300,320,340,360,400,450,500], HEB: [100,120,140,160,180,200,220,240,260,280,300,320,340,360,400,450,500] };
+
+// Tværsnitskonstanter fra mål, numerisk integration i strimler (inkl. rundinger)
+function snit(serie, i) {
+  const [h, b, tw, tf, r] = PROF[serie][i];
+  const n = 4000, dy = (h / 2) / n;
+  let A = 0, Iy = 0, Sy = 0, Iz = 0;
+  for (let k = 0; k < n; k++) {
+    const y = (k + 0.5) * dy;           // afstand fra tyngdepunkt
+    const d = h / 2 - y;                // afstand fra yderkant
+    let w;
+    if (d <= tf) w = b;
+    else if (d <= tf + r) { const s = d - tf; w = tw + 2 * (r - Math.sqrt(r * r - (r - s) * (r - s))); }
+    else w = tw;
+    A += 2 * w * dy; Iy += 2 * w * y * y * dy; Sy += w * y * dy; Iz += 2 * w ** 3 / 12 * dy;
+  }
+  const Wpl = 2 * Sy, Wel = Iy / (h / 2), Wplz = null;
+  const Av = Math.max(A - 2 * b * tf + (tw + 2 * r) * tf, (h - 2 * tf) * tw);
+  const a = -0.042 + 0.2204 * tw / tf + 0.1355 * r / tf - 0.0865 * r * tw / tf ** 2 - 0.0725 * tw ** 2 / tf ** 2;
+  const D = ((tf + r) ** 2 + tw * (r + tw / 4)) / (2 * r + tf);
+  const It = 2 / 3 * b * tf ** 3 + 1 / 3 * (h - 2 * tf) * tw ** 3 + 2 * a * D ** 4 - 0.42 * tf ** 4;
+  const Iw = Iz * (h - tf) ** 2 / 4;
+  return { navn: serie + ' ' + NAVN[serie][i], serie, i, h, b, tw, tf, r, A, Iy, Iz, Wpl, Wel, Av, It, Iw,
+    iy: Math.sqrt(Iy / A), iz: Math.sqrt(Iz / A), m: A * 7850e-6 /* kg/m */ };
+}
+
+// Flydespænding efter produktstandard EN 10025-2 (DK NA vælger 3.2.1(1) a)
+function fyOf(kval, t) {
+  const tab = { S235: [235, 225, 215], S275: [275, 265, 255], S355: [355, 345, 335] }[kval];
+  return t <= 16 ? tab[0] : t <= 40 ? tab[1] : tab[2];
+}
+function fuOf(kval) { return { S235: 360, S275: 410, S355: 470 }[kval]; }
+
+function klasse(p, fy, tryk) {
+  const eps = Math.sqrt(235 / fy);
+  const cf = (p.b - p.tw - 2 * p.r) / 2 / p.tf;
+  const cw = (p.h - 2 * p.tf - 2 * p.r) / p.tw;
+  const kf = cf <= 9 * eps ? 1 : cf <= 10 * eps ? 2 : cf <= 14 * eps ? 3 : 4;
+  const lw = tryk ? [33, 38, 42] : [72, 83, 124];
+  const kw = cw <= lw[0] * eps ? 1 : cw <= lw[1] * eps ? 2 : cw <= lw[2] * eps ? 3 : 4;
+  return Math.max(kf, kw);
+}
+
+function chi(lam, alfa, lam0 = 0.2, beta = 1) {
+  if (lam <= lam0) return 1;
+  const Phi = 0.5 * (1 + alfa * (lam - lam0) + beta * lam * lam);
+  return Math.min(1, 1 / (Phi + Math.sqrt(Phi * Phi - beta * lam * lam)), beta < 1 ? 1 / (lam * lam) : 1);
+}
+
+// Lastkombinationer K1 og K2 (6.10a/b) for linjelaster [kN/m]
+function kombiner(gk, qk, sk, psiQ, psiS, kfi) {
+  const K1 = 1.2 * kfi * gk;
+  const K2q = kfi * gk + 1.5 * kfi * qk + 1.5 * psiS * kfi * sk;
+  const K2s = kfi * gk + 1.5 * kfi * sk + 1.5 * psiQ * kfi * qk;
+  const list = [
+    { navn: 'K1 (6.10a) kun permanent', v: K1 },
+    { navn: 'K2 (6.10b) nyttelast dominerende', v: K2q },
+    { navn: 'K2 (6.10b) sne dominerende', v: K2s },
+  ];
+  return list.reduce((a, c) => (c.v > a.v ? c : a));
+}
+
+// ---------- STÅLBJÆLKE, simpelt understøttet ----------
+function bjaelke(inp, p) {
+  const kfi = KFI[inp.cc];
+  const kat = KAT.find(k => k.id === inp.kat);
+  const L = inp.L; // m
+  const egen = p.m * 9.81e-3; // kN/m
+  const gk = inp.g * inp.opl + inp.gLin + egen;
+  const qk = kat.q * inp.opl;
+  const sk = inp.s * inp.opl;
+  const psiS = kat.id === 'E' ? 0.6 : 0.3;
+  const komb = kombiner(gk, qk, sk, kat.psi0, psiS, kfi);
+  const qd = komb.v;
+  const fy = fyOf(inp.kval, p.tf);
+  const kl = klasse(p, fy, false);
+  const M = qd * L * L / 8, V = qd * L / 2;
+  const W = kl <= 2 ? p.Wpl : p.Wel;
+  const McRd = W * fy / GM.M0 / 1e6; // kNm
+  const VplRd = p.Av * fy / Math.sqrt(3) / GM.M0 / 1e3; // kN
+  const res = [];
+  res.push({ navn: 'Bøjning', u: M / McRd, tekst: `M_Ed = ${f(M)} kNm ≤ M_c,Rd = ${f(McRd)} kNm`, ref: 'EC3 6.2.5' });
+  res.push({ navn: 'Forskydning', u: V / VplRd, tekst: `V_Ed = ${f(V)} kN ≤ V_pl,Rd = ${f(VplRd)} kN` + (V > 0.5 * VplRd ? ' — over 50 %: M–V samspil skal eftervises' : ''), ref: 'EC3 6.2.6' });
+  let Mcr = null, lamLT = null, chiLT = 1;
+  if (!inp.fastholdt) {
+    const Lc = (inp.Lk > 0 ? inp.Lk : L) * 1000; // mm
+    const C1 = 1.13, C2 = 0.454, zg = inp.overflange ? p.h / 2 : 0;
+    const a = Math.PI ** 2 * E * p.Iz / Lc ** 2;
+    Mcr = C1 * a * (Math.sqrt(p.Iw / p.Iz + Lc ** 2 * G * p.It / (Math.PI ** 2 * E * p.Iz) + (C2 * zg) ** 2) - C2 * zg) / 1e6;
+    lamLT = Math.sqrt(W * fy / 1e6 / Mcr);
+    const alfaLT = p.h / p.b <= 2 ? 0.34 : 0.49;
+    chiLT = chi(lamLT, alfaLT, 0.4, 0.75);
+    const MbRd = chiLT * W * fy / GM.M1 / 1e6;
+    res.push({ navn: 'Kipning', u: M / MbRd, tekst: `M_cr = ${f(Mcr)} kNm, λ̄_LT = ${f(lamLT, 2)}, χ_LT = ${f(chiLT, 2)} → M_b,Rd = ${f(MbRd)} kNm`, ref: 'EC3 6.3.2.3 + DK NA (f = 1)' });
+  }
+  const EI = E * p.Iy / 1e9; // kNm²  (E MPa * mm4 = Nmm² -> /1e9 kNm²)
+  const wVar = 5 * (inp.tag ? sk : qk) * L ** 4 / (384 * EI) * 1000; // mm
+  const wTot = 5 * (gk + qk + sk) * L ** 4 / (384 * EI) * 1000;
+  const graense = inp.tag ? 200 : 400;
+  res.push({ navn: 'Nedbøjning', u: wVar / (L * 1000 / graense), tekst: `w (variabel) = ${f(wVar, 1)} mm = L/${Math.round(L * 1000 / Math.max(wVar, 1e-9))} (krav L/${graense}); w total = ${f(wTot, 1)} mm`, ref: 'EC3 7.2.1 DK NA' });
+  if (kl === 4) res.push({ navn: 'Tværsnitsklasse 4', u: 9, tekst: 'Klasse 4 er ikke dækket af overslaget', ref: 'EC3 5.5' });
+  return { p, fy, kl, qd, gk, qk, sk, komb, M, V, egen, Mcr, lamLT, chiLT, res, u: Math.max(...res.map(r => r.u)) };
+}
+
+// ---------- STÅLSØJLE, centralt belastet ----------
+function soejle(inp, p) {
+  const kfi = KFI[inp.cc];
+  let N = inp.N, forklaring = 'N_Ed indtastet direkte';
+  if (inp.fraOpland) {
+    const kat = KAT.find(k => k.id === inp.kat);
+    const n = Math.max(1, inp.etager);
+    const an = n > 1 ? (1 + (n - 1) * kat.psi0) / n : 1;
+    const Gk = inp.Aopl * (n * inp.g + inp.gTag) + p.m * 9.81e-3 * inp.L;
+    const Qk = inp.Aopl * n * kat.q * an;
+    const Sk = inp.Aopl * inp.s;
+    const psiS = kat.id === 'E' ? 0.6 : 0.3;
+    const k = kombiner(Gk, Qk, Sk, kat.psi0, psiS, kfi);
+    N = k.v;
+    forklaring = `${k.navn}: G_k = ${f(Gk)} kN, Q_k = ${f(Qk)} kN (α_n = ${f(an, 2)}), S_k = ${f(Sk)} kN`;
+  }
+  const fy = fyOf(inp.kval, p.tf);
+  const kl = klasse(p, fy, true);
+  const NcRd = p.A * fy / GM.M0 / 1e3;
+  const res = [{ navn: 'Tværsnit tryk', u: N / NcRd, tekst: `N_Ed = ${f(N)} kN ≤ N_c,Rd = ${f(NcRd)} kN`, ref: 'EC3 6.2.4' }];
+  const hb = p.h / p.b;
+  const kur = hb > 1.2 ? (p.tf <= 40 ? ['a', 'b'] : ['b', 'c']) : (p.tf <= 100 ? ['b', 'c'] : ['d', 'd']);
+  const AL = { a: 0.21, b: 0.34, c: 0.49, d: 0.76 };
+  const l1 = Math.PI * Math.sqrt(E / fy);
+  for (const [akse, Lcr, i, kurve] of [['y', inp.Ly, p.iy, kur[0]], ['z', inp.Lz, p.iz, kur[1]]]) {
+    const lam = Lcr * 1000 / i / l1;
+    const c = chi(lam, AL[kurve]);
+    const NbRd = c * p.A * fy / GM.M1 / 1e3;
+    res.push({ navn: `Søjlevirkning om ${akse}`, u: N / NbRd, tekst: `L_cr = ${f(Lcr, 2)} m, λ̄ = ${f(lam, 2)}, kurve ${kurve}, χ = ${f(c, 2)} → N_b,Rd = ${f(NbRd)} kN`, ref: 'EC3 6.3.1' });
+  }
+  if (kl === 4) res.push({ navn: 'Tværsnitsklasse 4', u: 9, tekst: 'Klasse 4 er ikke dækket af overslaget', ref: 'EC3 5.5' });
+  return { p, fy, kl, N, forklaring, res, u: Math.max(...res.map(r => r.u)) };
+}
+
+// ---------- BOLTESAMLING (forskydning/hulrand/træk) ----------
+const BOLT = { M12: { d: 12, d0: 13, As: 84.3 }, M16: { d: 16, d0: 18, As: 157 }, M20: { d: 20, d0: 22, As: 245 }, M24: { d: 24, d0: 26, As: 353 }, M27: { d: 27, d0: 30, As: 459 }, M30: { d: 30, d0: 33, As: 561 } };
+const BKL = { '4.6': { fub: 400, av: 0.6 }, '5.6': { fub: 500, av: 0.6 }, '8.8': { fub: 800, av: 0.6 }, '10.9': { fub: 1000, av: 0.5 } };
+
+function bolte(inp) {
+  const b = BOLT[inp.str], k = BKL[inp.kl];
+  const fu = fuOf(inp.pl);
+  const n = inp.n, m = inp.snit;
+  const Ashear = inp.gevind ? b.As : Math.PI * b.d * b.d / 4;
+  const av = inp.gevind ? k.av : 0.6;
+  const FvRd = av * k.fub * Ashear / GM.M2 / 1e3; // pr. snit
+  const ad_end = inp.e1 / (3 * b.d0);
+  const ad_in = inp.p1 / (3 * b.d0) - 0.25;
+  const ad = inp.raekker > 1 ? Math.min(ad_end, ad_in) : ad_end;
+  const ab = Math.min(ad, k.fub / fu, 1);
+  const k1 = Math.min(2.8 * inp.e2 / b.d0 - 1.7, 2.5);
+  const FbRd = k1 * ab * fu * b.d * inp.t / GM.M2 / 1e3;
+  const FtRd = 0.9 * k.fub * b.As / GM.M2 / 1e3;
+  const Fv = inp.V / n, Ft = inp.N / n;
+  const res = [
+    { navn: 'Bolt i forskydning', u: Fv / (m * FvRd), tekst: `F_v,Ed = ${f(Fv)} kN/bolt ≤ ${m} × F_v,Rd = ${f(m * FvRd)} kN (α_v = ${av}, ${inp.gevind ? 'gevind i snit' : 'skaft i snit'})`, ref: 'EC3-1-8 tab. 3.4' },
+    { navn: 'Hulrandsbæring', u: Fv / FbRd, tekst: `F_b,Rd = ${f(FbRd)} kN (k1 = ${f(k1, 2)}, α_b = ${f(ab, 2)}, t = ${inp.t} mm, f_u = ${fu} MPa)`, ref: 'EC3-1-8 tab. 3.4' },
+  ];
+  if (inp.N > 0) {
+    res.push({ navn: 'Bolt i træk', u: Ft / FtRd, tekst: `F_t,Ed = ${f(Ft)} kN/bolt ≤ F_t,Rd = ${f(FtRd)} kN`, ref: 'EC3-1-8 tab. 3.4' });
+    const Bp = bpRd(inp.str, inp.t, inp.pl);
+    res.push({ navn: 'Gennemlokning', u: Ft / Bp, tekst: `F_t,Ed = ${f(Ft)} kN ≤ B_p,Rd = 0,6·π·d_m·t_p·f_u/γ_M2 = ${f(Bp)} kN`, ref: 'EC3-1-8 tab. 3.4' });
+    res.push({ navn: 'Forskydning + træk', u: Fv / (m * FvRd) + Ft / (1.4 * FtRd), tekst: `F_v/F_v,Rd + F_t/(1,4·F_t,Rd) ≤ 1`, ref: 'EC3-1-8 tab. 3.4' });
+  }
+  const minAfst = { e1: 1.2 * b.d0, e2: 1.2 * b.d0, p1: 2.2 * b.d0 };
+  const adv = [];
+  if (inp.e1 < minAfst.e1) adv.push(`e1 < 1,2·d0 = ${f(minAfst.e1, 0)} mm`);
+  if (inp.e2 < minAfst.e2) adv.push(`e2 < 1,2·d0 = ${f(minAfst.e2, 0)} mm`);
+  if (inp.raekker > 1 && inp.p1 < minAfst.p1) adv.push(`p1 < 2,2·d0 = ${f(minAfst.p1, 0)} mm`);
+  return { b, FvRd, FbRd, FtRd, res, adv, u: Math.max(...res.map(r => r.u)) };
+}
+
+function f(x, d = 1) { return (x == null || !isFinite(x)) ? '–' : x.toLocaleString('da-DK', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+
+if (false) module.exports = { snit, bjaelke, soejle, bolte, kombiner, klasse, fyOf, PROF, NAVN };
+
+// ===== KERNE DEL 2: træ, beton, murværk, fundament + fælles laster =====
+const PSI2 = { A1: 0.2, A4: 0.2, A5: 0.2, B: 0.2, C1: 0.5, C2: 0.5, C3: 0.5, D1: 0.5, D2: 0.5, E: 0.7, H: 0, '0': 0 };
+
+// Linjelast på bjælke [kN/m] fra areallaster × opland
+function linjelast(inp, egen) {
+  const kat = KAT.find(k => k.id === inp.kat);
+  return { kat, gk: inp.g * inp.opl + (inp.gLin || 0) + egen, qk: kat.q * inp.opl, sk: inp.s * inp.opl };
+}
+// Normalkraft fra opland og etager [kN]
+function oplandN(inp, egen) {
+  const kat = KAT.find(k => k.id === inp.kat);
+  const n = Math.max(1, inp.etager);
+  const an = n > 1 ? (1 + (n - 1) * kat.psi0) / n : 1;
+  return { kat, an, gk: inp.Aopl * (n * inp.g + inp.gTag) + egen, qk: inp.Aopl * n * kat.q * an, sk: inp.Aopl * inp.s };
+}
+// Alle kombinationer med lastvarighed (til træ): K1 og K2 med hver variabel dominerende
+function kombListe(gk, qk, sk, kat, kfi) {
+  const psiS = kat.id === 'E' ? 0.6 : 0.3;
+  const kQ = kat.id === 'E' ? 0.7 : 0.8; // langtids / mellemlang
+  const L = [{ navn: 'K1 (6.10a) kun permanent', v: 1.2 * kfi * gk, kmod: 0.6, varig: 'permanent' }];
+  if (qk > 0 || sk > 0) {
+    L.push({ navn: 'K2 (6.10b) nyttelast dominerende', v: kfi * gk + 1.5 * kfi * qk + 1.5 * psiS * kfi * sk, kmod: sk > 0 ? 0.9 : kQ, varig: sk > 0 ? 'korttids' : (kat.id === 'E' ? 'langtids' : 'mellemlang') });
+    if (sk > 0) L.push({ navn: 'K2 (6.10b) sne dominerende', v: kfi * gk + 1.5 * kfi * sk + 1.5 * kat.psi0 * kfi * qk, kmod: 0.9, varig: 'korttids' });
+  }
+  return L;
+}
+const maxK = L => L.reduce((a, c) => (c.v > a.v ? c : a));
+
+// ---------------- TRÆ (EC5) ----------------
+const TRAE = {
+  C18: { fm: 18, fv: 3.4, fc0: 18, E0: 9000, E05: 6000, rk: 320, lim: false },
+  C24: { fm: 24, fv: 4.0, fc0: 21, E0: 11000, E05: 7400, rk: 350, lim: false },
+  C30: { fm: 30, fv: 4.0, fc0: 24, E0: 12000, E05: 8000, rk: 380, lim: false },
+  GL24h: { fm: 24, fv: 3.5, fc0: 24, E0: 11500, E05: 9600, rk: 385, lim: true },
+  GL28h: { fm: 28, fv: 3.5, fc0: 28, E0: 12600, E05: 10500, rk: 425, lim: true },
+  GL30c: { fm: 30, fv: 3.5, fc0: 24.5, E0: 13000, E05: 10800, rk: 390, lim: true },
+  GL32h: { fm: 32, fv: 3.5, fc0: 32, E0: 14200, E05: 11800, rk: 440, lim: true },
+};
+const gMtrae = m => (m.lim ? 1.30 : 1.35);
+const KDEF = { 1: 0.6, 2: 0.8 };
+
+function traebjaelke(inp) {
+  const m = TRAE[inp.mat], kfi = KFI[inp.cc], gM = gMtrae(m);
+  const b = inp.b, h = inp.h, L = inp.L;
+  const egen = b * h * 1e-6 * (m.lim ? 4.5 : 4.2);
+  const ll = linjelast(inp, egen);
+  const ks = kombListe(ll.gk, ll.qk, ll.sk, ll.kat, kfi);
+  const k = ks.reduce((a, c) => (c.v / c.kmod > a.v / a.kmod ? c : a)); // styrende = størst q/kmod
+  const M = k.v * L * L / 8, V = k.v * L / 2;
+  const W = b * h * h / 6;
+  const kh = m.lim ? Math.min(Math.max((600 / h) ** 0.1, 1), 1.1) : Math.min(Math.max((150 / h) ** 0.2, 1), 1.3);
+  const fmd = kh * k.kmod * m.fm / gM, fvd = k.kmod * m.fv / gM;
+  const sig = M * 1e6 / W, tau = 1.5 * V * 1e3 / (b * h);
+  const res = [];
+  let kcrit = 1, lrel = null;
+  if (!inp.fastholdt) {
+    const lef = (inp.Lk > 0 ? inp.Lk : L) * 900 + (inp.overflange ? 2 * h : 0);
+    const scrit = 0.78 * b * b * m.E05 / (h * lef);
+    lrel = Math.sqrt(m.fm / scrit);
+    kcrit = lrel <= 0.75 ? 1 : lrel <= 1.4 ? 1.56 - 0.75 * lrel : 1 / lrel ** 2;
+  }
+  res.push({ navn: inp.fastholdt ? 'Bøjning' : 'Bøjning + kipning', u: sig / (kcrit * fmd), tekst: `σ_m = ${f(sig, 2)} MPa ≤ ${kcrit < 1 ? 'k_crit·' : ''}f_m,d = ${f(kcrit * fmd, 2)} MPa (k_mod = ${f(k.kmod, 2)}, k_h = ${f(kh, 2)}${kcrit < 1 ? ', k_crit = ' + f(kcrit, 2) : ''})`, ref: 'EC5 6.1.6 / 6.3.3' });
+  res.push({ navn: 'Forskydning', u: tau / fvd, tekst: `τ = ${f(tau, 2)} MPa ≤ f_v,d = ${f(fvd, 2)} MPa (k_cr = 1,0 DK NA)`, ref: 'EC5 6.1.7' });
+  const EI = m.E0 * b * h ** 3 / 12 / 1e9; // kNm²
+  const w = q => 5 * q * L ** 4 / (384 * EI) * 1000;
+  const kdef = KDEF[inp.ak];
+  const psi2 = PSI2[ll.kat.id];
+  const wG = w(ll.gk) * (1 + kdef);
+  const wQ = inp.tag ? w(ll.sk) : w(ll.qk) * (1 + psi2 * kdef);
+  const g = L * 1000 / 400;
+  res.push({ navn: 'Nedbøjning, egenlast', u: wG / g, tekst: `w_fin,G = ${f(wG, 1)} mm (k_def = ${kdef}) ≤ L/400 = ${f(g, 1)} mm`, ref: 'EC5 7.2 DK NA tab. 7.2' });
+  res.push({ navn: inp.tag ? 'Nedbøjning, sne' : 'Nedbøjning, nyttelast', u: wQ / g, tekst: `w = ${f(wQ, 1)} mm ≤ L/400 = ${f(g, 1)} mm`, ref: 'EC5 7.2 DK NA tab. 7.2' });
+  return { k, ll, egen, M, V, kh, kcrit, lrel, res, u: Math.max(...res.map(r => r.u)), gM,
+    what: `${b}×${h} ${inp.mat}, anv.klasse ${inp.ak}`,
+    mel: [['Styrende kombination', k.navn + ' (' + k.varig + ')'], ['q_Ed', f(k.v, 2) + ' kN/m'], ['g_k / q_k / s_k', `${f(ll.gk, 2)} / ${f(ll.qk, 2)} / ${f(ll.sk, 2)} kN/m`], ['Egenvægt bjælke', f(egen, 3) + ' kN/m'], ['M_Ed / V_Ed', `${f(M)} kNm / ${f(V)} kN`], ['γ_M', f(gM, 2)], ['E_0,mean / E_0,05', `${m.E0} / ${m.E05} MPa`]] };
+}
+
+function traesoejle(inp) {
+  const m = TRAE[inp.mat], kfi = KFI[inp.cc], gM = gMtrae(m);
+  const b = inp.b, h = inp.h, A = b * h;
+  let ks, grund = 'N_Ed indtastet (mellemlang last)';
+  if (inp.fraOpland) {
+    const o = oplandN(inp, A * 1e-6 * 4.5 * inp.L);
+    ks = kombListe(o.gk, o.qk, o.sk, o.kat, kfi);
+    grund = `G_k = ${f(o.gk)} kN, Q_k = ${f(o.qk)} kN (α_n = ${f(o.an, 2)}), S_k = ${f(o.sk)} kN`;
+  } else ks = [{ navn: 'Indtastet', v: inp.N, kmod: 0.8, varig: 'mellemlang' }];
+  const k = ks.reduce((a, c) => (c.v / c.kmod > a.v / a.kmod ? c : a));
+  const N = k.v, sig = N * 1e3 / A;
+  const fc = k.kmod * m.fc0 / gM;
+  const bc = m.lim ? 0.1 : 0.2;
+  const res = [{ navn: 'Tryk ∥ fibre', u: sig / fc, tekst: `σ_c = ${f(sig, 2)} MPa ≤ f_c,0,d = ${f(fc, 2)} MPa (k_mod = ${f(k.kmod, 2)})`, ref: 'EC5 6.1.4' }];
+  for (const [akse, Lc, d] of [['stærk akse', inp.Ly, h], ['svag akse', inp.Lz, b]]) {
+    const lam = Lc * 1000 / (d / Math.sqrt(12));
+    const lr = lam / Math.PI * Math.sqrt(m.fc0 / m.E05);
+    const kk = 0.5 * (1 + bc * (lr - 0.3) + lr * lr);
+    const kc = lr <= 0.3 ? 1 : 1 / (kk + Math.sqrt(kk * kk - lr * lr));
+    res.push({ navn: 'Søjle, ' + akse, u: sig / (kc * fc), tekst: `λ = ${f(lam, 0)}, λ_rel = ${f(lr, 2)}, k_c = ${f(kc, 2)} → ${f(kc * fc, 2)} MPa`, ref: 'EC5 6.3.2' });
+  }
+  return { N, k, res, u: Math.max(...res.map(r => r.u)), what: `${b}×${h} ${inp.mat}`, mel: [['Styrende', k.navn + ' (' + k.varig + ')'], ['N_Ed', f(N) + ' kN'], ['Grundlag', grund], ['γ_M', f(gM, 2)]] };
+}
+
+// Johansen, enkeltsnit træ–træ (EC5 8.6), β = 1
+function traesamling(inp) {
+  const m = TRAE[inp.mat];
+  const d = inp.d, t1 = inp.t1, t2 = inp.t2;
+  const bolt = inp.type === 'bolt';
+  const fh = bolt || inp.forboret ? 0.082 * (1 - 0.01 * d) * m.rk : 0.082 * m.rk * d ** -0.3;
+  const fu = bolt ? { '4.6': 400, '8.8': 800 }[inp.bkl] : inp.fu;
+  const My = 0.3 * fu * d ** 2.6; // Nmm
+  const be = 1, r = t2 / t1;
+  const modes = [
+    ['a', fh * t1 * d], ['b', fh * t2 * d],
+    ['c', fh * t1 * d / (1 + be) * (Math.sqrt(be + 2 * be * be * (1 + r + r * r) + be ** 3 * r * r) - be * (1 + r))],
+    ['d', 1.05 * fh * t1 * d / (2 + be) * (Math.sqrt(2 * be * (1 + be) + 4 * be * (2 + be) * My / (fh * d * t1 * t1)) - be)],
+    ['e', 1.05 * fh * t2 * d / (1 + 2 * be) * (Math.sqrt(2 * be * be * (1 + be) + 4 * be * (1 + 2 * be) * My / (fh * d * t2 * t2)) - be)],
+    ['f', 1.15 * Math.sqrt(2 * be / (1 + be)) * Math.sqrt(2 * My * fh * d)],
+  ];
+  const [mode, Fk] = modes.reduce((a, c) => (c[1] < a[1] ? c : a));
+  const kmod = { permanent: 0.6, langtids: 0.7, mellemlang: 0.8, korttids: 0.9 }[inp.varig];
+  const Fd = kmod * Fk / 1.35 / 1e3; // kN pr. forbindelsesmiddel
+  let nef;
+  if (bolt) nef = Math.min(inp.n, inp.n ** 0.9 * (inp.a1 / (13 * d)) ** 0.25);
+  else { const x = inp.a1 / d; const kef = x >= 14 ? 1 : x >= 10 ? 0.85 + (x - 10) / 4 * 0.15 : x >= 7 ? 0.7 + (x - 7) / 3 * 0.15 : 0.5; nef = inp.n ** kef; }
+  const FRd = inp.raekker * nef * Fd;
+  const res = [{ navn: 'Samling i forskydning', u: inp.F / FRd, tekst: `F_Ed = ${f(inp.F)} kN ≤ ${inp.raekker} × n_ef ${f(nef, 2)} × F_v,Rd ${f(Fd, 2)} = ${f(FRd)} kN (brudform ${mode})`, ref: 'EC5 8.2.2 / 8.1.2' }];
+  const adv = [];
+  if (!bolt && t1 < 7 * d) adv.push(`t1 < 7d – kontrollér forboring/indslagsdybde`);
+  if (!bolt && t2 < 8 * d) adv.push(`indtrængning t2 < 8d – nedsat bæreevne efter EC5 8.3.1.2`);
+  return { res, adv, u: inp.F / FRd, what: `${inp.raekker} × ${inp.n} ${bolt ? 'bolte M' + d : (inp.type === 'skrue' ? 'skruer d_ef ' : 'søm d ') + d + ' mm'} i ${inp.mat}`,
+    mel: [['f_h,k', f(fh, 2) + ' MPa'], ['M_y,Rk', f(My / 1e3, 1) + ' Nm (f_u = ' + fu + ' MPa)'], ...modes.map(([n, v]) => ['F_v,Rk brudform ' + n, f(v / 1e3, 2) + ' kN']), ['k_mod (' + inp.varig + ')', f(kmod, 2)], ['γ_M', '1,35'], ['Rebeffekt', 'ikke medregnet (på sikker side)']] };
+}
+
+// ---------------- BETON (EC2) ----------------
+const GC = 1.45, GS = 1.20, ES = 200000, ECU = 0.0035;
+const FCK = { 'C20/25': 20, 'C25/30': 25, 'C30/37': 30, 'C35/45': 35, 'C40/50': 40, 'C45/55': 45 };
+
+function betonbjaelke(inp) {
+  const kfi = KFI[inp.cc], fck = FCK[inp.bet], fcd = fck / GC, fyd = inp.fyk / GS;
+  const b = inp.b, h = inp.h, L = inp.L;
+  const d = h - inp.c - inp.dbo - inp.dia / 2;
+  const egen = 25 * b * h * 1e-6;
+  const ll = linjelast(inp, egen);
+  const k = maxK(kombListe(ll.gk, ll.qk, ll.sk, ll.kat, kfi));
+  const M = k.v * L * L / 8, V = k.v * L / 2;
+  const As = inp.n * Math.PI * inp.dia ** 2 / 4;
+  const x = As * fyd / (0.8 * b * fcd);
+  const MRd = As * fyd * (d - 0.4 * x) / 1e6;
+  const mu = M * 1e6 / (b * d * d * fcd);
+  const Asreq = mu < 0.5 ? (1 - Math.sqrt(1 - 2 * mu)) * b * d * fcd / fyd : Infinity;
+  const xlim = ECU / (ECU + fyd / ES);
+  const res = [{ navn: 'Bøjning', u: M / MRd, tekst: `M_Ed = ${f(M)} kNm ≤ M_Rd = ${f(MRd)} kNm (A_s = ${inp.n}Ø${inp.dia} = ${f(As, 0)} mm², nødv. ${f(Asreq, 0)} mm², x/d = ${f(x / d, 2)})`, ref: 'EC2 6.1' }];
+  const rho = Math.min(As / (b * d), 0.02);
+  const kk = Math.min(1 + Math.sqrt(200 / d), 2);
+  const vmin = 0.051 / GC * kk ** 1.5 * Math.sqrt(fck);
+  const VRdc = Math.max(0.18 / GC * kk * (100 * rho * fck) ** (1 / 3), vmin) * b * d / 1e3;
+  const z = 0.9 * d, cot = 2.5, fywd = inp.fyk / GS;
+  const Asw = inp.dbo > 0 ? 2 * Math.PI * inp.dbo ** 2 / 4 : 0;
+  const VRds = Asw > 0 ? Asw / inp.sb * z * fywd * cot / 1e3 : 0;
+  const nu1 = 0.6 * (1 - fck / 250);
+  const VRdmax = b * z * nu1 * fcd / (cot + 1 / cot) / 1e3;
+  const VRd = Math.min(Math.max(VRdc, VRds), VRdmax);
+  const aswreq = V > VRdc ? V * 1e3 / (z * fywd * cot) : 0;
+  res.push({ navn: 'Forskydning', u: V / VRd, tekst: `V_Ed = ${f(V)} kN; V_Rd,c = ${f(VRdc)} kN, bøjler 2-snit Ø${inp.dbo}/${inp.sb}: V_Rd,s = ${f(VRds)} kN (cot θ = 2,5), V_Rd,max = ${f(VRdmax)} kN` + (aswreq ? `; nødv. A_sw/s = ${f(aswreq, 2)} mm²/mm` : ''), ref: 'EC2 6.2 + DK NA' });
+  const r0 = Math.sqrt(fck) * 1e-3, rr = Math.max(Asreq / (b * d), 1e-6);
+  let ld = rr <= r0 ? 11 + 1.5 * Math.sqrt(fck) * r0 / rr + 3.2 * Math.sqrt(fck) * (r0 / rr - 1) ** 1.5 : 11 + 1.5 * Math.sqrt(fck) * r0 / rr;
+  ld *= Math.min(1.5, (500 / inp.fyk) * As / Math.max(Asreq, 1));
+  if (L > 7) ld *= 7 / L;
+  res.push({ navn: 'Nedbøjning (L/d)', u: (L * 1000 / d) / ld, tekst: `L/d = ${f(L * 1000 / d, 1)} ≤ grænse ${f(ld, 1)}`, ref: 'EC2 7.4.2' });
+  const adv = [];
+  if (x / d > xlim) adv.push(`overarmeret (x/d > ${f(xlim, 2)})`);
+  const Asmin = Math.max(0.26 * 0.3 * fck ** (2 / 3) / inp.fyk, 0.0013) * b * d;
+  if (As < Asmin) adv.push(`A_s < A_s,min = ${f(Asmin, 0)} mm²`);
+  return { res, adv, u: Math.max(...res.map(r => r.u)), d, Asreq,
+    what: `${b}×${h} ${inp.bet}, ${inp.n}Ø${inp.dia} i bund`,
+    mel: [['Styrende', k.navn], ['q_Ed', f(k.v, 2) + ' kN/m'], ['Egenvægt', f(egen, 2) + ' kN/m'], ['d', f(d, 0) + ' mm'], ['f_cd / f_yd', `${f(fcd, 1)} / ${f(fyd, 0)} MPa (γ_c = 1,45, γ_s = 1,20)`], ['μ', f(mu, 3)], ['M_Ed / V_Ed', `${f(M)} kNm / ${f(V)} kN`]] };
+}
+
+// M_Rd ved given N for rektangel med symmetrisk armering (spændingsblok 0,8x)
+function mrdN(b, h, As1, As2, a, fcd, fyd, N) {
+  const Nmax = b * h * fcd + (As1 + As2) * fyd;
+  if (N >= Nmax) return 0;
+  const st = (y, x) => Math.max(-fyd, Math.min(fyd, ES * ECU * (x - y) / x));
+  const kraft = x => { const s = Math.min(0.8 * x, h); return { s, Cc: s * b * fcd, F1: As1 * st(a, x), F2: As2 * st(h - a, x) }; };
+  const Nx = x => { const k = kraft(x); return k.Cc + k.F1 + k.F2; };
+  let lo = 1e-3, hi = 50 * h;
+  if (Nx(lo) > N) return null;
+  for (let i = 0; i < 100; i++) { const mid = (lo + hi) / 2; if (Nx(mid) > N) hi = mid; else lo = mid; }
+  const k = kraft((lo + hi) / 2);
+  return k.Cc * (h / 2 - k.s / 2) + (k.F1 - k.F2) * (h / 2 - a);
+}
+
+function betonsoejle(inp) {
+  const kfi = KFI[inp.cc], fck = FCK[inp.bet], fcd = fck / GC, fyd = inp.fyk / GS;
+  const b = inp.b, h = inp.h, Ac = b * h;
+  let N = inp.N, grund = 'N_Ed indtastet';
+  if (inp.fraOpland) { const o = oplandN(inp, 25 * Ac * 1e-6 * inp.L); const k = maxK(kombListe(o.gk, o.qk, o.sk, o.kat, kfi)); N = k.v; grund = `${k.navn}: G_k = ${f(o.gk)} kN, Q_k = ${f(o.qk)} kN (α_n = ${f(o.an, 2)})`; }
+  const a = inp.c + inp.dbo + inp.dia / 2;
+  const As1 = inp.npr * Math.PI * inp.dia ** 2 / 4; // pr. side
+  const Ast = 2 * As1;
+  const l0 = inp.l0 * 1000, i = h / Math.sqrt(12), lam = l0 / i;
+  const n = N * 1e3 / (Ac * fcd), om = Ast * fyd / (Ac * fcd);
+  const lamlim = 20 * 0.7 * 1.1 * 0.7 / Math.sqrt(Math.max(n, 1e-6));
+  const e0 = Math.max(h / 30, 20), ei = l0 / 400;
+  let e2 = 0;
+  if (lam > lamlim) {
+    const Kr = Math.min(1, (1 + om - n) / (1 + om - 0.4));
+    const Kphi = Math.max(1, 1 + (0.35 + fck / 200 - lam / 150) * inp.phi);
+    e2 = Kr * Kphi * (fyd / ES) / (0.45 * (h - a)) * l0 * l0 / 10;
+  }
+  const M0 = inp.M0 || 0;
+  const MEd = Math.max(M0 + N * ei / 1e3, N * e0 / 1e3) + N * e2 / 1e3;
+  const MRd = mrdN(b, h, As1, As1, a, fcd, fyd, N * 1e3);
+  const NRd0 = (Ac * fcd + Ast * fyd) / 1e3;
+  const res = [
+    { navn: 'Central tryk', u: N / NRd0, tekst: `N_Ed = ${f(N)} kN ≤ N_Rd = ${f(NRd0)} kN`, ref: 'EC2 6.1' },
+    { navn: 'N + M (2. orden)', u: MRd ? MEd / (MRd / 1e6) : 9, tekst: `M_Ed = ${f(MEd)} kNm ≤ M_Rd(N) = ${MRd ? f(MRd / 1e6) : '0'} kNm; λ = ${f(lam, 0)} (λ_lim = ${f(lamlim, 0)}), e2 = ${f(e2, 0)} mm`, ref: 'EC2 5.8.8 nominel krumning' },
+  ];
+  const adv = [];
+  if (Ast < Math.max(0.1 * N * 1e3 / fyd, 0.002 * Ac)) adv.push('armering under minimum (EC2 9.5.2)');
+  return { N, res, adv, u: Math.max(...res.map(r => r.u)), what: `${b}×${h} ${inp.bet}, ${2 * inp.npr}Ø${inp.dia}`,
+    mel: [['N_Ed', f(N) + ' kN'], ['Grundlag', grund], ['e0 / ei / e2', `${f(e0, 0)} / ${f(ei, 0)} / ${f(e2, 0)} mm`], ['n / ω', `${f(n, 2)} / ${f(om, 2)}`], ['A_s total', f(Ast, 0) + ' mm²'], ['Momentbøjning om', 'stærk akse h (armering i to sider)']] };
+}
+
+// ---------------- MURVÆRK (EC6, lodret last) ----------------
+const MUR = {
+  t20: { navn: 'Blødstrøgen tegl fb 20, KC 50/50/700', fk: 5.89, E: 2358, rho: 18 },
+  t25: { navn: 'Tegl fb 25, M5', fk: 8.48, E: 4240, rho: 18 },
+  p535: { navn: 'Porebeton 535 kg/m³', fk: 3.5, E: 1950, rho: 6.5 },
+  p340: { navn: 'Porebeton 340 kg/m³', fk: 1.77, E: 1060, rho: 4.5 },
+  egen: { navn: 'Egne værdier', fk: 0, E: 0, rho: 18 },
+};
+function murvaeg(inp) {
+  const kfi = KFI[inp.cc];
+  const mat = MUR[inp.mat];
+  const fk = inp.mat === 'egen' ? inp.fk : mat.fk, E = inp.mat === 'egen' ? inp.E : mat.E;
+  const gM = inp.kat2 ? 1.7 : 1.6, fd = fk / gM;
+  const t = inp.t, hef = inp.rho * inp.h * 1000;
+  let Ntop, grund;
+  const kat = KAT.find(k => k.id === inp.kat);
+  if (inp.fraOpland) {
+    const n = Math.max(1, inp.etager), an = n > 1 ? (1 + (n - 1) * kat.psi0) / n : 1;
+    const Gk = inp.opl * (n * inp.g + inp.gTag) + inp.gMur;
+    const Qk = inp.opl * n * kat.q * an, Sk = inp.opl * inp.s;
+    const k = maxK(kombListe(Gk, Qk, Sk, kat, kfi));
+    Ntop = k.v; grund = `${k.navn}: G_k = ${f(Gk)} kN/m, Q_k = ${f(Qk)} kN/m`;
+  } else { Ntop = inp.N; grund = 'N_Ed indtastet'; }
+  const Nmid = Ntop + 1.0 * kfi * mat.rho * t * 1e-3 * inp.h / 2;
+  const etop = inp.ensidig ? Math.max(t / 2 - inp.a / 3, 0) : 0;
+  const einit = hef / 450;
+  const ei = Math.max(etop + einit, 0.05 * t);
+  const Phi_i = Math.max(1 - 2 * ei / t, 0);
+  const em = etop / 2 + einit;
+  const ek = hef / t > 15 ? 0.002 * 1 * (hef / t) * Math.sqrt(t * em) : 0;
+  const emk = Math.max(em + ek, 0.05 * t);
+  const A1 = 1 - 2 * emk / t;
+  const lam = hef / t * Math.sqrt(fk / E);
+  const u = (lam - 0.063) / (0.73 - 1.17 * emk / t);
+  const Phi_m = Math.max(A1 * Math.exp(-u * u / 2), 0);
+  const NRdi = Phi_i * t * fd, NRdm = Phi_m * t * fd; // kN/m
+  const res = [
+    { navn: 'Væggens top', u: Ntop / NRdi, tekst: `N_Ed = ${f(Ntop)} kN/m ≤ Φ_i·t·f_d = ${f(Phi_i, 2)}·${t}·${f(fd, 2)} = ${f(NRdi)} kN/m (e_i = ${f(ei, 0)} mm)`, ref: 'EC6 6.1.2.2 (6.4)' },
+    { navn: 'Midt i højden', u: Nmid / NRdm, tekst: `N_Ed = ${f(Nmid)} kN/m ≤ Φ_m·t·f_d = ${f(Phi_m, 2)}·${t}·${f(fd, 2)} = ${f(NRdm)} kN/m (e_mk = ${f(emk, 0)} mm)`, ref: 'EC6 6.1.2.2 + anneks G' },
+  ];
+  const adv = [];
+  if (hef / t > 27) adv.push('h_ef/t_ef > 27 – ikke tilladt');
+  if (!(fk > 0 && E > 0)) adv.push('angiv f_k og E');
+  return { res, adv, u: Math.max(...res.map(r => r.u)), what: `${t} mm ${inp.mat === 'egen' ? 'murværk' : mat.navn.toLowerCase()}, h_ef = ${f(hef / 1000, 2)} m`,
+    mel: [['f_k / E', `${f(fk, 2)} / ${f(E, 0)} MPa`], ['γ_M', f(gM, 2)], ['Grundlag', grund], ['e_top (vederlag)', f(etop, 0) + ' mm'], ['e_init = h_ef/450', f(einit, 1) + ' mm'], ['e_k (krybning)', f(ek, 1) + ' mm'], ['h_ef/t', f(hef / t, 1)], ['λ', f(lam, 3)], ['Antagelse', 'momentet fra vederlaget aftager lineært til 0 ved fod; ingen vindlast']] };
+}
+
+// ---------------- FUNDAMENT (EC7 DA3, anneks D DK NA) ----------------
+function fundament(inp) {
+  const kfi = KFI[inp.cc];
+  const B = inp.B, D = inp.D, strib = inp.form === 'stribe';
+  const Lf = strib ? 1 : inp.Lf > 0 ? inp.Lf : B;
+  const A = B * Lf;
+  const Gf = 24 * A * D;
+  const G = inp.G + Gf, Q = inp.Q;
+  const g = inp.gam, gu = inp.gv ? g - 10 : g;
+  const q = g * D;
+  const BL = strib ? 0 : B / Lf;
+  function qult(fphi, fcu) {
+    const out = {};
+    if (inp.phi > 0) {
+      const p = Math.atan(Math.tan(inp.phi * Math.PI / 180) / fphi);
+      const Nq = Math.exp(Math.PI * Math.tan(p)) * Math.tan(Math.PI / 4 + p / 2) ** 2;
+      const Nc = (Nq - 1) / Math.tan(p);
+      const Ng = 0.25 * ((Nq - 1) * Math.cos(p)) ** 1.5;
+      const sq = 1 + 0.2 * BL, sg = 1 - 0.4 * BL;
+      out.dr = 0.5 * gu * B * Ng * sg + q * Nq * sq + (inp.c / fphi) * Nc * sq;
+      out.pd = p * 180 / Math.PI; out.N = [Nq, Nc, Ng];
+    }
+    if (inp.cu > 0) out.ud = (Math.PI + 2) * (inp.cu / fcu) * (1 + 0.2 * BL) + q;
+    out.q = Math.min(out.dr ?? Infinity, out.ud ?? Infinity);
+    return out;
+  }
+  const lc = [
+    { navn: 'LC1: 1,2·K_FI·G', V: 1.2 * kfi * G, s: qult(1.2, 1.8) },
+    { navn: 'LC2: K_FI·G + 1,5·K_FI·Q', V: kfi * G + 1.5 * kfi * Q, s: qult(1.2, 1.8) },
+    { navn: 'LC4: G + 1,5·Q, jord γ·K_FI', V: G + 1.5 * Q, s: qult(1.2 * kfi, 1.8 * kfi) },
+  ];
+  for (const l of lc) { l.R = l.s.q * A; l.u = l.V / l.R; }
+  const st = lc.reduce((a, c) => (c.u > a.u ? c : a));
+  const enh = strib ? 'kN/m' : 'kN';
+  const res = [{ navn: 'Bæreevne', u: st.u, tekst: `V_d = ${f(st.V)} ${enh} ≤ R_d = ${f(st.s.q, 0)} kPa × ${f(A, 2)} m² = ${f(st.R)} ${enh} (${st.navn}${st.s.ud != null && st.s.q === st.s.ud ? ', udrænet' : ', drænet'})`, ref: 'EC7 DK NA anneks D' }];
+  return { res, adv: [], u: st.u, what: `${strib ? 'Stribefundament' : 'Punktfundament'} B = ${f(B, 2)} m${strib ? '' : ' × ' + f(Lf, 2) + ' m'}, D = ${f(D, 2)} m`,
+    mel: [['Egenvægt fundament', f(Gf, 1) + ' ' + enh], ['Overlejring q', f(q, 1) + ' kPa'], ...(st.s.N ? [["φ'_d", f(st.s.pd, 1) + '°'], ['N_q / N_c / N_γ', st.s.N.map(x => f(x, 1)).join(' / ')]] : []), ...lc.map(l => [l.navn, `V_d ${f(l.V)} / R_d ${f(l.R)}`]), ['Forudsætning', 'lodret, centrisk last; vandret terræn og fundamentsbund']] };
+}
+
+if (false) module.exports = Object.assign(module.exports || {}, { traebjaelke, traesoejle, traesamling, betonbjaelke, betonsoejle, murvaeg, fundament, mrdN });
+
+// ===== KERNE DEL 3: svejsning, ankre i beton (EN 1992-4 DK NA), ankre i mur =====
+
+// ---------- KANTSVEJSNING (EC3-1-8 4.5.3.2, retningsbestemt metode) ----------
+const BETAW = { S235: 0.8, S275: 0.85, S355: 0.9 };
+function svejs(inp) {
+  const fu = fuOf(inp.kval), bw = BETAW[inp.kval];
+  const Leff = Math.max(inp.L - (inp.endeafslut ? 0 : 2 * inp.a), 0);
+  const Atot = inp.a * Leff * inp.n; // mm²
+  const sp = inp.Fp * 1e3 / (Math.SQRT2 * Atot); // σ⊥ = τ⊥
+  const tpar = inp.Fl * 1e3 / Atot;
+  const sv = Math.sqrt(sp * sp + 3 * (sp * sp + tpar * tpar));
+  const gr1 = fu / (bw * GM.M2), gr2 = 0.9 * fu / GM.M2;
+  const fvwd = fu / Math.sqrt(3) / (bw * GM.M2);
+  const R = Math.hypot(inp.Fp, inp.Fl);
+  const res = [
+    { navn: 'Sammensat spænding', u: sv / gr1, tekst: `√(σ⊥² + 3(τ⊥² + τ∥²)) = ${f(sv)} MPa ≤ f_u/(β_w·γ_M2) = ${f(gr1)} MPa (σ⊥ = τ⊥ = ${f(sp)}, τ∥ = ${f(tpar)} MPa)`, ref: 'EC3-1-8 (4.1)' },
+    { navn: 'Normalspænding σ⊥', u: sp / gr2, tekst: `σ⊥ = ${f(sp)} MPa ≤ 0,9·f_u/γ_M2 = ${f(gr2)} MPa`, ref: 'EC3-1-8 (4.1)' },
+  ];
+  const adv = [];
+  if (inp.a < 3) adv.push('a < 3 mm');
+  if (Leff < Math.max(30, 6 * inp.a)) adv.push(`L_eff < max(30 mm; 6a) – svejsningen må ikke regnes bærende`);
+  return { res, adv, u: Math.max(res[0].u, res[1].u), what: `${inp.n} × kantsøm a${inp.a}, L = ${inp.L} mm, ${inp.kval}`,
+    mel: [['f_u (svageste del)', fu + ' MPa'], ['β_w', f(bw, 2)], ['γ_M2', '1,35'], ['L_eff', f(Leff, 0) + ' mm' + (inp.endeafslut ? ' (fuldt gennemført med endeafslutning)' : ' (L − 2a)')], ['f_vw,d', f(fvwd, 1) + ' MPa'], ['Bæreevne pr. mm (forenklet)', f(fvwd * inp.a / 1e3, 3) + ' kN/mm'], ['Forenklet metode (kontrol)', `F = ${f(R)} kN ≤ ${f(fvwd * Atot / 1e3)} kN (${Math.round(R * 1e3 / (fvwd * Atot) * 100)} %)`]] };
+}
+
+// ---------- ANKRE I BETON (DS/EN 1992-4 + DK NA tabel 4.1) ----------
+const STANG = { M8: 36.6, M10: 58, M12: 84.3, M16: 157, M20: 245, M24: 353 };
+const STKL = { '5.8': [500, 400], '8.8': [800, 640], 'A4-70': [700, 450] };
+function ankerBeton(inp) {
+  const fck = FCK[inp.bet], cr = inp.revnet;
+  const klaebe = inp.type === 'klaebe';
+  const d = klaebe ? +inp.stang.slice(1) : inp.d;
+  const As = klaebe ? STANG[inp.stang] : inp.As;
+  const [fuk, fyk] = klaebe ? STKL[inp.skl] : [inp.fuk, inp.fyk];
+  const hef = inp.hef, n = inp.nx * inp.ny;
+  const INF = 1e9;
+  const c1 = inp.c1 > 0 ? inp.c1 : INF, c2 = inp.c2 > 0 ? inp.c2 : INF;
+  const gMs = Math.max(1.2 * fuk / fyk, 1.5);
+  const gMsV = fuk <= 800 && fyk / fuk <= 0.8 ? Math.max(fuk / fyk, 1.35) : 1.65;
+  const gMc = 1.45 * inp.ginst;
+  const N = inp.N, V = inp.V;
+  const resN = [], resV = [];
+  // Stål
+  const NRds = As * fuk / gMs / 1e3;
+  resN.push({ navn: 'Stålbrud, træk', u: N / n / NRds, stal: true, tekst: `N_Ed/anker = ${f(N / n, 2)} kN ≤ A_s·f_uk/γ_Ms = ${f(As, 1)}·${fuk}/${f(gMs, 2)} = ${f(NRds, 2)} kN`, ref: 'EN 1992-4 7.2.1.3 + DK NA tab. 4.1' });
+  // Keglebrud
+  const scr = 3 * hef, ccr = 1.5 * hef;
+  const bredde = (c, nn, s) => Math.min(c, ccr) + (nn - 1) * Math.min(s, scr) + ccr;
+  const AcN = bredde(c1, inp.nx, inp.sx) * bredde(c2, inp.ny, inp.sy), A0 = scr * scr;
+  const cmin = Math.min(c1, c2);
+  const psiS = Math.min(0.7 + 0.3 * cmin / ccr, 1);
+  const psiRe = inp.taetArm ? Math.min(0.5 + hef / 200, 1) : 1;
+  const k1 = cr ? 7.7 : 11.0;
+  const N0c = k1 * Math.sqrt(fck) * hef ** 1.5 / 1e3;
+  const NRkc = N0c * AcN / A0 * psiS * psiRe;
+  resN.push({ navn: 'Keglebrud', u: N / (NRkc / gMc), tekst: `N⁰_Rk,c = ${f(N0c, 1)} kN × A_c,N/A⁰ = ${f(AcN / A0, 2)} × ψ_s = ${f(psiS, 2)} × ψ_re = ${f(psiRe, 2)} → N_Rd,c = ${f(NRkc / gMc, 1)} kN (γ_Mc = ${f(gMc, 2)})`, ref: 'EN 1992-4 7.2.1.4' });
+  // Udtrækning / vedhæftning
+  let NRkp = null;
+  if (!klaebe) {
+    NRkp = inp.NRkp * n;
+    resN.push({ navn: 'Udtrækning', u: N / (NRkp / gMc), tekst: `N_Rk,p = ${f(inp.NRkp, 1)} kN/anker (ETA) → N_Rd,p = ${f(NRkp / gMc, 1)} kN for gruppen`, ref: 'EN 1992-4 7.2.1.5' });
+  } else {
+    const psus = Math.min(1, inp.psi0sus + 1 - inp.asus);
+    const tau = inp.tau * psus;
+    const scrp = Math.min(7.3 * d * Math.sqrt(tau), 3 * hef), ccrp = scrp / 2;
+    const bp = (c, nn, s) => Math.min(c, ccrp) + (nn - 1) * Math.min(s, scrp) + ccrp;
+    const ApN = bp(c1, inp.nx, inp.sx) * bp(c2, inp.ny, inp.sy), A0p = scrp * scrp;
+    const N0p = tau * Math.PI * d * hef / 1e3;
+    const tauC = (cr ? 7.7 : 11.0) / (Math.PI * d) * Math.sqrt(hef * fck);
+    const g0 = Math.max(1, Math.sqrt(n) - (Math.sqrt(n) - 1) * Math.min(inp.tau / tauC, 1) ** 1.5);
+    const smin = Math.min(inp.nx > 1 ? inp.sx : INF, inp.ny > 1 ? inp.sy : INF);
+    const gNp = n > 1 ? Math.max(1, g0 + Math.sqrt(Math.min(smin, scrp) / scrp) * (1 - g0)) : 1;
+    const psp = Math.min(0.7 + 0.3 * cmin / ccrp, 1);
+    NRkp = N0p * ApN / A0p * gNp * psp * psiRe;
+    resN.push({ navn: 'Vedhæftning (kombineret udtræk/kegle)', u: N / (NRkp / gMc), tekst: `N⁰_Rk,p = ψ_sus·τ_Rk·π·d·h_ef = ${f(N0p, 1)} kN × A_p,N/A⁰ = ${f(ApN / A0p, 2)} × ψ_g = ${f(gNp, 2)} × ψ_s = ${f(psp, 2)} → N_Rd,p = ${f(NRkp / gMc, 1)} kN (s_cr,Np = ${f(scrp, 0)} mm)`, ref: 'EN 1992-4 7.2.1.6' });
+  }
+  // Forskydning
+  const k6 = fuk <= 500 ? 0.6 : 0.5;
+  const VRds = k6 * As * fuk / gMsV / 1e3;
+  resV.push({ navn: 'Stålbrud, forskydning', u: V / n / VRds, stal: true, tekst: `V_Ed/anker = ${f(V / n, 2)} kN ≤ k6·A_s·f_uk/γ_Ms = ${f(VRds, 2)} kN (k6 = ${k6}, γ_Ms = ${f(gMsV, 2)})`, ref: 'EN 1992-4 7.2.2.3.1 + DK NA' });
+  const NRkmin = klaebe ? Math.min(NRkc, NRkp) : NRkc;
+  const VRkcp = inp.k8 * NRkmin;
+  resV.push({ navn: 'Pry-out', u: V / (VRkcp / gMc), tekst: `V_Rk,cp = k8·N_Rk = ${f(inp.k8, 1)}·${f(NRkmin, 1)} → V_Rd,cp = ${f(VRkcp / gMc, 1)} kN`, ref: 'EN 1992-4 7.2.2.4' });
+  if (c1 < INF) {
+    const lf = Math.min(hef, 12 * d);
+    const al = 0.1 * Math.sqrt(lf / c1), be = 0.1 * (d / c1) ** 0.2;
+    const kv = cr ? 1.7 : 2.4;
+    const V0 = kv * d ** al * lf ** be * Math.sqrt(fck) * c1 ** 1.5 / 1e3;
+    const AcV = (Math.min(c2, 1.5 * c1) + (inp.ny - 1) * Math.min(inp.sy, 3 * c1) + 1.5 * c1) * Math.min(inp.h, 1.5 * c1);
+    const A0V = 4.5 * c1 * c1;
+    const psV = Math.min(0.7 + 0.3 * c2 / (1.5 * c1), 1);
+    const phV = Math.max(1, Math.sqrt(1.5 * c1 / inp.h));
+    const VRkc = V0 * AcV / A0V * psV * phV;
+    resV.push({ navn: 'Kantbrud', u: V / (VRkc / gMc), tekst: `V⁰_Rk,c = ${f(V0, 1)} kN × A_c,V/A⁰ = ${f(AcV / A0V, 2)} × ψ_s,V = ${f(psV, 2)} × ψ_h,V = ${f(phV, 2)} → V_Rd,c = ${f(VRkc / gMc, 1)} kN (forreste række tager hele V)`, ref: 'EN 1992-4 7.2.2.5' });
+  }
+  const res = [...resN, ...resV];
+  const hmin = Math.max(hef + 30, 100);
+  res.push({ navn: 'Elementtykkelse', u: hmin / inp.h, tekst: `h = ${inp.h} mm ≥ h_min ≈ max(h_ef + 30; 100) = ${f(hmin, 0)} mm (typisk – se ETA)`, ref: 'ETA' });
+  if (N > 0 && V > 0) {
+    const bN = resN.reduce((a, c) => (c.u > a.u ? c : a)), bV = resV.reduce((a, c) => (c.u > a.u ? c : a));
+    const stal = bN.stal && bV.stal;
+    const ui = stal ? bN.u ** 2 + bV.u ** 2 : bN.u ** 1.5 + bV.u ** 1.5;
+    res.push({ navn: 'Træk + forskydning', u: ui, tekst: stal ? `β_N² + β_V² = ${f(bN.u, 2)}² + ${f(bV.u, 2)}²` : `β_N^1,5 + β_V^1,5 = ${f(bN.u, 2)}^1,5 + ${f(bV.u, 2)}^1,5`, ref: 'EN 1992-4 7.2.3.1' });
+  }
+  const adv = [];
+  if (inp.h < 2 * hef) adv.push('h < 2·h_ef – kontrollér minimum elementtykkelse og spaltning efter ETA');
+  if (inp.sx < 50 && inp.nx > 1 || inp.sy < 50 && inp.ny > 1) adv.push('ankerafstand under typisk s_min – se ETA');
+  return { res, adv, u: Math.max(...res.map(r => r.u)), what: `${n} × ${klaebe ? 'klæbeanker ' + inp.stang + ' ' + inp.skl : 'betonskrue d = ' + d + ' mm'}, h_ef = ${hef} mm, ${inp.bet} ${cr ? 'revnet' : 'urevnet'}`,
+    mel: [['γ_Ms træk / forskydning', `${f(gMs, 2)} / ${f(gMsV, 2)}`], ['γ_Mc = γ_c·γ_inst', `1,45·${f(inp.ginst, 2)} = ${f(gMc, 2)}`], ['f_uk / f_yk', `${fuk} / ${fyk} MPa`], ['s_cr,N / c_cr,N', `${f(scr, 0)} / ${f(ccr, 0)} mm`], ['A_c,N', f(AcN / 1e3, 1) + '·10³ mm²'], ['k1 (kegle)', f(k1, 1) + (cr ? ' (revnet)' : ' (urevnet)')], ['Forudsætning', 'centrisk last, ens fordelt; ingen spaltningskontrol']] };
+}
+
+// ---------- ANKRE I MUR (ETA efter EAD 330076 / ETAG 029, prøvning TR 053) ----------
+function ankerMur(inp) {
+  let NRk = inp.NRk, kilde = 'N_Rk fra ETA';
+  if (inp.proeve) { NRk = Math.min(0.5 * inp.N1 * inp.beta, inp.NRk > 0 ? inp.NRk : Infinity); kilde = `N_Rk1 = 0,5·N1·β = 0,5·${f(inp.N1, 2)}·${f(inp.beta, 2)} (TR 053)` + (inp.NRk > 0 ? ' ≤ N_Rk,ETA' : ''); }
+  const n = inp.n, g = inp.gMm;
+  const NRd = NRk / g * n * inp.ag, VRd = inp.VRk / g * n;
+  const res = [{ navn: 'Træk', u: inp.N / NRd, tekst: `N_Ed = ${f(inp.N, 2)} kN ≤ n·α_g·N_Rk/γ_Mm = ${n}·${f(inp.ag, 2)}·${f(NRk, 2)}/${f(g, 2)} = ${f(NRd, 2)} kN`, ref: kilde }];
+  if (inp.V > 0) res.push({ navn: 'Forskydning', u: inp.V / VRd, tekst: `V_Ed = ${f(inp.V, 2)} kN ≤ n·V_Rk/γ_Mm = ${f(VRd, 2)} kN`, ref: 'V_Rk fra ETA' });
+  if (inp.N > 0 && inp.V > 0) res.push({ navn: 'Træk + forskydning', u: inp.N / NRd + inp.V / VRd, tekst: 'β_N + β_V ≤ 1 (lineært, på sikker side)', ref: 'ETAG 029 anneks C' });
+  return { res, adv: ['murværk varierer meget – værdier skal gælde den faktiske sten og mørtel; ved tvivl udføres prøvning på stedet'], u: Math.max(...res.map(r => r.u)),
+    what: `${n} × ${inp.navn || 'anker'} i ${inp.sten}`, mel: [['N_Rk pr. anker', f(NRk, 2) + ' kN'], ['V_Rk pr. anker', f(inp.VRk, 2) + ' kN'], ['γ_Mm', f(g, 2)], ['Gruppefaktor α_g', f(inp.ag, 2)], ['Kilde', kilde]] };
+}
+
+// Gennemlokning af bolt (tilføjelse til boltesamling)
+const DM = { M12: 18.9, M16: 25.1, M20: 31.5, M24: 37.8, M27: 43.1, M30: 48.4 };
+function bpRd(str, tp, pl) { return 0.6 * Math.PI * DM[str] * tp * fuOf(pl) / GM.M2 / 1e3; }
+
+if (false) module.exports = Object.assign(module.exports || {}, { svejs, ankerBeton, ankerMur, bpRd });
+
+// ===== MODULDEFINITIONER: felter, beregning, find, opgave =====
+const katOpts = KAT.map(k => [k.id, k.navn + (k.q ? ' – ' + f(k.q) + ' kN/m²' : '')]);
+const trOpts = Object.keys(TRAE).map(k => [k, k]);
+const betOpts = Object.keys(FCK).map(k => [k, k]);
+const N = (n, l, v, u = '', step = 'any') => ({ t: 'num', n, l, v, u, step });
+const S = (n, l, opts, v) => ({ t: 'sel', n, l, opts: opts.map(o => (Array.isArray(o) ? o : [o, o])), v });
+const C = (n, l, v = false) => ({ t: 'chk', n, l, v });
+const H = l => ({ t: 'grp', l });
+const W = (fn, felter) => felter.map(x => ({ ...x, when: fn }));
+
+const LAST_LINJE = [H('Laster'), N('opl', 'Oplandsbredde', 3, 'm'), N('g', 'Egenlast g_k', 3.5, 'kN/m²'), N('gLin', 'Ekstra linjelast g_k', 0, 'kN/m'), S('kat', 'Nyttelast', katOpts, 'B'), N('s', 'Sne s', 0, 'kN/m²')];
+const LAST_OPL = (gE, gT) => [H('Normalkraft'), C('fraOpland', 'Beregn fra opland og etager', true),
+  ...W(i => i.fraOpland, [N('Aopl', 'Oplandsareal', 30, 'm²'), N('etager', 'Etager over', 4, ''), N('g', 'Egenlast pr. etage', gE, 'kN/m²'), N('gTag', 'Egenlast tag', gT, 'kN/m²'), S('kat', 'Nyttelast', katOpts, 'B'), N('s', 'Sne s', 0.8, 'kN/m²')]),
+  ...W(i => !i.fraOpland, [N('N', 'N_Ed regningsmæssig', 800, 'kN')])];
+const PROFIL = def => [H('Profil'), S('serie', 'Serie', ['IPE', 'HEA', 'HEB'], def[0]), { t: 'prof', n: 'prof', l: 'Størrelse', v: def[1] }, S('kval', 'Stålkvalitet', ['S235', 'S275', 'S355'], 'S355')];
+
+function stalWrap(r, inp) {
+  r.what = `${r.p.navn} ${inp.kval}, klasse ${r.kl}`;
+  const p = r.p;
+  r.mel = (r.mel || []).concat([['f_y (t_f ' + f(p.tf) + ' mm)', r.fy + ' MPa'], ['A', f(p.A / 100) + ' cm²'], ['I_y / I_z', f(p.Iy / 1e4, 0) + ' / ' + f(p.Iz / 1e4, 0) + ' cm⁴'], ['W_pl,y / W_el,y', f(p.Wpl / 1e3, 0) + ' / ' + f(p.Wel / 1e3, 0) + ' cm³'], ['I_t / I_w', f(p.It / 1e4) + ' cm⁴ / ' + f(p.Iw / 1e9) + '·10³ cm⁶'], ['Egenvægt', f(p.m) + ' kg/m']]);
+  return r;
+}
+const findProf = calc => inp => { for (let i = 0; i < NAVN[inp.serie].length; i++) if (calc({ ...inp, prof: i }).u <= 1) return { prof: i }; return null; };
+const findStep = (n, start, step, max) => calc => inp => { for (let v = start; v <= max + 1e-9; v += step) if (calc({ ...inp, [n]: +v.toFixed(3) }).u <= 1) return { [n]: +v.toFixed(3) }; return null; };
+
+const MODS = {
+  'stal-bjaelke': { mat: 'Stål', navn: 'Bjælke', titel: 'stålbjælke, simpelt understøttet',
+    felter: [...PROFIL(['IPE', 10]), H('Geometri'), N('L', 'Spænd L', 6, 'm'), C('tag', 'Tagbjælke (nedbøjning L/200, ellers L/400)'), ...LAST_LINJE,
+      H('Kipning'), C('fastholdt', 'Trykflangen er fastholdt', true), ...W(i => !i.fastholdt, [N('Lk', 'Afstand mellem sidestøtter (0 = L)', 0, 'm'), C('overflange', 'Last på overflange', true)])],
+    calc: i => { const r = bjaelke(i, snit(i.serie, i.prof)); r.mel = [['Styrende', r.komb.navn], ['q_Ed', f(r.qd, 2) + ' kN/m'], ['M_Ed / V_Ed', f(r.M) + ' kNm / ' + f(r.V) + ' kN']]; return stalWrap(r, i); },
+    find: 'prof', eftervis: 'bøjning, forskydning, kipning/fastholdelse, nedbøjning, vederlag og endesamlinger', norm: 'DS/EN 1993-1-1 DK NA' },
+  'stal-soejle': { mat: 'Stål', navn: 'Søjle', titel: 'stålsøjle, centralt belastet',
+    felter: [...PROFIL(['HEB', 5]), H('Længder'), N('L', 'Søjlehøjde', 3.5, 'm'), N('Ly', 'Knæklængde om y', 3.5, 'm'), N('Lz', 'Knæklængde om z', 3.5, 'm'), ...LAST_OPL(5, 4)],
+    calc: i => { const r = soejle(i, snit(i.serie, i.prof)); r.mel = [['N_Ed', f(r.N) + ' kN'], ['Grundlag', r.forklaring]]; return stalWrap(r, i); },
+    find: 'prof', eftervis: 'søjlevirkning om begge akser, excentricitet fra tilslutninger, fodplade og fundament', norm: 'DS/EN 1993-1-1 DK NA' },
+  'stal-bolte': { mat: 'Samlinger', navn: 'Bolte i stål', titel: 'boltesamling',
+    felter: [H('Bolte'), S('str', 'Størrelse', Object.keys(BOLT), 'M20'), S('kl', 'Styrkeklasse', Object.keys(BKL), '8.8'), N('n', 'Antal bolte', 4, '', 1), S('snit', 'Snit pr. bolt', ['1', '2'], '1'), N('raekker', 'Bolterækker i kraftretningen', 2, '', 1), C('gevind', 'Gevind i forskydningssnittet', true),
+      H('Plade og afstande'), N('t', 'Tyndeste plade t', 10, 'mm'), S('pl', 'Pladekvalitet', ['S235', 'S275', 'S355'], 'S355'), N('e1', 'Kantafstand e1', 40, 'mm'), N('e2', 'Kantafstand e2', 40, 'mm'), N('p1', 'Boltafstand p1', 70, 'mm'),
+      H('Kræfter (regningsmæssige)'), N('V', 'Forskydning V_Ed', 300, 'kN'), N('N', 'Træk N_t,Ed', 0, 'kN')],
+    calc: i => { const r = bolte({ ...i, snit: +i.snit }); r.what = `${i.n} × ${i.str} ${i.kl}`; r.mel = [['d / d0', r.b.d + ' / ' + r.b.d0 + ' mm'], ['A_s', f(r.b.As) + ' mm²'], ['F_v,Rd pr. snit', f(r.FvRd) + ' kN'], ['F_b,Rd', f(r.FbRd) + ' kN'], ['F_t,Rd', f(r.FtRd) + ' kN']]; return r; },
+    find: ['n', 1, 1, 40], eftervis: 'bolte, hulrand, gennemlokning, blokforskydning, nettotværsnit og svejsninger', norm: 'DS/EN 1993-1-8 DK NA' },
+
+  'trae-bjaelke': { mat: 'Træ', navn: 'Bjælke', titel: 'træbjælke, simpelt understøttet',
+    felter: [H('Tværsnit'), S('mat', 'Materiale', trOpts, 'C24'), N('b', 'Bredde b', 45, 'mm'), N('h', 'Højde h', 220, 'mm'), S('ak', 'Anvendelsesklasse', [['1', '1 – opvarmet'], ['2', '2 – uopvarmet, ventileret']], '1'),
+      H('Geometri'), N('L', 'Spænd L', 4, 'm'), C('tag', 'Tagbjælke (sne i stedet for nyttelast i nedbøjning)'), ...LAST_LINJE.map(x => x.n === 'opl' ? { ...x, v: 0.6 } : x.n === 'g' ? { ...x, v: 0.5 } : x.n === 'kat' ? { ...x, v: 'A1' } : x),
+      H('Kipning'), C('fastholdt', 'Trykkant fastholdt (gulv/beklædning)', true), ...W(i => !i.fastholdt, [N('Lk', 'Afstand mellem sidestøtter (0 = L)', 0, 'm'), C('overflange', 'Last på overside', true)])],
+    calc: i => traebjaelke({ ...i, ak: +i.ak }), find: ['h', 95, 5, 1200], eftervis: 'bøjning, forskydning, tryk ⊥ ved vederlag, kipning, nedbøjning og svingninger', norm: 'DS/EN 1995-1-1 DK NA' },
+  'trae-soejle': { mat: 'Træ', navn: 'Søjle', titel: 'træsøjle, centralt belastet',
+    felter: [H('Tværsnit'), S('mat', 'Materiale', trOpts, 'GL24h'), N('b', 'Bredde b (svag akse)', 115, 'mm'), N('h', 'Højde h', 115, 'mm'), H('Længder'), N('L', 'Søjlehøjde', 3, 'm'), N('Ly', 'Knæklængde, stærk akse', 3, 'm'), N('Lz', 'Knæklængde, svag akse', 3, 'm'), ...LAST_OPL(1, 1).map(x => x.n === 'N' ? { ...x, v: 60 } : x.n === 'Aopl' ? { ...x, v: 10 } : x.n === 'etager' ? { ...x, v: 1 } : x)],
+    calc: i => traesoejle(i), find: ['b', 45, 5, 600], findAlle: ['h'], eftervis: 'søjlevirkning om begge akser, tryk ⊥ ved top/fod, samlinger', norm: 'DS/EN 1995-1-1 DK NA' },
+  'trae-samling': { mat: 'Samlinger', navn: 'Træsamling', titel: 'samling træ–træ, enkeltsnit',
+    felter: [H('Forbindelse'), S('type', 'Type', [['skrue', 'Træskrue'], ['soem', 'Søm'], ['bolt', 'Bolt']], 'skrue'), N('d', 'd (skrue: d_ef ≈ 1,1 × kernediameter)', 5, 'mm'),
+      ...W(i => i.type === 'bolt', [S('bkl', 'Boltklasse', ['4.6', '8.8'], '4.6')]), ...W(i => i.type !== 'bolt', [N('fu', 'Trådens f_u', 600, 'MPa'), C('forboret', 'Forboret')]),
+      N('n', 'Antal i række', 4, '', 1), N('raekker', 'Antal rækker', 2, '', 1), N('a1', 'Afstand i rækken a1', 70, 'mm'),
+      H('Træ'), S('mat', 'Materiale', trOpts, 'C24'), N('t1', 'Tykkelse side 1 (hoved)', 45, 'mm'), N('t2', 'Indtrængning side 2', 60, 'mm'),
+      H('Kraft'), N('F', 'F_Ed regningsmæssig', 10, 'kN'), S('varig', 'Korteste lastvarighed', [['permanent', 'Permanent'], ['langtids', 'Langtids'], ['mellemlang', 'Mellemlang (nyttelast)'], ['korttids', 'Korttids (sne)']], 'mellemlang')],
+    calc: i => traesamling(i), find: ['raekker', 1, 1, 20], eftervis: 'bæreevne pr. forbindelsesmiddel efter ETA, afstande, indtrængning og evt. blokbrud', norm: 'DS/EN 1995-1-1 DK NA' },
+
+  'beton-bjaelke': { mat: 'Beton', navn: 'Bjælke', titel: 'armeret betonbjælke, simpelt understøttet',
+    felter: [H('Tværsnit'), S('bet', 'Betonklasse', betOpts, 'C30/37'), N('fyk', 'Armering f_yk', 550, 'MPa'), N('b', 'Bredde b', 300, 'mm'), N('h', 'Højde h', 500, 'mm'),
+      H('Armering'), N('n', 'Antal bundjern', 3, '', 1), S('dia', 'Ø bundjern', ['10', '12', '16', '20', '25', '32'], '20'), S('dbo', 'Ø bøjler (0 = ingen)', ['0', '6', '8', '10', '12'], '8'), N('sb', 'Bøjleafstand', 200, 'mm'), N('c', 'Dæklag til bøjle', 30, 'mm'),
+      H('Geometri'), N('L', 'Spænd L', 6, 'm'), ...LAST_LINJE.map(x => x.n === 'g' ? { ...x, v: 5 } : x)],
+    calc: i => betonbjaelke({ ...i, dia: +i.dia, dbo: +i.dbo }), find: ['n', 2, 1, 12], eftervis: 'bøjning, forskydning, forankring ved vederlag, revnevidde og nedbøjning', norm: 'DS/EN 1992-1-1 DK NA' },
+  'beton-soejle': { mat: 'Beton', navn: 'Søjle', titel: 'armeret betonsøjle',
+    felter: [H('Tværsnit'), S('bet', 'Betonklasse', betOpts, 'C30/37'), N('fyk', 'Armering f_yk', 550, 'MPa'), N('b', 'Bredde b', 300, 'mm'), N('h', 'Højde h (momentretning)', 300, 'mm'),
+      H('Armering'), N('npr', 'Jern pr. side (2 sider)', 2, '', 1), S('dia', 'Ø længdejern', ['12', '16', '20', '25', '32'], '16'), S('dbo', 'Ø bøjler', ['6', '8', '10'], '8'), N('c', 'Dæklag til bøjle', 30, 'mm'),
+      H('Længde og moment'), N('L', 'Søjlehøjde', 3.5, 'm'), N('l0', 'Knæklængde l0', 3.5, 'm'), N('phi', 'Effektivt krybetal φ_ef', 1.0, ''), N('M0', 'Ekstra 1. ordens moment M0', 0, 'kNm'), ...LAST_OPL(6, 5).map(x => x.n === 'N' ? { ...x, v: 1500 } : x)],
+    calc: i => betonsoejle({ ...i, dia: +i.dia, dbo: +i.dbo }), find: ['b', 200, 25, 1000], findAlle: ['h'], eftervis: 'N–M med 2. ordens effekter om begge akser, bøjler, stød og konsoller', norm: 'DS/EN 1992-1-1 DK NA' },
+
+  'mur-vaeg': { mat: 'Murværk', navn: 'Væg', titel: 'muret væg, lodret last',
+    felter: [H('Murværk'), S('mat', 'Materiale (Kogebog EC6)', Object.entries(MUR).map(([k, v]) => [k, v.navn]), 't20'), ...W(i => i.mat === 'egen', [N('fk', 'f_k', 5, 'MPa'), N('E', 'E', 2500, 'MPa')]), C('kat2', 'Byggesten kategori II (γ_M 1,70)'),
+      N('t', 'Tykkelse t', 108, 'mm'), N('h', 'Etagehøjde h', 2.6, 'm'), S('rho', 'Fastholdelse ρ_n', [['0.75', '0,75 – betondæk top og bund'], ['1', '1,0 – simpel']], '0.75'),
+      H('Vederlag'), C('ensidig', 'Dæk vederlagt fra én side', true), ...W(i => i.ensidig, [N('a', 'Vederlagsdybde a', 90, 'mm')]),
+      H('Last pr. m væg'), C('fraOpland', 'Beregn fra dæk og etager', true),
+      ...W(i => i.fraOpland, [N('opl', 'Dækopland pr. m væg', 2.5, 'm'), N('etager', 'Etager over', 2, ''), N('g', 'Egenlast dæk', 5, 'kN/m²'), N('gTag', 'Egenlast tag', 2, 'kN/m²'), N('gMur', 'Murværk over (karakt.)', 10, 'kN/m'), S('kat', 'Nyttelast', katOpts, 'A1'), N('s', 'Sne s', 0.8, 'kN/m²')]),
+      ...W(i => !i.fraOpland, [N('N', 'N_Ed i toppen', 40, 'kN/m')])],
+    calc: i => murvaeg({ ...i, rho: +i.rho }), find: ['t', 108, 60, 468], eftervis: 'excentricitet efter DS/INF 167, vindlast og tværbæreevne, koncentreret last under vederlag', norm: 'DS/EN 1996-1-1 DK NA:2019' },
+
+  'fund': { mat: 'Fundament', navn: 'Fundament', titel: 'direkte fundament',
+    felter: [H('Fundament'), S('form', 'Type', [['stribe', 'Stribe (pr. m)'], ['punkt', 'Punkt']], 'stribe'), N('B', 'Bredde B', 0.6, 'm'), ...W(i => i.form === 'punkt', [N('Lf', 'Længde L (0 = kvadrat)', 0, 'm')]), N('D', 'Funderingsdybde D', 0.9, 'm'),
+      H('Last (karakteristisk, uden fundament)'), N('G', 'Permanent G_k', 60, 'kN/m eller kN'), N('Q', 'Variabel Q_k', 20, 'kN/m eller kN'),
+      H('Jord'), N('gam', 'Rumvægt γ', 18, 'kN/m³'), C('gv', 'Grundvand ved fundamentsbund'), N('phi', "φ'_k (0 = ikke drænet)", 32, '°'), N('c', "c'_k", 0, 'kPa'), N('cu', 'c_u,k (0 = ikke ler)', 0, 'kPa')],
+    calc: i => fundament(i), find: ['B', 0.3, 0.05, 6], eftervis: 'bæreevne drænet og udrænet, glidning, excentrisk last og sætninger', norm: 'DS/EN 1997-1 DK NA (DA3, anneks D)' },
+  'svejs': { mat: 'Samlinger', navn: 'Svejsning', titel: 'kantsvejsning',
+    felter: [H('Svejsning'), S('kval', 'Svageste stålkvalitet', ['S235', 'S275', 'S355'], 'S355'), N('a', 'Halsmål a', 5, 'mm'), N('L', 'Sømlængde pr. søm', 150, 'mm'), N('n', 'Antal søm', 2, '', 1), C('endeafslut', 'Fuld længde med endeafslutning (ellers L − 2a)'),
+      H('Kræfter (regningsmæssige, samlet)'), N('Fp', 'Kraft vinkelret på sømmets akse', 200, 'kN'), N('Fl', 'Kraft langs sømmet', 100, 'kN')],
+    calc: i => svejs(i), find: ['a', 3, 1, 20], eftervis: 'svejsningerne med retningsbestemt metode, excentricitet/moment i sømgruppen og grundmaterialet', norm: 'DS/EN 1993-1-8 DK NA:2023' },
+  'anker-beton': { mat: 'Samlinger', navn: 'Anker i beton', titel: 'fastgørelse i beton',
+    felter: [H('Anker'), S('type', 'Type', [['klaebe', 'Klæbeanker (gevindstang)'], ['skrue', 'Betonskrue']], 'klaebe'),
+      ...W(i => i.type === 'klaebe', [S('stang', 'Gevindstang', Object.keys(STANG), 'M12'), S('skl', 'Stålklasse', Object.keys(STKL), '8.8'), N('tau', 'τ_Rk fra ETA (revnet/urevnet)', 7, 'MPa'), N('psi0sus', 'ψ⁰_sus fra ETA', 0.6, ''), N('asus', 'Andel vedvarende last α_sus', 0.5, '')]),
+      ...W(i => i.type === 'skrue', [N('d', 'Nominel diameter d', 10, 'mm'), N('As', 'Spændingsareal A_s (ETA)', 52, 'mm²'), N('fuk', 'f_uk (ETA)', 800, 'MPa'), N('fyk', 'f_yk (ETA)', 640, 'MPa'), N('NRkp', 'N_Rk,p pr. anker (ETA)', 9, 'kN')]),
+      N('hef', 'Effektiv forankringsdybde h_ef', 110, 'mm'), N('ginst', 'γ_inst (ETA)', 1.0, ''), N('k8', 'k8 pry-out (ETA)', 2.0, ''),
+      H('Beton og placering'), S('bet', 'Betonklasse', betOpts, 'C25/30'), C('revnet', 'Revnet beton (DK NA: ved tvivl revnet)', true), C('taetArm', 'Armering tættere end 150 mm (ψ_re)'), N('h', 'Elementtykkelse h', 250, 'mm'),
+      N('nx', 'Ankre vinkelret på kant', 2, '', 1), N('ny', 'Ankre langs kant', 2, '', 1), N('sx', 'Afstand s_x', 150, 'mm'), N('sy', 'Afstand s_y', 150, 'mm'), N('c1', 'Kantafstand c1 i forskydningsretning (0 = ingen)', 150, 'mm'), N('c2', 'Kantafstand c2 på tværs (0 = ingen)', 0, 'mm'),
+      H('Kræfter (regningsmæssige, gruppe)'), N('N', 'Træk N_Ed', 30, 'kN'), N('V', 'Forskydning V_Ed (mod kant c1)', 15, 'kN')],
+    calc: i => ankerBeton(i), find: ['hef', 40, 5, 400], eftervis: 'alle brudformer efter EN 1992-4 med produktets ETA, spaltning, minimumsafstande og montagekrav', norm: 'DS/EN 1992-4 DK NA:2024 tabel 4.1' },
+  'anker-mur': { mat: 'Samlinger', navn: 'Anker i mur', titel: 'fastgørelse i murværk',
+    felter: [H('Anker og murværk'), S('sten', 'Murværk', ['massiv tegl', 'hultegl', 'kalksandsten', 'letklinker', 'porebeton'], 'massiv tegl'), N('NRk', 'N_Rk pr. anker (ETA, denne sten)', 1.2, 'kN'), N('VRk', 'V_Rk pr. anker (ETA)', 1.5, 'kN'), N('gMm', 'γ_Mm (ETA)', 2.5, ''), N('ag', 'Gruppefaktor α_g (ETA)', 1.0, ''), N('n', 'Antal ankre', 4, '', 1),
+      C('proeve', 'Bæreevne fra prøvning på stedet (TR 053)'), ...W(i => i.proeve, [N('N1', 'N1 = middel af 5 laveste brudlaster', 3, 'kN'), N('beta', 'β fra ETA', 0.6, '')]),
+      H('Kræfter (regningsmæssige, samlet)'), N('N', 'Træk N_Ed', 1.5, 'kN'), N('V', 'Forskydning V_Ed', 1.0, 'kN')],
+    calc: i => ankerMur({ ...i, navn: 'ankre' }), find: ['n', 1, 1, 40], eftervis: 'bæreevne efter ankerets ETA for den faktiske sten, kant- og stenafstande, udtræk af hel sten og evt. prøvning', norm: 'ankerets ETA (EAD 330076) og DS/EN 1996-1-1 DK NA' },
+};
+const MATORDER = ['Stål', 'Træ', 'Beton', 'Murværk', 'Fundament', 'Samlinger'];
+const SUBORDER = ['stal-bolte', 'svejs', 'anker-beton', 'anker-mur', 'trae-samling'];
+
+const $ = s => document.querySelector(s);
+const MATS = MATORDER;
+const KEY = 'statik-lommebog-v2';
+let state = {}, cur = 'stal-bjaelke';
+try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const ccFelt = S('cc', 'Konsekvensklasse', ['CC1', 'CC2', 'CC3'], 'CC2');
+const felter = m => [ccFelt, ...MODS[m].felter];
+const esc = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function vals(m) {
+  const v = state[m] || (state[m] = {});
+  for (const x of felter(m)) if (x.n && !(x.n in v)) v[x.n] = x.v;
+  if ('cc' in state) v.cc = state.cc;
+  return v;
+}
+function inp(m) {
+  const v = vals(m), o = {};
+  for (const x of felter(m)) if (x.n) o[x.n] = x.t === 'num' ? (parseFloat(String(v[x.n]).replace(',', '.')) || 0) : x.t === 'chk' ? !!v[x.n] : x.t === 'prof' ? +v[x.n] : v[x.n];
+  if (o.etager != null) o.etager = Math.round(o.etager);
+  for (const k of ['n', 'raekker', 'npr']) if (k in o) o[k] = Math.max(1, Math.round(o[k]));
+  return o;
+}
+function field(x, v, i) {
+  const lab = esc(x.l).replace(/_([A-Za-z0-9,]+)/g, '<sub>$1</sub>') + (x.u ? ` <span class="unit">${esc(x.u)}</span>` : '');
+  const hid = x.when && !x.when(i) ? ' hidden' : '';
+  if (x.t === 'grp') return `<legend class="lg"${hid}>${esc(x.l)}</legend>`;
+  if (x.t === 'chk') return `<label class="chk full"${hid}><input type="checkbox" name="${x.n}"${v ? ' checked' : ''}> ${lab}</label>`;
+  if (x.t === 'num') return `<label${hid}>${lab}<input name="${x.n}" type="number" inputmode="decimal" step="${x.step}" value="${esc(v)}"></label>`;
+  let opts = x.t === 'prof' ? NAVN[i.serie].map((n, k) => [k, i.serie + ' ' + n]) : x.opts;
+  return `<label${hid}>${lab}<select name="${x.n}">${opts.map(([a, b]) => `<option value="${esc(a)}"${String(a) === String(v) ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select></label>`;
+}
+function build() {
+  const v = vals(cur), i = inp(cur);
+  $('#form').innerHTML = '<div class="g2">' + felter(cur).map(x => field(x, v[x.n], i)).join('') + '</div>';
+  const m = MODS[cur];
+  $('#find').textContent = m.find === 'prof' ? 'Find mindste profil der holder' : { n: 'Find antal der holder', h: 'Find mindste højde', b: 'Find mindste tværsnit', t: 'Find mindste tykkelse', B: 'Find mindste bredde', raekker: 'Find antal rækker', a: 'Find mindste halsmål', hef: 'Find mindste forankringsdybde' }[m.find[0]];
+  $('#mat').innerHTML = MATS.map(t => { const k = t === 'Samlinger' ? 'stal-bolte' : Object.keys(MODS).find(k => MODS[k].mat === t); return `<a href="#${k}"${MODS[cur].mat === t ? ' aria-current="page"' : ''}>${t}</a>`; }).join('');
+  const subs = Object.keys(MODS).filter(k => MODS[k].mat === m.mat).sort((a, b) => SUBORDER.indexOf(a) - SUBORDER.indexOf(b));
+  $('#sub').innerHTML = subs.length > 1 ? subs.map(k => `<a href="#${k}"${k === cur ? ' aria-current="page"' : ''}>${MODS[k].navn}</a>`).join('') : '';
+  calc();
+}
+function visibility() {
+  const i = inp(cur), F = felter(cur), els = $('#form .g2').children;
+  F.forEach((x, k) => { if (x.when) els[k].hidden = !x.when(i); });
+}
+function calc() {
+  const m = MODS[cur], i = inp(cur);
+  let r;
+  try { r = m.calc(i); } catch (e) { $('#what').textContent = 'Kan ikke regnes med disse værdier'; return; }
+  const u = r.u, ok = u <= 1 && isFinite(u);
+  $('#pct').textContent = !isFinite(u) || u > 5 ? '>500\u202f%' : Math.round(u * 100) + '\u202f%';
+  $('#verdict').textContent = ok ? 'Holder' : 'Holder ikke';
+  $('#verdict').className = 'verdict ' + (ok ? 'ok' : 'bad');
+  $('#ptr').style.left = Math.min(100, (isFinite(u) ? u : 9) / 1.3333 * 100) + '%';
+  const styr = r.res.reduce((a, c) => (c.u > a.u ? c : a));
+  $('#what').textContent = `${r.what} — styrende: ${styr.navn.toLowerCase()}`;
+  $('#checks').innerHTML = r.res.map(c => `<div class="chkrow${c.u > 1 ? ' over' : ''}"><b>${esc(c.navn)}</b><div class="bar"><i style="width:${Math.min(100, (isFinite(c.u) ? c.u : 9) * 100)}%"></i></div><span class="pct num">${!isFinite(c.u) || c.u > 5 ? '>500' : Math.round(c.u * 100)} %</span><div class="detail">${esc(c.tekst)} · ${esc(c.ref)}</div></div>`).join('');
+  $('#warn').textContent = r.adv && r.adv.length ? 'Bemærk: ' + r.adv.join('; ') : '';
+  $('#mel').innerHTML = [['K_FI (' + i.cc + ')', f(KFI[i.cc], 1)], ...r.mel].map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
+  $('#opg').textContent = opgave(m, i, r);
+  $('#msg').textContent = '';
+}
+function opgave(m, i, r) {
+  const linjer = felter(cur).filter(x => x.n && x.n !== 'cc' && (!x.when || x.when(i))).map(x => {
+    let v = i[x.n];
+    if (x.t === 'chk') { if (!v) return null; return '- ' + x.l; }
+    if (x.t === 'prof') v = i.serie + ' ' + NAVN[i.serie][v];
+    else if (x.t === 'sel') v = (x.opts.find(o => String(o[0]) === String(v)) || [v, v])[1];
+    else v = f(v, Number.isInteger(v) ? 0 : 2) + (x.u ? ' ' + x.u : '');
+    return `- ${x.l}: ${v}`;
+  }).filter(Boolean).join('\n');
+  return `OPGAVE – ${m.titel}
+Regn på: ${r.what}
+
+Forudsætninger:
+${linjer}
+
+Mit overslag:
+${r.res.map(c => `- ${c.navn}: ${isFinite(c.u) ? Math.round(c.u * 100) : '>500'} % (${c.ref})`).join('\n')}
+
+Eftervis: ${m.eftervis}.
+Normer: DS/EN 1990 DK NA:2024, DS/EN 1991-1-1 DK NA:2024, ${m.norm}. ${i.cc}.`;
+}
+
+$('#form').addEventListener('input', e => {
+  const el = e.target, v = vals(cur);
+  v[el.name] = el.type === 'checkbox' ? el.checked : el.value;
+  if (el.name === 'cc') state.cc = el.value;
+  if (el.name === 'serie') { v.prof = 0; save(); build(); return; }
+  save(); visibility(); calc();
+});
+$('#find').addEventListener('click', () => {
+  const m = MODS[cur], i = inp(cur);
+  const res = m.find === 'prof' ? findProf(m.calc)(i) : (() => { const [n, a, st, mx] = m.find; for (let x = a; x <= mx + 1e-9; x += st) { const xv = +x.toFixed(3), o = { [n]: xv }; for (const k of m.findAlle || []) o[k] = xv; if (m.calc({ ...i, ...o }).u <= 1) return o; } return null; })();
+  if (!res) { $('#msg').textContent = 'Ingen løsning inden for området'; return; }
+  Object.assign(vals(cur), res); save(); build();
+});
+$('#reset').addEventListener('click', () => { state[cur] = {}; save(); build(); });
+$('#copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#opg').textContent); $('#msg').textContent = 'Kopieret'; }
+  catch (e) { const sel = getSelection(), rg = document.createRange(); rg.selectNodeContents($('#opg')); sel.removeAllRanges(); sel.addRange(rg); $('#msg').textContent = 'Markeret – tryk Ctrl+C'; }
+});
+const legacy = { bjaelke: 'stal-bjaelke', soejle: 'stal-soejle', bolte: 'stal-bolte' };
+function route() { const h = location.hash.slice(1); cur = MODS[h] ? h : legacy[h] || 'stal-bjaelke'; build(); }
+addEventListener('hashchange', route);
+route();
+}
+</script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} }</script>
+</body>
+</html>
