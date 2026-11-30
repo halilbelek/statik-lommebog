@@ -80,7 +80,7 @@ footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 32px;font-size:13px;
 <body>
 <header>
   <h1>Statik-lommebog</h1>
-  <p class="sub">Hurtige overslag før du sætter en ingeniør i gang. Stål, træ, beton, murværk og fundament efter Eurocodes med DK NA.</p>
+  <p class="sub">Hurtige overslag før du sætter en ingeniør i gang. Stål, træ, beton, præfab, fundament og samlinger efter Eurocodes med DK NA.</p>
   <nav id="mat"></nav>
   <nav id="sub" class="sub"></nav>
 </header>
@@ -100,7 +100,7 @@ footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 32px;font-size:13px;
     <pre id="opg"></pre>
   </section>
 </main>
-<footer>Overslag, ikke dokumentation. Alle partialkoefficienter er efter DK NA og kontrolleret mod PDF'erne på bygningsreglementet.dk (29-11-2026): K_FI og lastkombinationer K1/K2 (DS/EN 1990 DK NA:2024), nyttelaster og α_n (DS/EN 1991-1-1 DK NA:2024), stål γ_M0 = 1,10, γ_M1 = 1,20, γ_M2 = 1,35 og f_y/f_u efter produktstandard, f = 1 ved kipning (DS/EN 1993-1-1 DK NA:2019 og 1-8 DK NA:2023), træ γ_M = 1,35 konstruktionstræ, 1,30 limtræ, 1,35 dornforbindelser, k_cr = 1,0 og nedbøjning L/400 (DS/EN 1995-1-1 DK NA:2024; k_mod/k_def uændret fra EN), beton γ_c = 1,45, γ_s = 1,20 og v_min (DS/EN 1992-1-1 DK NA:2024), murværk γ_M = 1,60/1,70 (DS/EN 1996-1-1 DK NA:2019), fundament DA3 med γ_φ = 1,2, γ_cu = 1,8 og anneks D (DS/EN 1997-1 DK NA). Ankre i beton efter DS/EN 1992-4 DK NA:2024 tabel 4.1: γ_Ms = 1,2·f_uk/f_yk ≥ 1,5 (træk), f_uk/f_yk ≥ 1,35 (forskydning), γ_Mc = 1,45·γ_inst; revnet beton ved tvivl. Svejsning efter DS/EN 1993-1-8 med β_w fra tabel 4.1 og γ_M2 = 1,35. Ankre i mur: bæreevner og γ_Mm skal tages fra ankerets ETA (typisk γ_Mm = 2,5) – der findes ingen DK NA-regel for ankre i murværk. Alle med γ_0 = 1,0 og γ_3 = 1,0 (normal kontrol). Ikke-NA-værdier: murværkets f_k og E er Kogebog EC6-eksempler; træsamlinger regnes med Johansen uden rebeffekt – brug skruens ETA til endelig dokumentation.</footer>
+<footer>Overslag, ikke dokumentation. Alle partialkoefficienter er efter DK NA og kontrolleret mod PDF'erne på bygningsreglementet.dk (29-11-2026): K_FI og lastkombinationer K1/K2 (DS/EN 1990 DK NA:2024), nyttelaster og α_n (DS/EN 1991-1-1 DK NA:2024), stål γ_M0 = 1,10, γ_M1 = 1,20, γ_M2 = 1,35 og f_y/f_u efter produktstandard, f = 1 ved kipning (DS/EN 1993-1-1 DK NA:2019 og 1-8 DK NA:2023), træ γ_M = 1,35 konstruktionstræ, 1,30 limtræ, 1,35 dornforbindelser, k_cr = 1,0 og nedbøjning L/400 (DS/EN 1995-1-1 DK NA:2024; k_mod/k_def uændret fra EN), beton γ_c = 1,45, γ_s = 1,20 og v_min (DS/EN 1992-1-1 DK NA:2024), uarmeret beton γ_c = 1,60 og α_cc,pl = 1,0, fundament DA3 med γ_φ = 1,2, γ_cu = 1,8 og anneks D (DS/EN 1997-1 DK NA). Ankre i beton efter DS/EN 1992-4 DK NA:2024 tabel 4.1: γ_Ms = 1,2·f_uk/f_yk ≥ 1,5 (træk), f_uk/f_yk ≥ 1,35 (forskydning), γ_Mc = 1,45·γ_inst; revnet beton ved tvivl. Svejsning efter DS/EN 1993-1-8 med β_w fra tabel 4.1 og γ_M2 = 1,35. Ankre i mur: bæreevner og γ_Mm skal tages fra ankerets ETA (typisk γ_Mm = 2,5) – der findes ingen DK NA-regel for ankre i murværk. Alle med γ_0 = 1,0 og γ_3 = 1,0 (normal kontrol). Fundament: K_FI = 1,0 for CC1 (geoteknik), LC1–LC4 inkl. gunstig egenlast 0,9, i_q = (1 − H/(V + A'c'cot φ))², i_γ = i_q². Præfab-bjælker: Spæncom- og Peikko-katalog fra Bjælker/søjler-programmet (DATA rev. L) – UKONTROLLERET. Ikke-NA-værdier: træsamlinger regnes med Johansen uden rebeffekt – brug skruens ETA til endelig dokumentation.</footer>
 <script>
 {
 // ===== KERNE: normværdier, profiler og beregninger (ingen DOM) =====
@@ -532,93 +532,7 @@ function betonsoejle(inp) {
     mel: [['N_Ed', f(N) + ' kN'], ['Grundlag', grund], ['e0 / ei / e2', `${f(e0, 0)} / ${f(ei, 0)} / ${f(e2, 0)} mm`], ['n / ω', `${f(n, 2)} / ${f(om, 2)}`], ['A_s total', f(Ast, 0) + ' mm²'], ['Momentbøjning om', 'stærk akse h (armering i to sider)']] };
 }
 
-// ---------------- MURVÆRK (EC6, lodret last) ----------------
-const MUR = {
-  t20: { navn: 'Blødstrøgen tegl fb 20, KC 50/50/700', fk: 5.89, E: 2358, rho: 18 },
-  t25: { navn: 'Tegl fb 25, M5', fk: 8.48, E: 4240, rho: 18 },
-  p535: { navn: 'Porebeton 535 kg/m³', fk: 3.5, E: 1950, rho: 6.5 },
-  p340: { navn: 'Porebeton 340 kg/m³', fk: 1.77, E: 1060, rho: 4.5 },
-  egen: { navn: 'Egne værdier', fk: 0, E: 0, rho: 18 },
-};
-function murvaeg(inp) {
-  const kfi = KFI[inp.cc];
-  const mat = MUR[inp.mat];
-  const fk = inp.mat === 'egen' ? inp.fk : mat.fk, E = inp.mat === 'egen' ? inp.E : mat.E;
-  const gM = inp.kat2 ? 1.7 : 1.6, fd = fk / gM;
-  const t = inp.t, hef = inp.rho * inp.h * 1000;
-  let Ntop, grund;
-  const kat = KAT.find(k => k.id === inp.kat);
-  if (inp.fraOpland) {
-    const n = Math.max(1, inp.etager), an = n > 1 ? (1 + (n - 1) * kat.psi0) / n : 1;
-    const Gk = inp.opl * (n * inp.g + inp.gTag) + inp.gMur;
-    const Qk = inp.opl * n * kat.q * an, Sk = inp.opl * inp.s;
-    const k = maxK(kombListe(Gk, Qk, Sk, kat, kfi));
-    Ntop = k.v; grund = `${k.navn}: G_k = ${f(Gk)} kN/m, Q_k = ${f(Qk)} kN/m`;
-  } else { Ntop = inp.N; grund = 'N_Ed indtastet'; }
-  const Nmid = Ntop + 1.0 * kfi * mat.rho * t * 1e-3 * inp.h / 2;
-  const etop = inp.ensidig ? Math.max(t / 2 - inp.a / 3, 0) : 0;
-  const einit = hef / 450;
-  const ei = Math.max(etop + einit, 0.05 * t);
-  const Phi_i = Math.max(1 - 2 * ei / t, 0);
-  const em = etop / 2 + einit;
-  const ek = hef / t > 15 ? 0.002 * 1 * (hef / t) * Math.sqrt(t * em) : 0;
-  const emk = Math.max(em + ek, 0.05 * t);
-  const A1 = 1 - 2 * emk / t;
-  const lam = hef / t * Math.sqrt(fk / E);
-  const u = (lam - 0.063) / (0.73 - 1.17 * emk / t);
-  const Phi_m = Math.max(A1 * Math.exp(-u * u / 2), 0);
-  const NRdi = Phi_i * t * fd, NRdm = Phi_m * t * fd; // kN/m
-  const res = [
-    { navn: 'Væggens top', u: Ntop / NRdi, tekst: `N_Ed = ${f(Ntop)} kN/m ≤ Φ_i·t·f_d = ${f(Phi_i, 2)}·${t}·${f(fd, 2)} = ${f(NRdi)} kN/m (e_i = ${f(ei, 0)} mm)`, ref: 'EC6 6.1.2.2 (6.4)' },
-    { navn: 'Midt i højden', u: Nmid / NRdm, tekst: `N_Ed = ${f(Nmid)} kN/m ≤ Φ_m·t·f_d = ${f(Phi_m, 2)}·${t}·${f(fd, 2)} = ${f(NRdm)} kN/m (e_mk = ${f(emk, 0)} mm)`, ref: 'EC6 6.1.2.2 + anneks G' },
-  ];
-  const adv = [];
-  if (hef / t > 27) adv.push('h_ef/t_ef > 27 – ikke tilladt');
-  if (!(fk > 0 && E > 0)) adv.push('angiv f_k og E');
-  return { res, adv, u: Math.max(...res.map(r => r.u)), what: `${t} mm ${inp.mat === 'egen' ? 'murværk' : mat.navn.toLowerCase()}, h_ef = ${f(hef / 1000, 2)} m`,
-    mel: [['f_k / E', `${f(fk, 2)} / ${f(E, 0)} MPa`], ['γ_M', f(gM, 2)], ['Grundlag', grund], ['e_top (vederlag)', f(etop, 0) + ' mm'], ['e_init = h_ef/450', f(einit, 1) + ' mm'], ['e_k (krybning)', f(ek, 1) + ' mm'], ['h_ef/t', f(hef / t, 1)], ['λ', f(lam, 3)], ['Antagelse', 'momentet fra vederlaget aftager lineært til 0 ved fod; ingen vindlast']] };
-}
-
-// ---------------- FUNDAMENT (EC7 DA3, anneks D DK NA) ----------------
-function fundament(inp) {
-  const kfi = KFI[inp.cc];
-  const B = inp.B, D = inp.D, strib = inp.form === 'stribe';
-  const Lf = strib ? 1 : inp.Lf > 0 ? inp.Lf : B;
-  const A = B * Lf;
-  const Gf = 24 * A * D;
-  const G = inp.G + Gf, Q = inp.Q;
-  const g = inp.gam, gu = inp.gv ? g - 10 : g;
-  const q = g * D;
-  const BL = strib ? 0 : B / Lf;
-  function qult(fphi, fcu) {
-    const out = {};
-    if (inp.phi > 0) {
-      const p = Math.atan(Math.tan(inp.phi * Math.PI / 180) / fphi);
-      const Nq = Math.exp(Math.PI * Math.tan(p)) * Math.tan(Math.PI / 4 + p / 2) ** 2;
-      const Nc = (Nq - 1) / Math.tan(p);
-      const Ng = 0.25 * ((Nq - 1) * Math.cos(p)) ** 1.5;
-      const sq = 1 + 0.2 * BL, sg = 1 - 0.4 * BL;
-      out.dr = 0.5 * gu * B * Ng * sg + q * Nq * sq + (inp.c / fphi) * Nc * sq;
-      out.pd = p * 180 / Math.PI; out.N = [Nq, Nc, Ng];
-    }
-    if (inp.cu > 0) out.ud = (Math.PI + 2) * (inp.cu / fcu) * (1 + 0.2 * BL) + q;
-    out.q = Math.min(out.dr ?? Infinity, out.ud ?? Infinity);
-    return out;
-  }
-  const lc = [
-    { navn: 'LC1: 1,2·K_FI·G', V: 1.2 * kfi * G, s: qult(1.2, 1.8) },
-    { navn: 'LC2: K_FI·G + 1,5·K_FI·Q', V: kfi * G + 1.5 * kfi * Q, s: qult(1.2, 1.8) },
-    { navn: 'LC4: G + 1,5·Q, jord γ·K_FI', V: G + 1.5 * Q, s: qult(1.2 * kfi, 1.8 * kfi) },
-  ];
-  for (const l of lc) { l.R = l.s.q * A; l.u = l.V / l.R; }
-  const st = lc.reduce((a, c) => (c.u > a.u ? c : a));
-  const enh = strib ? 'kN/m' : 'kN';
-  const res = [{ navn: 'Bæreevne', u: st.u, tekst: `V_d = ${f(st.V)} ${enh} ≤ R_d = ${f(st.s.q, 0)} kPa × ${f(A, 2)} m² = ${f(st.R)} ${enh} (${st.navn}${st.s.ud != null && st.s.q === st.s.ud ? ', udrænet' : ', drænet'})`, ref: 'EC7 DK NA anneks D' }];
-  return { res, adv: [], u: st.u, what: `${strib ? 'Stribefundament' : 'Punktfundament'} B = ${f(B, 2)} m${strib ? '' : ' × ' + f(Lf, 2) + ' m'}, D = ${f(D, 2)} m`,
-    mel: [['Egenvægt fundament', f(Gf, 1) + ' ' + enh], ['Overlejring q', f(q, 1) + ' kPa'], ...(st.s.N ? [["φ'_d", f(st.s.pd, 1) + '°'], ['N_q / N_c / N_γ', st.s.N.map(x => f(x, 1)).join(' / ')]] : []), ...lc.map(l => [l.navn, `V_d ${f(l.V)} / R_d ${f(l.R)}`]), ['Forudsætning', 'lodret, centrisk last; vandret terræn og fundamentsbund']] };
-}
-
-if (false) module.exports = Object.assign(module.exports || {}, { traebjaelke, traesoejle, traesamling, betonbjaelke, betonsoejle, murvaeg, fundament, mrdN });
+if (false) module.exports = Object.assign(module.exports || {}, { traebjaelke, traesoejle, traesamling, betonbjaelke, betonsoejle, mrdN });
 
 // ===== KERNE DEL 3: svejsning, ankre i beton (EN 1992-4 DK NA), ankre i mur =====
 
@@ -750,6 +664,187 @@ function bpRd(str, tp, pl) { return 0.6 * Math.PI * DM[str] * tp * fuOf(pl) / GM
 
 if (false) module.exports = Object.assign(module.exports || {}, { svejs, ankerBeton, ankerMur, bpRd });
 
+// Fra Bjaelker_soejler_Skabelon_10.xlsm, ark BjProduktdata, DATA Rev. L. Status: UKONTROLLERET.
+// Spæncom: [navn, h cm, b cm, g kN/m, MRd kNm, Mrevne kNm, I 10^6 mm4, Lmin m, Lmax m, fck, kilde] — kraftigste armering pr. type (CC2, skærpet)
+const SPC = {"KB": [["KB38/18", 38, 18, 3.6, 389.5, 282, 1946, 4.8, 13.2, 45, "KB18.pdf 8/5/2016"], ["KB48/18", 48, 18, 5.06, 678.8, 482.8, 4185, 4.8, 14.4, 45, "KB18.pdf 8/5/2016"], ["KB58/18", 58, 18, 6.58, 1096, 766.7, 8323, 6, 16.8, 45, "KB18.pdf 8/5/2016"], ["KB68/18", 68, 18, 8.15, 1532.3, 1076.9, 13507, 7.2, 19.2, 45, "KB18.pdf 8/5/2016"], ["KB78/18", 78, 18, 9.79, 2063.4, 1428.7, 22375, 8.4, 20.4, 45, "KB18.pdf 8/5/2016"], ["KB88/18", 88, 18, 11.49, 2586.5, 1793.6, 33198, 9.6, 21.6, 45, "KB18.pdf 8/5/2016"], ["KB98/18", 98, 18, 13.25, 3253.9, 2276.4, 46021, 9.6, 22.8, 45, "KB18.pdf 8/5/2016"], ["KB42/22", 42, 22, 3.84, 455.5, 327.7, 2615, 4.8, 13.2, 45, "KB22.pdf 06-05-2014"], ["KB52/22", 52, 22, 5.32, 766.7, 537.6, 5247, 4.8, 14.4, 45, "KB22.pdf 06-05-2014"], ["KB62/22", 62, 22, 6.86, 1204.4, 834.3, 9991, 6, 16.8, 45, "KB22.pdf 06-05-2014"], ["KB72/22", 72, 22, 8.47, 1650.9, 1155.8, 15696, 7.2, 19.2, 45, "KB22.pdf 06-05-2014"], ["KB82/22", 82, 22, 10.13, 2197.2, 1515.3, 25430, 8.4, 20.4, 45, "KB22.pdf 06-05-2014"], ["KB92/22", 92, 22, 11.85, 2727.8, 1886.5, 37120, 9.6, 21.6, 45, "KB22.pdf 06-05-2014"], ["KB102/22", 102, 22, 13.63, 3404.4, 2379, 50800, 9.6, 22.8, 45, "KB22.pdf 06-05-2014"], ["KB47/27", 47, 27, 4.14, 528.1, 403.2, 3351, 4.8, 14.4, 45, "KB27.pdf 06-05-2014"], ["KB57/27", 57, 27, 5.65, 831.8, 607.3, 6493, 4.8, 16.8, 45, "KB27.pdf 06-05-2014"], ["KB67/27", 67, 27, 7.22, 1198.5, 830.2, 11171, 6, 18, 45, "KB27.pdf 06-05-2014"], ["KB77/27", 77, 27, 8.86, 1692.5, 1166.4, 17960, 7.2, 19.2, 45, "KB27.pdf 06-05-2014"], ["KB87/27", 87, 27, 10.55, 2172.3, 1476.7, 27295, 8.4, 20.4, 45, "KB27.pdf 06-05-2014"], ["KB97/27", 97, 27, 12.3, 2847.6, 1947.2, 39755, 9.6, 21.6, 45, "KB27.pdf 06-05-2014"], ["KB107/27", 107, 27, 14.11, 3453.7, 2358.7, 55531, 10.8, 22.8, 45, "KB27.pdf 06-05-2014"], ["KB52/32", 52, 32, 4.44, 686.1, 593.5, 4764, 4.8, 14.4, 45, "KB32.pdf 06-05-2014"], ["KB62/32", 62, 32, 5.98, 1037.9, 790.2, 8465, 6, 16.8, 45, "KB32.pdf 06-05-2014"], ["KB72/32", 72, 32, 7.58, 1422.4, 1006.3, 14126, 7.2, 19.2, 45, "KB32.pdf 06-05-2014"], ["KB82/32", 82, 32, 9.25, 2193.3, 1639.2, 22526, 8.4, 20.4, 45, "KB32.pdf 06-05-2014"], ["KB92/32", 92, 32, 10.97, 3494.1, 2556.8, 35624, 9.6, 21.6, 45, "KB32.pdf 06-05-2014"], ["KB102/32", 102, 32, 12.75, 4351.8, 3103.4, 50223, 9.6, 21.6, 45, "KB32.pdf 06-05-2014"], ["KB60/40", 60, 40, 4.92, 966.3, 697.5, 7705, 4.8, 15.6, 45, "KB40.pdf 07-05-2014"], ["KB70/40", 70, 40, 6.51, 1460, 1030.2, 13713, 6, 16.8, 45, "KB40.pdf 07-05-2014"], ["KB80/40", 80, 40, 8.16, 1992, 1387, 21136, 6, 18, 45, "KB40.pdf 07-05-2014"], ["KB90/40", 90, 40, 9.87, 2620.3, 1814.9, 31148, 7.2, 20.4, 45, "KB40.pdf 07-05-2014"], ["KB100/40", 100, 40, 11.64, 3196.8, 2202.4, 44078, 8.4, 21.6, 45, "KB40.pdf 07-05-2014"], ["KB110/40", 110, 40, 13.47, 4272.5, 2917.8, 63783, 10.8, 22.8, 45, "KB40.pdf 07-05-2014"], ["KB120/40", 120, 40, 15.36, 5008.3, 3415.7, 84866, 10.8, 24, 45, "KB40.pdf 07-05-2014"], ["KB70/50", 70, 50, 5.52, 1439.3, 1053.9, 13077, 6, 18, 45, "KB50.pdf 07-05-2014"], ["KB80/50", 80, 50, 7.17, 1591.7, 1145.7, 17777, 7.2, 19.2, 45, "KB50.pdf 07-05-2014"], ["KB90/50", 90, 50, 8.88, 2248.6, 1614.8, 26764, 7.2, 20.4, 45, "KB50.pdf 07-05-2014"], ["KB100/50", 100, 50, 10.65, 2888.1, 2023.7, 38858, 8.4, 21.6, 45, "KB50.pdf 07-05-2014"], ["KB110/50", 110, 50, 12.48, 3537.4, 2404.8, 54082, 9.6, 22.8, 45, "KB50.pdf 07-05-2014"], ["KB120/50", 120, 50, 14.37, 4388.8, 2977.1, 73230, 10.8, 22.8, 45, "KB50.pdf 07-05-2014"], ["KB130/50", 130, 50, 16.32, 5166.7, 3484.1, 96622, 12, 24, 45, "KB50.pdf 07-05-2014"], ["KB80/60", 80, 60, 6.12, 1491.4, 1123.1, 16341, 6, 16.8, 45, "KB60.pdf 07-05-2014"], ["KB90/60", 90, 60, 7.83, 2082.5, 1541.7, 25355, 8.4, 19.2, 45, "KB60.pdf 07-05-2014"], ["KB100/60", 100, 60, 9.6, 2747.4, 1978.3, 36678, 9.6, 21.6, 45, "KB60.pdf 07-05-2014"], ["KB110/60", 110, 60, 11.43, 3448.5, 2417.3, 51581, 10.8, 22.8, 45, "KB60.pdf 07-05-2014"], ["KB120/60", 120, 60, 13.32, 4294.7, 2957.6, 70146, 10.8, 22.8, 45, "KB60.pdf 07-05-2014"], ["KB130/60", 130, 60, 15.27, 5078.1, 3450.2, 92613, 12, 24, 45, "KB60.pdf 07-05-2014"], ["KB140/60", 140, 60, 17.28, 6221.9, 4202.7, 121210, 13.2, 25.2, 45, "KB60.pdf 07-05-2014"]], "KBE": [["KBE38/18", 38, 18, 2.8, 322.8, 233.5, 1621, 3.6, 12, 45, "KBE18.pdf 8/5/2016"], ["KBE48/18", 48, 18, 3.8, 529, 373.7, 3386, 4.8, 14.4, 45, "KBE18.pdf 8/5/2016"], ["KBE58/18", 58, 18, 4.82, 671.5, 457.9, 5662, 6, 16.8, 45, "KBE18.pdf 8/5/2016"], ["KBE68/18", 68, 18, 5.87, 1196.5, 831.8, 10945, 7.2, 19.2, 45, "KBE18.pdf 8/5/2016"], ["KBE78/18", 78, 18, 6.96, 1495.2, 1048.1, 15536, 8.4, 20.4, 45, "KBE18.pdf 8/5/2016"], ["KBE88/18", 88, 18, 8.07, 1854.2, 1286.9, 24579, 10.8, 22.8, 45, "KBE18.pdf 8/5/2016"], ["KBE98/18", 98, 18, 9.21, 2462.3, 1709.4, 34782, 10.8, 22.8, 45, "KBE18.pdf 8/5/2016"], ["KBE42/22", 42, 22, 3.03, 376.6, 271.6, 2188, 4.8, 12, 45, "KBE22.pdf"], ["KBE52/22", 52, 22, 4.03, 593.8, 416.3, 4273, 4.8, 14.4, 45, "KBE22.pdf"], ["KBE62/22", 62, 22, 5.07, 849.2, 586.2, 7432, 6, 16.8, 45, "KBE22.pdf"], ["KBE72/22", 72, 22, 6.13, 1295.8, 895.3, 12822, 7.2, 19.2, 45, "KBE22.pdf"], ["KBE82/22", 82, 22, 7.23, 1593.4, 1114.8, 17776, 8.4, 20.4, 45, "KBE22.pdf"], ["KBE92/22", 92, 22, 8.35, 1963.8, 1355.9, 27670, 9.6, 21.6, 45, "KBE22.pdf"], ["KBE102/22", 102, 22, 9.51, 2585.9, 1791, 38641, 10.8, 22.8, 45, "KBE22.pdf"], ["KBE47/27", 47, 27, 3.31, 444.5, 320.3, 3059, 4.8, 14.4, 45, "KBE27.pdf"], ["KBE57/27", 57, 27, 4.33, 675.8, 471.1, 5589, 6, 15.6, 45, "KBE27.pdf"], ["KBE67/27", 67, 27, 5.38, 993.2, 685.4, 9310, 6, 16.8, 45, "KBE27.pdf"], ["KBE77/27", 77, 27, 6.46, 1419.9, 978.5, 15489, 7.2, 19.2, 45, "KBE27.pdf"], ["KBE87/27", 87, 27, 7.57, 1813.2, 1246.9, 22750, 8.4, 20.4, 45, "KBE27.pdf"], ["KBE97/27", 97, 27, 8.71, 2331, 1606.5, 32213, 9.6, 21.6, 45, "KBE27.pdf"], ["KBE107/27", 107, 27, 9.88, 2837.6, 1958.4, 44062, 10.8, 22.8, 45, "KBE27.pdf"], ["KBE52/32", 52, 32, 3.59, 588.1, 422.2, 4161, 4.8, 14.4, 45, "KBE32.pdf"], ["KBE62/32", 62, 32, 4.63, 920.9, 645.8, 7237, 6, 16.8, 45, "KBE32.pdf"], ["KBE72/32", 72, 32, 5.69, 1242.9, 865.8, 11578, 8.4, 19.2, 45, "KBE32.pdf"], ["KBE82/32", 82, 32, 6.79, 1606.9, 1114.5, 17473, 8.4, 20.4, 45, "KBE32.pdf"], ["KBE92/32", 92, 32, 7.91, 2023.2, 1401.3, 25251, 9.6, 21.6, 45, "KBE32.pdf"], ["KBE102/32", 102, 32, 9.07, 2490.2, 1728.1, 35228, 10.8, 22.8, 45, "KBE32.pdf"], ["KBE112/32", 112, 32, 10.25, 3338.5, 2309.1, 50356, 10.8, 22.8, 45, "KBE32.pdf"], ["KBE60/40", 60, 40, 4.04, 760.2, 541, 6347, 4.8, 15.6, 45, "KBE40.pdf"], ["KBE70/40", 70, 40, 5.1, 1046.4, 733.1, 10305, 6, 16.8, 45, "KBE40.pdf"], ["KBE80/40", 80, 40, 6.19, 1487.2, 1031.7, 16856, 7.2, 19.2, 45, "KBE40.pdf"], ["KBE90/40", 90, 40, 7.31, 1951.3, 1346, 24396, 8.4, 20.4, 45, "KBE40.pdf"], ["KBE100/40", 100, 40, 8.46, 2412.1, 1658.9, 33999, 9.6, 21.6, 45, "KBE40.pdf"], ["KBE110/40", 110, 40, 9.64, 2926.7, 2010.1, 46033, 10.8, 22.8, 45, "KBE40.pdf"], ["KBE120/40", 120, 40, 10.85, 3573.5, 2456.3, 60911, 10.8, 22.8, 45, "KBE40.pdf"], ["KBE70/50", 70, 50, 4.61, 1037.6, 744.2, 9989, 6, 16.8, 45, "KBE50.pdf"], ["KBE80/50", 80, 50, 5.7, 1478.2, 1043.4, 16507, 7.2, 19.2, 45, "KBE50.pdf"], ["KBE90/50", 90, 50, 6.82, 1940.8, 1353.5, 23901, 8.4, 20.4, 45, "KBE50.pdf"], ["KBE100/50", 100, 50, 7.97, 2546.2, 1768.1, 33420, 9.6, 21.6, 45, "KBE50.pdf"], ["KBE110/50", 110, 50, 9.14, 2907.2, 2004, 44947, 10.8, 22.8, 45, "KBE50.pdf"], ["KBE120/50", 120, 50, 10.35, 3550.4, 2444.2, 59387, 10.8, 22.8, 45, "KBE50.pdf"], ["KBE130/50", 130, 50, 11.59, 3631.7, 2451, 70578, 13.2, 24, 45, "KBE50.pdf"], ["KBE80/60", 80, 60, 5.17, 1187.9, 854.6, 13586, 7.2, 18, 45, "KBE60.pdf"], ["KBE90/60", 90, 60, 6.29, 1925.7, 1367.6, 23347, 8.4, 20.4, 45, "KBE60.pdf"], ["KBE100/60", 100, 60, 7.44, 2382.8, 1671.9, 32589, 9.6, 20.4, 45, "KBE60.pdf"], ["KBE110/60", 110, 60, 8.62, 2890.1, 2011.7, 44055, 10.8, 21.6, 45, "KBE60.pdf"], ["KBE120/60", 120, 60, 9.83, 3102.6, 2123.4, 52893, 10.8, 22.8, 45, "KBE60.pdf"], ["KBE130/60", 130, 60, 11.07, 4044.2, 2789.2, 74958, 12, 24, 45, "KBE60.pdf"], ["KBE140/60", 140, 60, 12.34, 4807.9, 3313.3, 95351, 13.2, 25.2, 45, "KBE60.pdf"]], "KBB": [["KBB108/78", 108, 78, 11.29, 3907.7, 3140.5, 55930, 12, 30, 45, "KBB78.pdf"], ["KBB118/78", 118, 78, 13.56, 4713.3, 3494.3, 75854, 12, 30, 45, "KBB78.pdf"], ["KBB128/78", 128, 78, 15.88, 5499, 3871.5, 100083, 12, 30, 45, "KBB78.pdf"], ["KBB138/78", 138, 78, 18.26, 6242, 4270.5, 129297, 12, 30, 45, "KBB78.pdf"], ["KBB120/90", 120, 90, 12.26, 4674.9, 3633.1, 75843, 12, 30, 45, "KBB90.pdf"], ["KBB130/90", 130, 90, 14.59, 5487.7, 3997.9, 100654, 12, 30, 45, "KBB90.pdf"], ["KBB140/90", 140, 90, 16.99, 6253.9, 4384.6, 130231, 12, 30, 45, "KBB90.pdf"], ["KBB132/102", 132, 102, 13.22, 5447.3, 4131, 99740, 12, 30, 45, "KBB102.pdf"], ["KBB142/102", 142, 102, 15.63, 6247.1, 4513.2, 130110, 12, 30, 45, "KBB102.pdf"]], "KBBE": [["KBBE108/78", 108, 78, 10.05, 3619.8, 2905.2, 49762, 12, 30, 45, "KBBE78.pdf 09-05-2014"], ["KBBE118/78", 118, 78, 11.59, 4337.7, 3261.4, 66241, 12, 30, 45, "KBBE78.pdf 09-05-2014"], ["KBBE128/78", 128, 78, 13.16, 5061.9, 3633.1, 85929, 12, 30, 45, "KBBE78.pdf 09-05-2014"], ["KBBE138/78", 138, 78, 14.76, 5772.6, 4018.6, 109256, 12, 30, 45, "KBBE78.pdf 09-05-2014"], ["KBBE120/90", 120, 90, 11.03, 4383, 3378.4, 67668, 12, 30, 45, "KBBE90.pdf 09-05-2014"], ["KBBE130/90", 130, 90, 12.6, 5111.4, 3746.2, 88010, 12, 30, 45, "KBBE90.pdf 09-05-2014"], ["KBBE140/90", 140, 90, 14.21, 5828.6, 4124, 111879, 12, 30, 45, "KBBE90.pdf 09-05-2014"], ["KBBE132/102", 132, 102, 12, 5155.2, 3856.4, 89223, 12, 30, 45, "KBBE102.pdf 09-05-2014"], ["KBBE142/102", 142, 102, 13.61, 5881.5, 4234.3, 113893, 12, 30, 45, "KBBE102.pdf 09-05-2014"]], "LB": [["LB66/18", 66, 18, 3.19, 335.2, 216.5, 1014, 3.6, 15.6, 50, "LB66.pdf 17-04-2026"], ["LB84/18", 84, 18, 4.35, 506.3, 326.6, 1636, 3.6, 15.6, 45, "LB84.pdf"], ["LB66/22", 66, 22, 3.58, 482.8, 310.3, 1778, 3.6, 16.8, 50, "LB66.pdf 17-04-2026"], ["LB84/22", 84, 22, 4.93, 667.9, 425.9, 2469, 3.6, 16.8, 45, "LB84.pdf"], ["LB66/27", 66, 27, 4.03, 637, 402.5, 2693, 3.6, 18, 50, "LB66.pdf 17-04-2026"], ["LB84/27", 84, 27, 5.59, 881.6, 554.4, 3784, 4.8, 18, 45, "LB84.pdf"], ["LB66/32", 66, 32, 4.43, 810.9, 505.8, 3829, 3.6, 18, 50, "LB66.pdf 17-04-2026"], ["LB84/32", 84, 32, 6.22, 1104.7, 684.3, 5418, 4.8, 18, 45, "LB84.pdf"], ["LB66/40", 66, 40, 5, 966, 624.5, 5238, 3.6, 18, 50, "LB66.pdf 17-04-2026"], ["LB84/40", 84, 40, 7.15, 1522.9, 929.5, 8778, 6, 19.2, 45, "LB84.pdf"]], "IB": [["IB30/60", 60, 30, 2.6, 622.1, 472.4, 5382, 7.2, 22.8, 45, "IB30.pdf 07-05-2014"], ["IB30/72", 72, 30, 2.94, 909.6, 701.3, 9027, 8.4, 24, 45, "IB30.pdf 07-05-2014"], ["IB30/84", 84, 30, 3.17, 1109.1, 847.4, 13446, 8.4, 24, 45, "IB30.pdf 07-05-2014"], ["IB30/96", 96, 30, 3.4, 1444.7, 1127.2, 19129, 9.6, 25.2, 45, "IB30.pdf 07-05-2014"], ["IB30/108", 108, 30, 3.74, 1705.1, 1302.2, 26438, 9.6, 25.2, 45, "IB30.pdf 07-05-2014"], ["IB36/60", 60, 36, 3.47, 744.7, 549.6, 6550, 7.2, 22.8, 45, "IB36.pdf 07-05-2014"], ["IB36/72", 72, 36, 3.98, 1036.9, 758.5, 11196, 7.2, 22.8, 45, "IB36.pdf 07-05-2014"], ["IB36/84", 84, 36, 4.38, 1388.2, 1027.9, 17007, 8.4, 24, 45, "IB36.pdf 07-05-2014"], ["IB36/96", 96, 36, 4.78, 1777, 1326.2, 24336, 8.4, 24, 45, "IB36.pdf 07-05-2014"], ["IB36/108", 108, 36, 5.29, 2098.2, 1538.6, 33781, 12, 27.6, 45, "IB36.pdf 07-05-2014"], ["IB36/132", 132, 36, 5.57, 2951.8, 2218.9, 58307, 13.2, 28.8, 45, "IB36.pdf 07-05-2014"], ["IB42/132", 132, 42, 7.47, 3736.4, 2754.8, 72376, 13.2, 28.8, 45, "IB42.pdf 07-05-2014"]], "SIB": [["SIB24/72", 72, 24, 3.95, 534.7, 482.4, 0, 7.2, 13.2, 45, "SIB24.pdf 07-05-2014"], ["SIB24/84", 84, 24, 4.05, 629.7, 598, 0, 8.4, 16.8, 45, "SIB24.pdf 07-05-2014"], ["SIB24/96", 96, 24, 4.12, 821.1, 793.5, 0, 13.2, 19.2, 45, "SIB24.pdf 07-05-2014"], ["SIB24/108", 108, 24, 4.27, 972.2, 937.2, 0, 15.6, 21.6, 45, "SIB24.pdf 07-05-2014"], ["SIB30/108", 108, 30, 5.34, 1281.8, 1141.3, 0, 13.2, 20.4, 45, "SIB30.pdf 07-05-2014"], ["SIB30/120", 120, 30, 5.46, 1472.4, 1381.5, 0, 14.4, 22.8, 45, "SIB30.pdf 07-05-2014"], ["SIB30/132", 132, 30, 5.57, 1656.7, 1561.4, 0, 16.8, 25.2, 45, "SIB30.pdf 07-05-2014"], ["SIB30/144", 144, 30, 5.58, 1835.8, 1740.6, 0, 20.4, 27.6, 45, "SIB30.pdf 07-05-2014"], ["SIB30/156", 156, 30, 5.7, 2063.2, 1938.8, 0, 25.2, 28.8, 45, "SIB30.pdf 07-05-2014"], ["SIB42/144", 144, 42, 7.29, 2931.8, 2779.5, 0, 16.8, 27.6, 45, "SIB42.pdf 07-05-2014"], ["SIB42/156", 156, 42, 7.54, 3311.5, 3135.3, 0, 19.2, 28.8, 45, "SIB42.pdf 07-05-2014"], ["SIB42/168", 168, 42, 7.48, 3540.3, 3382.9, 0, 22.8, 33.6, 45, "SIB42.pdf 07-05-2014"], ["SIB42/180", 180, 42, 7.6, 3880.8, 3697.3, 0, 26.4, 33.6, 45, "SIB42.pdf 07-05-2014"], ["SIB42/192", 192, 42, 7.62, 4241.7, 4010.6, 0, 31.2, 34.8, 45, "SIB42.pdf 07-05-2014"]], "RB": [["RB18/30", 30, 18, 1.3, 102.1, 71.1, 405, 3.6, 13.2, 45, "RB18.pdf"], ["RB18/36", 36, 18, 1.56, 134.2, 92.3, 700, 3.6, 14.4, 45, "RB18.pdf"], ["RB18/42", 42, 18, 1.81, 214.4, 148, 1111, 3.6, 15.6, 45, "RB18.pdf"], ["RB18/48", 48, 18, 2.07, 263.5, 179.5, 1659, 3.6, 15.6, 45, "RB18.pdf"], ["RB24/48", 48, 24, 2.76, 361.8, 248.2, 2212, 3.6, 15.6, 45, "RB24.pdf"], ["RB24/54", 54, 24, 3.11, 427.9, 288.8, 3149, 3.6, 15.6, 45, "RB24.pdf"], ["RB24/60", 60, 24, 3.46, 557.3, 368.2, 4320, 3.6, 15.6, 45, "RB24.pdf"], ["RB24/66", 66, 24, 3.8, 721, 486.7, 5750, 3.6, 15.6, 45, "RB24.pdf"], ["RB30/54", 54, 30, 3.89, 656.8, 459, 3937, 3.6, 15.6, 45, "RB30.pdf"], ["RB30/60", 60, 30, 4.32, 772.1, 525.2, 5400, 3.6, 15.6, 45, "RB30.pdf"], ["RB30/66", 66, 30, 4.75, 886.5, 594.7, 7187, 4.8, 15.6, 45, "RB30.pdf"], ["RB30/72", 72, 30, 5.18, 1000, 667.4, 9331, 4.8, 15.6, 45, "RB30.pdf"], ["RB30/84", 84, 30, 6.05, 1232.5, 813.7, 14818, 4.8, 15.6, 45, "RB30.pdf"], ["RB36/66", 66, 36, 5.7, 1020.5, 689.4, 8625, 3.6, 15.6, 45, "RB36.pdf"], ["RB36/72", 72, 36, 6.22, 1228.8, 815.8, 11197, 3.6, 15.6, 45, "RB36.pdf"], ["RB36/84", 84, 36, 7.26, 1633.7, 1084.8, 17781, 3.6, 15.6, 45, "RB36.pdf"]]};
+// Peikko DELTABEAM: [navn, h mm, b mm, flange mm, MRd+ kNm, MRd- kNm, VRd kN, EI urevnet MNm2, EI revnet MNm2, REI60 M, REI60 V, REI120 M, REI120 V]
+const DLT = {"D": [["D18-200", 180, 200, 97.5, 344, 323, 182, 26.76, 22.22, 278, 116, 156, 71], ["D18-300", 180, 300, 97.5, 527, 522, 300, 37, 32.56, 429, 222, 251, 138], ["D20-200", 200, 200, 97.5, 394, 369, 234, 36.84, 29.74, 281, 144, 140, 101], ["D20-300", 200, 300, 97.5, 580, 552, 339, 48.29, 41, 431, 247, 232, 173], ["D20-400", 200, 400, 130, 830, 802, 449, 63.77, 55.98, 605, 381, 328, 270], ["D22-300", 220, 300, 97.5, 617, 596, 384, 58.93, 50.12, 499, 269, 272, 204], ["D22-400", 220, 400, 130, 913, 867, 525, 78.08, 67.84, 690, 423, 384, 321], ["D25-300", 250, 300, 97.5, 735, 685, 407, 78.35, 65.15, 553, 317, 299, 254], ["D25-400", 250, 400, 130, 958, 943, 423, 101.88, 87.3, 772, 469, 432, 378], ["D26-300", 265, 300, 97.5, 694, 656, 429, 87.84, 71.15, 590, 303, 314, 256], ["D26-400", 265, 400, 130, 1057, 985, 468, 116.68, 98.64, 826, 495, 452, 420], ["D30-300", 300, 300, 97.5, 777, 675, 519, 113.69, 89.5, 689, 310, 424, 289], ["D30-400", 300, 400, 130, 1109, 1052, 592, 152.68, 126.57, 990, 543, 603, 505], ["D32-300", 320, 300, 97.5, 773, 671, 566, 124.84, 96.64, 736, 290, 439, 278], ["D32-400", 320, 400, 130, 1127, 1047, 669, 170.64, 140.37, 1112, 549, 615, 525], ["D37-400", 370, 400, 130, 1284, 1126, 861, 228.71, 181.96, 1280, 560, 786, 540], ["D37-500", 370, 500, 130, 1718, 1536, 861, 283.56, 232.94, 1680, 853, 1046, 615], ["D40-400", 400, 400, 130, 1467, 1229, 973, 273.35, 215.33, 1405, 606, 970, 584], ["D40-500", 400, 500, 130, 1978, 1738, 973, 340.61, 277.05, 1861, 933, 1212, 677], ["D50-500", 500, 500, 130, 2607, 1919, 1335, 546.69, 422.98, 2363, 993, 1740, 872], ["D50-600", 500, 600, 130, 3339, 2515, 1335, 661.52, 524.06, 2961, 1427, 2085, 613], ["D60-600", 600, 600, 130, 3898, 2825, 1688, 959.2, 721.3, 3446, 1474, 2378, 743], ["D60-700", 600, 700, 130, 4863, 3666, 1688, 1153.11, 887.2, 4448, 2018, 2961, 589], ["D70-700", 700, 700, 130, 5597, 3939, 2035, 1608.26, 1182.98, 5260, 2037, 3810, 689], ["D70-800", 700, 800, 130, 6668, 4720, 2035, 1861.93, 1389.35, 6193, 2123, 4372, 585], ["D70-900", 700, 900, 100, 7568, 5693, 2035, 2087.27, 1563.4, 7005, 1608, 4868, 522]], "DR": [["DR18-215", 180, 215, 100, 393, 390, 219, 28.31, 24.48, 281, 183, 157, 112], ["DR18-230", 180, 230, 100, 427, 420, 237, 29.72, 25.85, 290, 202, 163, 124], ["DR20-215", 200, 215, 100, 452, 434, 255, 36.6, 31.15, 285, 211, 145, 147], ["DR20-245", 200, 245, 100, 521, 498, 294, 40.04, 34.53, 302, 259, 153, 180], ["DR22-250", 220, 250, 100, 588, 560, 343, 50.06, 42.79, 354, 296, 182, 224], ["DR25-260", 250, 260, 100, 689, 651, 376, 67.55, 57.07, 387, 355, 179, 284], ["DR26-230", 265, 230, 100, 652, 593, 353, 70.39, 58.47, 394, 313, 197, 264], ["DR26-260", 265, 260, 100, 718, 693, 411, 78.07, 65.64, 481, 366, 272, 306], ["DR26-290", 265, 290, 100, 808, 779, 467, 85.76, 72.75, 574, 420, 337, 353], ["DR26-325", 265, 325, 100, 952, 887, 470, 93.67, 80, 600, 493, 350, 413], ["DR30-270", 300, 270, 100, 887, 786, 526, 105.86, 87.85, 606, 433, 349, 402], ["DR32-250", 320, 250, 100, 845, 730, 529, 113.42, 92.28, 676, 387, 380, 369], ["DR32-285", 320, 285, 100, 974, 852, 619, 125.27, 103.07, 713, 473, 391, 450], ["DR32-310", 320, 310, 100, 1097, 980, 668, 136.69, 113.61, 827, 545, 476, 519], ["DR32-365", 320, 365, 100, 1259, 1124, 668, 153.7, 128.6, 969, 632, 561, 601], ["DR37-325", 370, 325, 130, 1357, 1157, 861, 199.34, 163.1, 1065, 650, 634, 624], ["DR40-295", 400, 295, 130, 1353, 1130, 959, 221.22, 177.83, 1141, 605, 732, 585], ["DR50-350", 500, 350, 130, 2091, 1712, 1339, 421.44, 330.29, 1810, 900, 1273, 870], ["DR60-500", 600, 500, 130, 3758, 3117, 1694, 885.27, 684.16, 3367, 1745, 2338, 1057], ["DR70-500", 700, 500, 130, 4453, 3602, 2043, 1258.87, 938.79, 4099, 1893, 2956, 1238]]};
+
+// ===== KERNE DEL 4: præfab-bjælker, betonvæg, fundament med H og M =====
+const PSI1 = { A1: 0.3, A4: 0.3, A5: 0.3, B: 0.4, C1: 0.6, C2: 0.6, C3: 0.6, D1: 0.6, D2: 0.6, E: 0.8, H: 0, '0': 0 };
+
+// ---------- PRÆFAB-BJÆLKER (katalogværdier) ----------
+const PF_SERIER = [...Object.keys(SPC).map(k => 'Spæncom ' + k), ...Object.keys(DLT).map(k => 'DELTABEAM ' + k)];
+function pfListe(serie) {
+  const [lev, k] = serie.split(' ');
+  return lev === 'Spæncom' ? SPC[k] : DLT[k];
+}
+function praefab(inp) {
+  const kfi = KFI[inp.cc];
+  const spc = inp.serie.startsWith('Spæncom');
+  const r = pfListe(inp.serie)[inp.prof];
+  const L = inp.L;
+  const egen = spc ? r[3] : (inp.egenD > 0 ? inp.egenD : r[1] * r[2] * 25e-6);
+  const ll = linjelast(inp, egen);
+  const k = maxK(kombListe(ll.gk, ll.qk, ll.sk, ll.kat, kfi));
+  const M = k.v * L * L / 8, V = k.v * L / 2;
+  const Mk = (ll.gk + ll.qk + ll.sk) * L * L / 8;
+  const res = [], adv = ['katalogdata er UKONTROLLEREDE (stikprøver mod databladene mangler)'];
+  const qvar = inp.tag ? ll.sk : ll.qk, grw = L * 1000 / (inp.tag ? 200 : 400);
+  let mel;
+  if (spc) {
+    const [navn, h, b, g, MRd, Mr, I, Lmin, Lmax, fck, kilde] = r;
+    res.push({ navn: 'Bøjning', u: M / MRd, tekst: `M_Ed = ${f(M)} kNm ≤ M_Rd = ${f(MRd)} kNm (katalog, kraftigste armering)`, ref: 'Spæncom ' + kilde });
+    res.push({ navn: 'Spænd i katalogets område', u: L / Lmax, tekst: `L = ${f(L, 2)} m; katalog ${f(Lmin, 1)}–${f(Lmax, 1)} m`, ref: 'Spæncom ' + kilde });
+    if (Mr > 0) res.push({ navn: 'Revnemoment (anvendelse)', u: Mk / Mr, tekst: `M_k = ${f(Mk)} kNm ≤ M_revne = ${f(Mr)} kNm`, ref: 'Spæncom ' + kilde });
+    if (I > 0) {
+      const Ec = fck >= 50 ? 37000 : 36000;
+      const w = 5 * qvar * L ** 4 / (384 * Ec * I * 1e6 / 1e9) * 1000;
+      res.push({ navn: 'Nedbøjning, variabel last', u: w / grw, tekst: `w = ${f(w, 1)} mm (E_cm = ${Ec} MPa, I = ${f(I, 0)}·10⁶ mm⁴) ≤ L/${inp.tag ? 200 : 400}`, ref: 'EC2 7.4 / DK NA' });
+    } else adv.push('kataloget har ingen I for denne type – nedbøjning ikke kontrolleret');
+    if (L < Lmin) adv.push(`L under katalogets mindste spænd ${f(Lmin, 1)} m`);
+    adv.push('forskydning, vederlag, vrid (ensidigt belastede bjælker) og brand er ikke i kataloget – kontrollér hos Spæncom');
+    mel = [['Bjælke', `${navn}: h = ${h} cm, b = ${b} cm, f_ck = ${fck} MPa`], ['Egenvægt (katalog)', f(g, 2) + ' kN/m']];
+  } else {
+    const [navn, h, b, fl, MRp, MRn, VRd, EIu, EIr, R60M, R60V, R120M, R120V] = r;
+    res.push({ navn: 'Bøjning', u: M / MRp, tekst: `M_Ed = ${f(M)} kNm ≤ M_Rd+ = ${f(MRp)} kNm`, ref: 'Peikko DK bæreevnetabel 2023' });
+    res.push({ navn: 'Forskydning', u: V / VRd, tekst: `V_Ed = ${f(V)} kN ≤ V_Rd = ${f(VRd)} kN`, ref: 'Peikko DK bæreevnetabel 2023' });
+    const w = 5 * qvar * L ** 4 / (384 * EIr * 1e3) * 1000;
+    res.push({ navn: 'Nedbøjning, variabel last', u: w / grw, tekst: `w = ${f(w, 1)} mm (EI revnet = ${f(EIr, 1)} MNm²) ≤ L/${inp.tag ? 200 : 400}`, ref: 'Peikko-tabel' });
+    if (inp.brand !== 'ingen') {
+      const psi1 = inp.tag ? 0.2 : PSI1[ll.kat.id];
+      const qfi = ll.gk + psi1 * (inp.tag ? ll.sk : ll.qk);
+      const Mfi = qfi * L * L / 8, Vfi = qfi * L / 2;
+      const [RM, RV] = inp.brand === 'R60' ? [R60M, R60V] : [R120M, R120V];
+      res.push({ navn: `Brand ${inp.brand}, moment`, u: Mfi / RM, tekst: `M_fi = ${f(Mfi)} kNm ≤ ${f(RM)} kNm (G + ψ1·Q, ψ1 = ${psi1})`, ref: 'DS/EN 1990 DK NA tab. A1.3' });
+      res.push({ navn: `Brand ${inp.brand}, forskydning`, u: Vfi / RV, tekst: `V_fi = ${f(Vfi)} kN ≤ ${f(RV)} kN`, ref: 'Peikko-tabel' });
+    }
+    adv.push('montagestadiet (bjælke uden udstøbning), vrid og egenfrekvens skal eftervises af Peikko');
+    if (!(inp.egenD > 0)) adv.push('egenvægt skønnet som b·h·25 kN/m³ – angiv Peikkos værdi');
+    mel = [['Bjælke', `${navn}: h = ${h} mm, b = ${b} mm, flange ${fl} mm`], ['M_Rd−', f(MRn) + ' kNm'], ['EI urevnet / revnet', `${f(EIu, 1)} / ${f(EIr, 1)} MNm²`], ['Egenvægt', f(egen, 2) + ' kN/m']];
+  }
+  return { res, adv, u: Math.max(...res.map(x => x.u)), what: `${inp.serie.split(' ')[0]} ${r[0]}, L = ${f(L, 2)} m`,
+    mel: mel.concat([['Styrende', k.navn], ['q_Ed', f(k.v, 2) + ' kN/m'], ['M_Ed / V_Ed', `${f(M)} kNm / ${f(V)} kN`], ['g_k / q_k / s_k', `${f(ll.gk, 2)} / ${f(ll.qk, 2)} / ${f(ll.sk, 2)} kN/m`]]) };
+}
+
+// ---------- BETONVÆG (pr. m), armeret eller uarmeret ----------
+function betonvaeg(inp) {
+  const kfi = KFI[inp.cc], fck = FCK[inp.bet];
+  const t = inp.t, h = inp.h, l0 = inp.beta * h * 1000;
+  const kat = KAT.find(x => x.id === inp.kat);
+  let Ntop, grund;
+  if (inp.fraOpland) {
+    const n = Math.max(1, inp.etager), an = n > 1 ? (1 + (n - 1) * kat.psi0) / n : 1;
+    const Gk = inp.opl * (n * inp.g + inp.gTag) + inp.gVaeg, Qk = inp.opl * n * kat.q * an, Sk = inp.opl * inp.s;
+    const k = maxK(kombListe(Gk, Qk, Sk, kat, kfi));
+    Ntop = k.v; grund = `${k.navn}: G_k = ${f(Gk)} kN/m, Q_k = ${f(Qk)} kN/m (α_n = ${f(an, 2)})`;
+  } else { Ntop = inp.N; grund = 'N_Ed indtastet'; }
+  const Nmid = Ntop + kfi * 25 * t * 1e-3 * h / 2;
+  const etop = inp.ensidig ? Math.max(t / 2 - inp.a / 3, 0) : 0;
+  const ei = l0 / 400;
+  const res = [], adv = [];
+  let mel = [['Grundlag', grund], ['l0 = β·h', f(l0 / 1000, 2) + ' m'], ['λ = l0/i', f(l0 / (t / Math.sqrt(12)), 0)], ['e_top (vederlag)', f(etop, 0) + ' mm'], ['e_i = l0/400', f(ei, 1) + ' mm']];
+  if (inp.armeret) {
+    const fcd = fck / GC, fyd = inp.fyk / GS;
+    const As = 1000 / inp.sn * Math.PI * inp.dn ** 2 / 4; // pr. side pr. m
+    const a = inp.c + inp.dn / 2;
+    const lam = l0 / (t / Math.sqrt(12));
+    const n = Nmid * 1e3 / (1000 * t * fcd), om = 2 * As * fyd / (1000 * t * fcd);
+    const lamlim = 20 * 0.7 * 1.1 * 0.7 / Math.sqrt(Math.max(n, 1e-6));
+    let e2 = 0;
+    if (lam > lamlim) {
+      const Kr = Math.min(1, (1 + om - n) / (1 + om - 0.4));
+      const Kphi = Math.max(1, 1 + (0.35 + fck / 200 - lam / 150) * inp.phi);
+      e2 = Kr * Kphi * (fyd / ES) / (0.45 * (t - a)) * l0 * l0 / 10;
+    }
+    const e0 = Math.max(t / 30, 20);
+    const Mtop = Math.max(Ntop * etop, Ntop * e0) / 1e3;
+    const Mmid = (Math.max(0.6 * Ntop * etop + Nmid * ei, Nmid * e0) + Nmid * e2) / 1e3;
+    const MRt = mrdN(1000, t, As, As, a, fcd, fyd, Ntop * 1e3), MRm = mrdN(1000, t, As, As, a, fcd, fyd, Nmid * 1e3);
+    res.push({ navn: 'Top af væg', u: MRt ? Mtop / (MRt / 1e6) : 9, tekst: `N = ${f(Ntop)} kN/m, M = ${f(Mtop, 2)} kNm/m ≤ M_Rd(N) = ${MRt ? f(MRt / 1e6, 2) : '0'} kNm/m`, ref: 'EC2 6.1' });
+    res.push({ navn: 'Midt i højden (2. orden)', u: MRm ? Mmid / (MRm / 1e6) : 9, tekst: `N = ${f(Nmid)} kN/m, M = ${f(Mmid, 2)} kNm/m (e2 = ${f(e2, 0)} mm) ≤ M_Rd(N) = ${MRm ? f(MRm / 1e6, 2) : '0'} kNm/m`, ref: 'EC2 5.8.8 nominel krumning' });
+    if (2 * As < 0.002 * 1000 * t) adv.push('lodret armering under A_s,vmin = 0,002·A_c (EC2 9.6.2) – regn som uarmeret');
+    mel = mel.concat([['Armering', `Ø${inp.dn}/${inp.sn} i begge sider = ${f(As, 0)} mm²/m pr. side`], ['f_cd / f_yd', `${f(fcd, 1)} / ${f(fyd, 0)} MPa (γ_c 1,45)`], ['λ_lim', f(lamlim, 0)]]);
+  } else {
+    const fcd = 1.0 * fck / 1.60;
+    const etot = 0.6 * etop + ei;
+    const Phi = Math.max(0, Math.min(1.14 * (1 - 2 * etot / t) - 0.02 * l0 / t, 1 - 2 * etot / t));
+    const NRm = fcd * t * Phi; // kN/m
+    const Phit = Math.max(0, 1 - 2 * etop / t), NRt = fcd * t * Phit;
+    res.push({ navn: 'Top af væg', u: Ntop / NRt, tekst: `N_Ed = ${f(Ntop)} kN/m ≤ f_cd,pl·t·(1 − 2e/t) = ${f(NRt)} kN/m`, ref: 'EC2 12.6.1' });
+    res.push({ navn: 'Midt i højden (slankhed)', u: Nmid / NRm, tekst: `N_Ed = ${f(Nmid)} kN/m ≤ f_cd,pl·t·Φ = ${f(fcd, 2)}·${t}·${f(Phi, 3)} = ${f(NRm)} kN/m (e_tot = ${f(etot, 1)} mm)`, ref: 'EC2 12.6.5.2' });
+    if (l0 / t > 25) adv.push('l0/t > 25 – uarmeret væg for slank (EC2 12.6.5.1)');
+    mel = mel.concat([['f_cd,pl = α_cc,pl·f_ck/γ_c', `1,0·${fck}/1,60 = ${f(fcd, 2)} MPa (uarmeret, DK NA)`]]);
+  }
+  return { res, adv, u: Math.max(...res.map(r => r.u)), what: `${t} mm ${inp.armeret ? 'armeret' : 'uarmeret'} betonvæg ${inp.bet}, h = ${f(h, 2)} m`, mel };
+}
+
+// ---------- FUNDAMENT med vandret last og moment (DA3, anneks D DK NA) ----------
+function fundament(inp) {
+  const kfi = Math.max(KFI[inp.cc], 1.0); // CC1: K_FI = 1,0 for geotekniske konstruktioner
+  const B = inp.B, D = inp.D, strib = inp.form === 'stribe';
+  const Lf = strib ? 1 : inp.Lf > 0 ? inp.Lf : B;
+  const Gf = 24 * B * Lf * D;
+  const G = inp.G + Gf, Q = inp.Q;
+  const g = inp.gam, gu = inp.gv ? g - 10 : g, q = g * D;
+  const enh = strib ? 'kN/m' : 'kN';
+  const lcs = [
+    { navn: 'LC1', fG: 1.2 * kfi, fQ: 0, QV: false, fs: 1 },
+    { navn: 'LC2', fG: kfi, fQ: 1.5 * kfi, QV: true, fs: 1 },
+    { navn: 'LC2, G gunstig', fG: 0.9, fQ: 1.5 * kfi, QV: false, fs: 1 },
+    { navn: 'LC3', fG: 1.2, fQ: 0, QV: false, fs: kfi },
+    { navn: 'LC4', fG: 1.0, fQ: 1.5, QV: true, fs: kfi },
+    { navn: 'LC4, G gunstig', fG: 0.9, fQ: 1.5, QV: false, fs: kfi },
+  ];
+  const ud = [];
+  for (const l of lcs) {
+    if (l.fQ === 0 && l.navn !== 'LC1' && l.navn !== 'LC3') continue;
+    const V = l.fG * G + (l.QV ? l.fQ * Q : 0);
+    const H = l.fG * inp.HG + l.fQ * inp.HQ;
+    const M = l.fG * inp.MG + l.fQ * inp.MQ + H * D; // H angriber i overkant fundament
+    const e = Math.abs(M) / V;
+    const Bp = B - 2 * e;
+    const o = { ...l, V, H, M, e, Bp };
+    if (Bp <= 0 || e > 0.3 * B) { o.u = 9; o.Rd = 0; o.gl = 9; o.typ = 'e > 0,3B'; ud.push(o); continue; }
+    const Ap = Bp * Lf;
+    const BL = strib ? 0 : Math.min(Bp, Lf) / Math.max(Bp, Lf);
+    let R = Infinity, typ = '', glR = Infinity;
+    if (inp.cu > 0) {
+      const cud = inp.cu / (1.8 * l.fs);
+      const ic = H <= Ap * cud ? 0.5 * (1 + Math.sqrt(1 - H / (Ap * cud))) : 0;
+      const Ru = Ap * ((Math.PI + 2) * cud * (1 + 0.2 * BL) * ic + q);
+      if (Ru < R) { R = Ru; typ = 'udrænet'; }
+      glR = Math.min(glR, Ap * cud);
+      o.cud = cud; o.ic = ic;
+    }
+    if (inp.phi > 0) {
+      const tp = Math.tan(inp.phi * Math.PI / 180) / (1.2 * l.fs), p = Math.atan(tp);
+      const cd = inp.c / (1.2 * l.fs);
+      const Nq = Math.exp(Math.PI * tp) * Math.tan(Math.PI / 4 + p / 2) ** 2;
+      const Nc = (Nq - 1) / tp, Ng = 0.25 * ((Nq - 1) * Math.cos(p)) ** 1.5;
+      const iq = Math.max(0, 1 - H / (V + Ap * cd / tp)) ** 2, ig = iq * iq;
+      const sq = 1 + 0.2 * BL, sg = 1 - 0.4 * BL;
+      const Rd = Ap * (0.5 * gu * Bp * Ng * sg * ig + q * Nq * sq * iq + cd * Nc * sq * iq);
+      if (Rd < R) { R = Rd; typ = 'drænet'; }
+      glR = Math.min(glR, V * tp);
+      Object.assign(o, { pd: p * 180 / Math.PI, N: [Nq, Nc, Ng], iq });
+    }
+    o.Rd = R; o.typ = typ; o.u = V / R; o.gl = H > 0 ? H / glR : 0; o.glR = glR;
+    ud.push(o);
+  }
+  const st = ud.reduce((a, c) => (c.u > a.u ? c : a));
+  const sg = ud.reduce((a, c) => (c.gl > a.gl ? c : a));
+  const se = ud.reduce((a, c) => (c.e > a.e ? c : a));
+  const res = [{ navn: 'Bæreevne', u: st.u, tekst: st.u >= 9 ? `${st.navn}: excentricitet e = ${f(st.e, 3)} m > 0,3·B` : `${st.navn}: V_d = ${f(st.V)} ${enh} ≤ R_d = ${f(st.Rd)} ${enh} (${st.typ}, B' = ${f(st.Bp, 2)} m${st.H > 0 ? ', H_d = ' + f(st.H) : ''})`, ref: 'EC7 DK NA anneks D' }];
+  if (inp.HG > 0 || inp.HQ > 0) res.push({ navn: 'Glidning', u: sg.gl, tekst: `${sg.navn}: H_d = ${f(sg.H)} ${enh} ≤ R_d = ${f(sg.glR)} ${enh} (V·tan φ'_d / A'·c_u,d)`, ref: 'EN 1997-1 6.5.3' });
+  if (se.e > 0) res.push({ navn: 'Excentricitet', u: se.e / (0.3 * B), tekst: `${se.navn}: e = M_d/V_d = ${f(se.e, 3)} m ≤ 0,3·B = ${f(0.3 * B, 3)} m`, ref: 'EC7 DK NA D.2.1(4)' });
+  return { res, adv: ['sætninger er ikke kontrolleret – for ler ofte afgørende'], u: Math.max(...res.map(r => r.u)),
+    what: `${strib ? 'Stribefundament' : 'Punktfundament'} B = ${f(B, 2)} m${strib ? '' : ' × ' + f(Lf, 2) + ' m'}, D = ${f(D, 2)} m`,
+    mel: [['K_FI (geoteknik)', f(kfi, 1) + (inp.cc === 'CC1' ? ' (CC1: 1,0 for geotekniske konstruktioner)' : '')], ['Egenvægt fundament', f(Gf, 1) + ' ' + enh], ['Overlejring q', f(q, 1) + ' kPa'], ...(st.N ? [["φ'_d", f(st.pd, 1) + '°'], ['N_q / N_c / N_γ', st.N.map(x => f(x, 1)).join(' / ')], ['i_q = i_c / i_γ', `${f(st.iq, 3)} / ${f(st.iq ** 2, 3)}`]] : []), ...(st.cud ? [['c_u,d / i_c (udrænet)', `${f(st.cud, 1)} kPa / ${f(st.ic, 3)}`]] : []), ...ud.map(l => [l.navn, `V ${f(l.V)} · H ${f(l.H)} · e ${f(l.e, 3)} m · R ${l.Rd ? f(l.Rd) : '–'}`]), ['Forudsætning', 'H parallel med B og angriber i overkant fundament (arm D); vandret terræn og fundamentsbund']] };
+}
+
+if (false) module.exports = Object.assign(module.exports || {}, { praefab, betonvaeg, fundament, PF_SERIER, pfListe });
+
 // ===== MODULDEFINITIONER: felter, beregning, find, opgave =====
 const katOpts = KAT.map(k => [k.id, k.navn + (k.q ? ' – ' + f(k.q) + ' kN/m²' : '')]);
 const trOpts = Object.keys(TRAE).map(k => [k, k]);
@@ -819,20 +914,23 @@ const MODS = {
       H('Længde og moment'), N('L', 'Søjlehøjde', 3.5, 'm'), N('l0', 'Knæklængde l0', 3.5, 'm'), N('phi', 'Effektivt krybetal φ_ef', 1.0, ''), N('M0', 'Ekstra 1. ordens moment M0', 0, 'kNm'), ...LAST_OPL(6, 5).map(x => x.n === 'N' ? { ...x, v: 1500 } : x)],
     calc: i => betonsoejle({ ...i, dia: +i.dia, dbo: +i.dbo }), find: ['b', 200, 25, 1000], findAlle: ['h'], eftervis: 'N–M med 2. ordens effekter om begge akser, bøjler, stød og konsoller', norm: 'DS/EN 1992-1-1 DK NA' },
 
-  'mur-vaeg': { mat: 'Murværk', navn: 'Væg', titel: 'muret væg, lodret last',
-    felter: [H('Murværk'), S('mat', 'Materiale (Kogebog EC6)', Object.entries(MUR).map(([k, v]) => [k, v.navn]), 't20'), ...W(i => i.mat === 'egen', [N('fk', 'f_k', 5, 'MPa'), N('E', 'E', 2500, 'MPa')]), C('kat2', 'Byggesten kategori II (γ_M 1,70)'),
-      N('t', 'Tykkelse t', 108, 'mm'), N('h', 'Etagehøjde h', 2.6, 'm'), S('rho', 'Fastholdelse ρ_n', [['0.75', '0,75 – betondæk top og bund'], ['1', '1,0 – simpel']], '0.75'),
-      H('Vederlag'), C('ensidig', 'Dæk vederlagt fra én side', true), ...W(i => i.ensidig, [N('a', 'Vederlagsdybde a', 90, 'mm')]),
-      H('Last pr. m væg'), C('fraOpland', 'Beregn fra dæk og etager', true),
-      ...W(i => i.fraOpland, [N('opl', 'Dækopland pr. m væg', 2.5, 'm'), N('etager', 'Etager over', 2, ''), N('g', 'Egenlast dæk', 5, 'kN/m²'), N('gTag', 'Egenlast tag', 2, 'kN/m²'), N('gMur', 'Murværk over (karakt.)', 10, 'kN/m'), S('kat', 'Nyttelast', katOpts, 'A1'), N('s', 'Sne s', 0.8, 'kN/m²')]),
-      ...W(i => !i.fraOpland, [N('N', 'N_Ed i toppen', 40, 'kN/m')])],
-    calc: i => murvaeg({ ...i, rho: +i.rho }), find: ['t', 108, 60, 468], eftervis: 'excentricitet efter DS/INF 167, vindlast og tværbæreevne, koncentreret last under vederlag', norm: 'DS/EN 1996-1-1 DK NA:2019' },
-
   'fund': { mat: 'Fundament', navn: 'Fundament', titel: 'direkte fundament',
-    felter: [H('Fundament'), S('form', 'Type', [['stribe', 'Stribe (pr. m)'], ['punkt', 'Punkt']], 'stribe'), N('B', 'Bredde B', 0.6, 'm'), ...W(i => i.form === 'punkt', [N('Lf', 'Længde L (0 = kvadrat)', 0, 'm')]), N('D', 'Funderingsdybde D', 0.9, 'm'),
-      H('Last (karakteristisk, uden fundament)'), N('G', 'Permanent G_k', 60, 'kN/m eller kN'), N('Q', 'Variabel Q_k', 20, 'kN/m eller kN'),
+    felter: [H('Fundament'), S('form', 'Type', [['stribe', 'Stribe (pr. m)'], ['punkt', 'Punkt']], 'stribe'), N('B', 'Bredde B (i lastretningen)', 0.8, 'm'), ...W(i => i.form === 'punkt', [N('Lf', 'Længde L (0 = kvadrat)', 0, 'm')]), N('D', 'Funderingsdybde D', 0.9, 'm'),
+      H('Last (karakteristisk, uden fundament)'), N('G', 'Lodret permanent G_k', 60, 'kN/m eller kN'), N('Q', 'Lodret variabel Q_k', 20, 'kN/m eller kN'), N('HG', 'Vandret permanent H_G,k', 0, 'kN/m eller kN'), N('HQ', 'Vandret variabel H_Q,k', 0, 'kN/m eller kN'), N('MG', 'Moment permanent M_G,k', 0, 'kNm/m eller kNm'), N('MQ', 'Moment variabel M_Q,k', 0, 'kNm/m eller kNm'),
       H('Jord'), N('gam', 'Rumvægt γ', 18, 'kN/m³'), C('gv', 'Grundvand ved fundamentsbund'), N('phi', "φ'_k (0 = ikke drænet)", 32, '°'), N('c', "c'_k", 0, 'kPa'), N('cu', 'c_u,k (0 = ikke ler)', 0, 'kPa')],
-    calc: i => fundament(i), find: ['B', 0.3, 0.05, 6], eftervis: 'bæreevne drænet og udrænet, glidning, excentrisk last og sætninger', norm: 'DS/EN 1997-1 DK NA (DA3, anneks D)' },
+    calc: i => fundament(i), find: ['B', 0.3, 0.05, 6], eftervis: 'bæreevne drænet og udrænet, glidning, excentricitet og sætninger', norm: 'DS/EN 1997-1 DK NA (DA3, anneks D)' },
+  'beton-vaeg': { mat: 'Beton', navn: 'Væg', titel: 'betonvæg, lodret last',
+    felter: [H('Væg'), S('bet', 'Betonklasse', betOpts, 'C25/30'), N('t', 'Tykkelse t', 150, 'mm'), N('h', 'Etagehøjde h', 2.8, 'm'), S('beta', 'Knæklængdefaktor β', [['1', '1,0 – charnier top og bund'], ['0.85', '0,85 – delvis indspændt'], ['2', '2,0 – fri top']], '1'),
+      C('armeret', 'Armeret væg', false), ...W(i => i.armeret, [N('fyk', 'Armering f_yk', 550, 'MPa'), S('dn', 'Ø lodret net', ['6', '8', '10', '12'], '8'), N('sn', 'Afstand', 150, 'mm'), N('c', 'Dæklag', 25, 'mm'), N('phi', 'Krybetal φ_ef', 1.0, '')]),
+      H('Vederlag'), C('ensidig', 'Dæk vederlagt fra én side', true), ...W(i => i.ensidig, [N('a', 'Vederlagsdybde a', 100, 'mm')]),
+      H('Last pr. m væg'), C('fraOpland', 'Beregn fra dæk og etager', true),
+      ...W(i => i.fraOpland, [N('opl', 'Dækopland pr. m væg', 3, 'm'), N('etager', 'Etager over', 3, ''), N('g', 'Egenlast dæk', 5, 'kN/m²'), N('gTag', 'Egenlast tag', 2, 'kN/m²'), N('gVaeg', 'Vægge over (karakt.)', 15, 'kN/m'), S('kat', 'Nyttelast', katOpts, 'A1'), N('s', 'Sne s', 0.8, 'kN/m²')]),
+      ...W(i => !i.fraOpland, [N('N', 'N_Ed i toppen', 200, 'kN/m')])],
+    calc: i => betonvaeg({ ...i, beta: +i.beta, dn: +i.dn }), find: ['t', 100, 10, 400], eftervis: 'lodret last med 2. orden, vandret last (vind/stabilitet), koncentreret last under vederlag og samlinger', norm: 'DS/EN 1992-1-1 DK NA:2024' },
+  'praefab': { mat: 'Beton', navn: 'Præfab-bjælke', titel: 'præfabrikeret bjælke (katalog)',
+    felter: [H('Bjælke'), S('serie', 'Serie', PF_SERIER, 'Spæncom RB'), { t: 'pfprof', n: 'prof', l: 'Bjælke', v: 6 }, ...W(i => i.serie.startsWith('DELTABEAM'), [N('egenD', 'Egenvægt (0 = skøn b·h·25)', 0, 'kN/m'), S('brand', 'Brand', [['ingen', 'Ingen'], ['R60', 'R60'], ['R120', 'R120']], 'R60')]),
+      H('Geometri'), N('L', 'Spænd L', 8, 'm'), C('tag', 'Tagbjælke (nedbøjning L/200)'), ...LAST_LINJE.map(x => x.n === 'opl' ? { ...x, v: 6, l: 'Oplandsbredde (begge sider)' } : x.n === 'g' ? { ...x, v: 4 } : x)],
+    calc: i => praefab(i), find: 'pfprof', eftervis: 'bæreevne efter leverandørens aktuelle datablad, forskydning, vederlag, vrid, brand og montage', norm: 'leverandørens katalog + DS/EN 1992-1-1 DK NA' },
   'svejs': { mat: 'Samlinger', navn: 'Svejsning', titel: 'kantsvejsning',
     felter: [H('Svejsning'), S('kval', 'Svageste stålkvalitet', ['S235', 'S275', 'S355'], 'S355'), N('a', 'Halsmål a', 5, 'mm'), N('L', 'Sømlængde pr. søm', 150, 'mm'), N('n', 'Antal søm', 2, '', 1), C('endeafslut', 'Fuld længde med endeafslutning (ellers L − 2a)'),
       H('Kræfter (regningsmæssige, samlet)'), N('Fp', 'Kraft vinkelret på sømmets akse', 200, 'kN'), N('Fl', 'Kraft langs sømmet', 100, 'kN')],
@@ -852,8 +950,8 @@ const MODS = {
       H('Kræfter (regningsmæssige, samlet)'), N('N', 'Træk N_Ed', 1.5, 'kN'), N('V', 'Forskydning V_Ed', 1.0, 'kN')],
     calc: i => ankerMur({ ...i, navn: 'ankre' }), find: ['n', 1, 1, 40], eftervis: 'bæreevne efter ankerets ETA for den faktiske sten, kant- og stenafstande, udtræk af hel sten og evt. prøvning', norm: 'ankerets ETA (EAD 330076) og DS/EN 1996-1-1 DK NA' },
 };
-const MATORDER = ['Stål', 'Træ', 'Beton', 'Murværk', 'Fundament', 'Samlinger'];
-const SUBORDER = ['stal-bolte', 'svejs', 'anker-beton', 'anker-mur', 'trae-samling'];
+const MATORDER = ['Stål', 'Træ', 'Beton', 'Fundament', 'Samlinger'];
+const SUBORDER = ['beton-bjaelke', 'beton-soejle', 'beton-vaeg', 'praefab', 'stal-bolte', 'svejs', 'anker-beton', 'anker-mur', 'trae-samling'];
 
 const $ = s => document.querySelector(s);
 const MATS = MATORDER;
@@ -873,7 +971,7 @@ function vals(m) {
 }
 function inp(m) {
   const v = vals(m), o = {};
-  for (const x of felter(m)) if (x.n) o[x.n] = x.t === 'num' ? (parseFloat(String(v[x.n]).replace(',', '.')) || 0) : x.t === 'chk' ? !!v[x.n] : x.t === 'prof' ? +v[x.n] : v[x.n];
+  for (const x of felter(m)) if (x.n) o[x.n] = x.t === 'num' ? (parseFloat(String(v[x.n]).replace(',', '.')) || 0) : x.t === 'chk' ? !!v[x.n] : (x.t === 'prof' || x.t === 'pfprof') ? +v[x.n] : v[x.n];
   if (o.etager != null) o.etager = Math.round(o.etager);
   for (const k of ['n', 'raekker', 'npr']) if (k in o) o[k] = Math.max(1, Math.round(o[k]));
   return o;
@@ -884,14 +982,14 @@ function field(x, v, i) {
   if (x.t === 'grp') return `<legend class="lg"${hid}>${esc(x.l)}</legend>`;
   if (x.t === 'chk') return `<label class="chk full"${hid}><input type="checkbox" name="${x.n}"${v ? ' checked' : ''}> ${lab}</label>`;
   if (x.t === 'num') return `<label${hid}>${lab}<input name="${x.n}" type="number" inputmode="decimal" step="${x.step}" value="${esc(v)}"></label>`;
-  let opts = x.t === 'prof' ? NAVN[i.serie].map((n, k) => [k, i.serie + ' ' + n]) : x.opts;
+  let opts = x.t === 'prof' ? NAVN[i.serie].map((n, k) => [k, i.serie + ' ' + n]) : x.t === 'pfprof' ? pfListe(i.serie).map((r, k) => [k, r[0]]) : x.opts;
   return `<label${hid}>${lab}<select name="${x.n}">${opts.map(([a, b]) => `<option value="${esc(a)}"${String(a) === String(v) ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select></label>`;
 }
 function build() {
   const v = vals(cur), i = inp(cur);
   $('#form').innerHTML = '<div class="g2">' + felter(cur).map(x => field(x, v[x.n], i)).join('') + '</div>';
   const m = MODS[cur];
-  $('#find').textContent = m.find === 'prof' ? 'Find mindste profil der holder' : { n: 'Find antal der holder', h: 'Find mindste højde', b: 'Find mindste tværsnit', t: 'Find mindste tykkelse', B: 'Find mindste bredde', raekker: 'Find antal rækker', a: 'Find mindste halsmål', hef: 'Find mindste forankringsdybde' }[m.find[0]];
+  $('#find').textContent = m.find === 'pfprof' ? 'Find letteste bjælke der holder' : m.find === 'prof' ? 'Find mindste profil der holder' : { n: 'Find antal der holder', h: 'Find mindste højde', b: 'Find mindste tværsnit', t: 'Find mindste tykkelse', B: 'Find mindste bredde', raekker: 'Find antal rækker', a: 'Find mindste halsmål', hef: 'Find mindste forankringsdybde' }[m.find[0]];
   $('#mat').innerHTML = MATS.map(t => { const k = t === 'Samlinger' ? 'stal-bolte' : Object.keys(MODS).find(k => MODS[k].mat === t); return `<a href="#${k}"${MODS[cur].mat === t ? ' aria-current="page"' : ''}>${t}</a>`; }).join('');
   const subs = Object.keys(MODS).filter(k => MODS[k].mat === m.mat).sort((a, b) => SUBORDER.indexOf(a) - SUBORDER.indexOf(b));
   $('#sub').innerHTML = subs.length > 1 ? subs.map(k => `<a href="#${k}"${k === cur ? ' aria-current="page"' : ''}>${MODS[k].navn}</a>`).join('') : '';
@@ -923,6 +1021,7 @@ function opgave(m, i, r) {
     let v = i[x.n];
     if (x.t === 'chk') { if (!v) return null; return '- ' + x.l; }
     if (x.t === 'prof') v = i.serie + ' ' + NAVN[i.serie][v];
+    else if (x.t === 'pfprof') v = pfListe(i.serie)[v][0];
     else if (x.t === 'sel') v = (x.opts.find(o => String(o[0]) === String(v)) || [v, v])[1];
     else v = f(v, Number.isInteger(v) ? 0 : 2) + (x.u ? ' ' + x.u : '');
     return `- ${x.l}: ${v}`;
@@ -949,7 +1048,7 @@ $('#form').addEventListener('input', e => {
 });
 $('#find').addEventListener('click', () => {
   const m = MODS[cur], i = inp(cur);
-  const res = m.find === 'prof' ? findProf(m.calc)(i) : (() => { const [n, a, st, mx] = m.find; for (let x = a; x <= mx + 1e-9; x += st) { const xv = +x.toFixed(3), o = { [n]: xv }; for (const k of m.findAlle || []) o[k] = xv; if (m.calc({ ...i, ...o }).u <= 1) return o; } return null; })();
+  const res = m.find === 'pfprof' ? (() => { const L = pfListe(i.serie), idx = L.map((r, k) => k).sort((a, b) => (L[a][3] || 0) - (L[b][3] || 0) || L[a][1] - L[b][1]); for (const k of idx) if (m.calc({ ...i, prof: k }).u <= 1) return { prof: k }; return null; })() : m.find === 'prof' ? findProf(m.calc)(i) : (() => { const [n, a, st, mx] = m.find; for (let x = a; x <= mx + 1e-9; x += st) { const xv = +x.toFixed(3), o = { [n]: xv }; for (const k of m.findAlle || []) o[k] = xv; if (m.calc({ ...i, ...o }).u <= 1) return o; } return null; })();
   if (!res) { $('#msg').textContent = 'Ingen løsning inden for området'; return; }
   Object.assign(vals(cur), res); save(); build();
 });

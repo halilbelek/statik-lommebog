@@ -67,20 +67,23 @@ const MODS = {
       H('Længde og moment'), N('L', 'Søjlehøjde', 3.5, 'm'), N('l0', 'Knæklængde l0', 3.5, 'm'), N('phi', 'Effektivt krybetal φ_ef', 1.0, ''), N('M0', 'Ekstra 1. ordens moment M0', 0, 'kNm'), ...LAST_OPL(6, 5).map(x => x.n === 'N' ? { ...x, v: 1500 } : x)],
     calc: i => betonsoejle({ ...i, dia: +i.dia, dbo: +i.dbo }), find: ['b', 200, 25, 1000], findAlle: ['h'], eftervis: 'N–M med 2. ordens effekter om begge akser, bøjler, stød og konsoller', norm: 'DS/EN 1992-1-1 DK NA' },
 
-  'mur-vaeg': { mat: 'Murværk', navn: 'Væg', titel: 'muret væg, lodret last',
-    felter: [H('Murværk'), S('mat', 'Materiale (Kogebog EC6)', Object.entries(MUR).map(([k, v]) => [k, v.navn]), 't20'), ...W(i => i.mat === 'egen', [N('fk', 'f_k', 5, 'MPa'), N('E', 'E', 2500, 'MPa')]), C('kat2', 'Byggesten kategori II (γ_M 1,70)'),
-      N('t', 'Tykkelse t', 108, 'mm'), N('h', 'Etagehøjde h', 2.6, 'm'), S('rho', 'Fastholdelse ρ_n', [['0.75', '0,75 – betondæk top og bund'], ['1', '1,0 – simpel']], '0.75'),
-      H('Vederlag'), C('ensidig', 'Dæk vederlagt fra én side', true), ...W(i => i.ensidig, [N('a', 'Vederlagsdybde a', 90, 'mm')]),
-      H('Last pr. m væg'), C('fraOpland', 'Beregn fra dæk og etager', true),
-      ...W(i => i.fraOpland, [N('opl', 'Dækopland pr. m væg', 2.5, 'm'), N('etager', 'Etager over', 2, ''), N('g', 'Egenlast dæk', 5, 'kN/m²'), N('gTag', 'Egenlast tag', 2, 'kN/m²'), N('gMur', 'Murværk over (karakt.)', 10, 'kN/m'), S('kat', 'Nyttelast', katOpts, 'A1'), N('s', 'Sne s', 0.8, 'kN/m²')]),
-      ...W(i => !i.fraOpland, [N('N', 'N_Ed i toppen', 40, 'kN/m')])],
-    calc: i => murvaeg({ ...i, rho: +i.rho }), find: ['t', 108, 60, 468], eftervis: 'excentricitet efter DS/INF 167, vindlast og tværbæreevne, koncentreret last under vederlag', norm: 'DS/EN 1996-1-1 DK NA:2019' },
-
   'fund': { mat: 'Fundament', navn: 'Fundament', titel: 'direkte fundament',
-    felter: [H('Fundament'), S('form', 'Type', [['stribe', 'Stribe (pr. m)'], ['punkt', 'Punkt']], 'stribe'), N('B', 'Bredde B', 0.6, 'm'), ...W(i => i.form === 'punkt', [N('Lf', 'Længde L (0 = kvadrat)', 0, 'm')]), N('D', 'Funderingsdybde D', 0.9, 'm'),
-      H('Last (karakteristisk, uden fundament)'), N('G', 'Permanent G_k', 60, 'kN/m eller kN'), N('Q', 'Variabel Q_k', 20, 'kN/m eller kN'),
+    felter: [H('Fundament'), S('form', 'Type', [['stribe', 'Stribe (pr. m)'], ['punkt', 'Punkt']], 'stribe'), N('B', 'Bredde B (i lastretningen)', 0.8, 'm'), ...W(i => i.form === 'punkt', [N('Lf', 'Længde L (0 = kvadrat)', 0, 'm')]), N('D', 'Funderingsdybde D', 0.9, 'm'),
+      H('Last (karakteristisk, uden fundament)'), N('G', 'Lodret permanent G_k', 60, 'kN/m eller kN'), N('Q', 'Lodret variabel Q_k', 20, 'kN/m eller kN'), N('HG', 'Vandret permanent H_G,k', 0, 'kN/m eller kN'), N('HQ', 'Vandret variabel H_Q,k', 0, 'kN/m eller kN'), N('MG', 'Moment permanent M_G,k', 0, 'kNm/m eller kNm'), N('MQ', 'Moment variabel M_Q,k', 0, 'kNm/m eller kNm'),
       H('Jord'), N('gam', 'Rumvægt γ', 18, 'kN/m³'), C('gv', 'Grundvand ved fundamentsbund'), N('phi', "φ'_k (0 = ikke drænet)", 32, '°'), N('c', "c'_k", 0, 'kPa'), N('cu', 'c_u,k (0 = ikke ler)', 0, 'kPa')],
-    calc: i => fundament(i), find: ['B', 0.3, 0.05, 6], eftervis: 'bæreevne drænet og udrænet, glidning, excentrisk last og sætninger', norm: 'DS/EN 1997-1 DK NA (DA3, anneks D)' },
+    calc: i => fundament(i), find: ['B', 0.3, 0.05, 6], eftervis: 'bæreevne drænet og udrænet, glidning, excentricitet og sætninger', norm: 'DS/EN 1997-1 DK NA (DA3, anneks D)' },
+  'beton-vaeg': { mat: 'Beton', navn: 'Væg', titel: 'betonvæg, lodret last',
+    felter: [H('Væg'), S('bet', 'Betonklasse', betOpts, 'C25/30'), N('t', 'Tykkelse t', 150, 'mm'), N('h', 'Etagehøjde h', 2.8, 'm'), S('beta', 'Knæklængdefaktor β', [['1', '1,0 – charnier top og bund'], ['0.85', '0,85 – delvis indspændt'], ['2', '2,0 – fri top']], '1'),
+      C('armeret', 'Armeret væg', false), ...W(i => i.armeret, [N('fyk', 'Armering f_yk', 550, 'MPa'), S('dn', 'Ø lodret net', ['6', '8', '10', '12'], '8'), N('sn', 'Afstand', 150, 'mm'), N('c', 'Dæklag', 25, 'mm'), N('phi', 'Krybetal φ_ef', 1.0, '')]),
+      H('Vederlag'), C('ensidig', 'Dæk vederlagt fra én side', true), ...W(i => i.ensidig, [N('a', 'Vederlagsdybde a', 100, 'mm')]),
+      H('Last pr. m væg'), C('fraOpland', 'Beregn fra dæk og etager', true),
+      ...W(i => i.fraOpland, [N('opl', 'Dækopland pr. m væg', 3, 'm'), N('etager', 'Etager over', 3, ''), N('g', 'Egenlast dæk', 5, 'kN/m²'), N('gTag', 'Egenlast tag', 2, 'kN/m²'), N('gVaeg', 'Vægge over (karakt.)', 15, 'kN/m'), S('kat', 'Nyttelast', katOpts, 'A1'), N('s', 'Sne s', 0.8, 'kN/m²')]),
+      ...W(i => !i.fraOpland, [N('N', 'N_Ed i toppen', 200, 'kN/m')])],
+    calc: i => betonvaeg({ ...i, beta: +i.beta, dn: +i.dn }), find: ['t', 100, 10, 400], eftervis: 'lodret last med 2. orden, vandret last (vind/stabilitet), koncentreret last under vederlag og samlinger', norm: 'DS/EN 1992-1-1 DK NA:2024' },
+  'praefab': { mat: 'Beton', navn: 'Præfab-bjælke', titel: 'præfabrikeret bjælke (katalog)',
+    felter: [H('Bjælke'), S('serie', 'Serie', PF_SERIER, 'Spæncom RB'), { t: 'pfprof', n: 'prof', l: 'Bjælke', v: 6 }, ...W(i => i.serie.startsWith('DELTABEAM'), [N('egenD', 'Egenvægt (0 = skøn b·h·25)', 0, 'kN/m'), S('brand', 'Brand', [['ingen', 'Ingen'], ['R60', 'R60'], ['R120', 'R120']], 'R60')]),
+      H('Geometri'), N('L', 'Spænd L', 8, 'm'), C('tag', 'Tagbjælke (nedbøjning L/200)'), ...LAST_LINJE.map(x => x.n === 'opl' ? { ...x, v: 6, l: 'Oplandsbredde (begge sider)' } : x.n === 'g' ? { ...x, v: 4 } : x)],
+    calc: i => praefab(i), find: 'pfprof', eftervis: 'bæreevne efter leverandørens aktuelle datablad, forskydning, vederlag, vrid, brand og montage', norm: 'leverandørens katalog + DS/EN 1992-1-1 DK NA' },
   'svejs': { mat: 'Samlinger', navn: 'Svejsning', titel: 'kantsvejsning',
     felter: [H('Svejsning'), S('kval', 'Svageste stålkvalitet', ['S235', 'S275', 'S355'], 'S355'), N('a', 'Halsmål a', 5, 'mm'), N('L', 'Sømlængde pr. søm', 150, 'mm'), N('n', 'Antal søm', 2, '', 1), C('endeafslut', 'Fuld længde med endeafslutning (ellers L − 2a)'),
       H('Kræfter (regningsmæssige, samlet)'), N('Fp', 'Kraft vinkelret på sømmets akse', 200, 'kN'), N('Fl', 'Kraft langs sømmet', 100, 'kN')],
@@ -100,5 +103,5 @@ const MODS = {
       H('Kræfter (regningsmæssige, samlet)'), N('N', 'Træk N_Ed', 1.5, 'kN'), N('V', 'Forskydning V_Ed', 1.0, 'kN')],
     calc: i => ankerMur({ ...i, navn: 'ankre' }), find: ['n', 1, 1, 40], eftervis: 'bæreevne efter ankerets ETA for den faktiske sten, kant- og stenafstande, udtræk af hel sten og evt. prøvning', norm: 'ankerets ETA (EAD 330076) og DS/EN 1996-1-1 DK NA' },
 };
-const MATORDER = ['Stål', 'Træ', 'Beton', 'Murværk', 'Fundament', 'Samlinger'];
-const SUBORDER = ['stal-bolte', 'svejs', 'anker-beton', 'anker-mur', 'trae-samling'];
+const MATORDER = ['Stål', 'Træ', 'Beton', 'Fundament', 'Samlinger'];
+const SUBORDER = ['beton-bjaelke', 'beton-soejle', 'beton-vaeg', 'praefab', 'stal-bolte', 'svejs', 'anker-beton', 'anker-mur', 'trae-samling'];
