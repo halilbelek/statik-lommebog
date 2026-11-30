@@ -45,8 +45,8 @@ const MODS = {
 
   'stal-gitter': { mat: 'Stål', navn: 'Taggitter', titel: 'taggitter i stål (SHS/RHS)',
     felter: [H('Gitter'), S('type', 'Type', [['pratt', 'Parallelgitter, N-gitter'], ['warren', 'Parallelgitter, V-gitter'], ['sadel', 'Sadelgitter (trekant/trapez)']], 'pratt'), N('L', 'Spænd L', 18, 'm'), N('h', 'Højde (sadel: i kip)', 1.8, 'm'), ...W(i => i.type === 'sadel', [N('he', 'Højde ved vederlag (0 = spids)', 0.5, 'm')]), N('fag', 'Antal fag (lige tal)', 8, '', 2), N('a', 'Afstand mellem gitre c/c', 6, 'm'), S('kval', 'Stålkvalitet', ['S235', 'S275', 'S355'], 'S355'),
-      H('Laster (karakteristisk)'), N('g', 'Tag egenlast (ekskl. gitter)', 0.6, 'kN/m²'), N('gu', 'Last på undergurt (installationer)', 0.1, 'kN/m²'), N('s', 'Sne s', 0.8, 'kN/m²'),
-      H('Profiler (SHS/RHS, EN 10219)'), S('og', 'Overgurt', RORNAVNE, 'SHS 120x120x5'), S('ug', 'Undergurt', RORNAVNE, 'SHS 100x100x5'), S('di', 'Diagonaler', RORNAVNE, 'SHS 80x80x4'), ...W(i => i.type !== 'warren', [S('lo', 'Lodrette', RORNAVNE, 'SHS 70x70x4')]), N('Lz', 'Overgurt afstivet ud af planen pr. (0 = hver knude)', 0, 'm')],
+      H('Laster (karakteristisk)'), N('g', 'Tag egenlast (ekskl. gitter)', 0.6, 'kN/m²'), N('gu', 'Last på underprofil (installationer)', 0.1, 'kN/m²'), N('s', 'Sne s', 0.8, 'kN/m²'),
+      H('Profiler (SHS/RHS, EN 10219)'), S('og', 'Overprofil', RORNAVNE, 'SHS 120x120x5'), S('ug', 'Underprofil', RORNAVNE, 'SHS 100x100x5'), S('di', 'Diagonaler', RORNAVNE, 'SHS 80x80x4'), ...W(i => i.type !== 'warren', [S('lo', 'Lodrette', RORNAVNE, 'SHS 70x70x4')]), N('Lz', 'Overprofil afstivet ud af planen pr. (0 = hver knude)', 0, 'm')],
     calc: i => gitter({ ...i, fag: Math.max(2, Math.round(i.fag)) }), find: 'gitter', eftervis: 'stænger, knudepunkter efter EC3-1-8 kap. 7, vindsug, stabilitet ud af planen, vederlag og montage', norm: 'DS/EN 1993-1-1 og 1-8 DK NA' },
   'trae-bjaelke': { mat: 'Træ', navn: 'Bjælke', titel: 'træbjælke',
     felter: [H('Tværsnit'), S('mat', 'Materiale', trOpts, 'C24'), N('b', 'Bredde b', 45, 'mm'), N('h', 'Højde h', 220, 'mm'), S('ak', 'Anvendelsesklasse', [['1', '1 – opvarmet'], ['2', '2 – uopvarmet, ventileret']], '1'),

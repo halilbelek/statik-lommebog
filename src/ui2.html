@@ -204,7 +204,7 @@ $('#form').addEventListener('input', e => {
 });
 $('#find').addEventListener('click', () => {
   const m = MODS[cur], i = inp(cur);
-  const res = m.find === 'gitter' ? (() => { const o = { og: i.og, ug: i.ug, di: i.di, lo: i.lo }, navn = { og: 'Overgurt', ug: 'Undergurt', di: 'Diagonaler', lo: 'Lodrette' }, liste = ROR.filter(r => r[0].startsWith('SHS')).map(r => r[0]);
+  const res = m.find === 'gitter' ? (() => { const o = { og: i.og, ug: i.ug, di: i.di, lo: i.lo }, navn = { og: 'Overprofil', ug: 'Underprofil', di: 'Diagonaler', lo: 'Lodrette' }, liste = ROR.filter(r => r[0].startsWith('SHS')).map(r => r[0]);
     for (let pas = 0; pas < 2; pas++) for (const g of ['og', 'ug', 'di', 'lo']) { if (g === 'lo' && i.type === 'warren') continue; const bmax = (g === 'di' || g === 'lo') ? Math.min(RORF(o.og)[2], RORF(o.ug)[2]) : 1e9; for (const nv of liste) { if (RORF(nv)[2] > bmax) continue; o[g] = nv; const r = m.calc({ ...i, ...o }), c = r.res.find(x => x.navn.startsWith(navn[g])); if (c && c.u <= 1) break; } }
     return m.calc({ ...i, ...o }).u <= 1 ? o : null; })() : m.find === 'pfprof' ? (() => { const L = pfListe(i.serie), idx = L.map((r, k) => k).sort((a, b) => (L[a][3] || 0) - (L[b][3] || 0) || L[a][1] - L[b][1]); for (const k of idx) if (m.calc({ ...i, prof: k }).u <= 1) return { prof: k }; return null; })() : m.find === 'prof' ? findProf(m.calc)(i) : (() => { const [n, a, st, mx] = m.find; for (let x = a; x <= mx + 1e-9; x += st) { const xv = +x.toFixed(3), o = { [n]: xv }; for (const k of m.findAlle || []) o[k] = xv; if (m.calc({ ...i, ...o }).u <= 1) return o; } return null; })();
   if (!res) { $('#msg').textContent = 'Ingen løsning inden for området'; return; }

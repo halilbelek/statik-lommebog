@@ -1096,7 +1096,7 @@ function gitter(inp) {
   let rG, rS;
   try { rG = gitterAnalyse(geo, A, Gl); rS = gitterAnalyse(geo, A, Sl); } catch (e) { return { res: [{ navn: 'Geometri', u: 9, tekst: 'Gitteret er ustabilt med disse mål', ref: '' }], adv: [], u: 9, what: 'Ustabilt gitter', mel: [] }; }
   const komb = [{ navn: 'K1', fG: 1.2 * kfi, fS: 0 }, { navn: 'K2 sne dom.', fG: kfi, fS: 1.5 * kfi }];
-  const navn = { og: 'Overgurt', ug: 'Undergurt', di: 'Diagonaler', lo: 'Lodrette' };
+  const navn = { og: 'Overprofil', ug: 'Underprofil', di: 'Diagonaler', lo: 'Lodrette' };
   const res = [], kraft = {};
   for (const g of ['og', 'ug', 'di', 'lo']) {
     const idx = rG.stang.map((s, k) => k).filter(k => rG.stang[k].g === g);
@@ -1122,15 +1122,15 @@ function gitter(inp) {
     kraft[g] = [Nt, Nc];
     res.push({ navn: `${navn[g]} ${nv}`, u: worst.u, tekst: `${worst.txt} (${worst.c})`, ref: 'EC3 6.2.3 / 6.3.1' });
   }
-  // nedbøjning midt: knude i undergurt nærmest midten, karakteristisk sne
+  // nedbøjning midt: knude i underprofil nærmest midten, karakteristisk sne
   const mid = geo.sup[0] + geo.n / 2, wS = Math.abs(rS.u[2 * mid + 1]), wG = Math.abs(rG.u[2 * mid + 1]);
   res.push({ navn: 'Nedbøjning, sne', u: wS / (inp.L * 1000 / 200), tekst: `w = ${f(wS, 1)} mm ≤ L/200 = ${f(inp.L * 5, 1)} mm; w (egenlast) = ${f(wG, 1)} mm`, ref: 'EC3 7.2 DK NA' });
   const masse = stang0.reduce((s, m) => s + prof[m.g][4] * m.l, 0);
   const R = (Gl.reduce((s, x) => s + x[1], 0) * kfi + Sl.reduce((s, x) => s + x[1], 0) * 1.5 * kfi) / 2;
   const svg = gitterSVG(geo, rG, rS, kfi);
-  return { res, svg, adv: ['knudepunkter (EC3-1-8 kap. 7) er ikke kontrolleret – ofte styrende for rørgitre', 'vindsug (tryk i undergurt) og montagestadie er ikke medregnet', 'profildata fra Bjælker/søjler-programmet, status UKONTROLLERET'],
+  return { res, svg, adv: ['knudepunkter (EC3-1-8 kap. 7) er ikke kontrolleret – ofte styrende for rørgitre', 'vindsug (tryk i underprofil) og montagestadie er ikke medregnet', 'profildata fra Bjælker/søjler-programmet, status UKONTROLLERET'],
     u: Math.max(...res.map(r => r.u)), what: `${{ pratt: 'Parallelgitter (N)', warren: 'Parallelgitter (V)', sadel: 'Sadelgitter' }[inp.type]} L = ${f(inp.L, 1)} m, h = ${f(inp.h, 2)} m, ${geo.n} fag, ${inp.kval}`,
-    mel: [['Fagbredde', f(geo.d, 2) + ' m'], ['Antal stænger / knuder', `${geo.S.length} / ${geo.N.length}`], ['Gittervægt', `${f(masse, 0)} kg (${f(masse * 9.81e-3 / (inp.L * inp.a), 2)} kN/m² tag)`], ['Reaktion pr. vederlag (K2)', f(R) + ' kN'], ...Object.entries(kraft).map(([g, [t, c]]) => [navn[g] + ' max træk / tryk', `${f(t)} / ${f(-c)} kN`]), ['Knæklængder', 'i planen = stanglængde; overgurt ud af planen = ' + (inp.Lz > 0 ? f(inp.Lz, 2) + ' m' : 'stanglængde (åse i hver knude)')]] };
+    mel: [['Fagbredde', f(geo.d, 2) + ' m'], ['Antal stænger / knuder', `${geo.S.length} / ${geo.N.length}`], ['Gittervægt', `${f(masse, 0)} kg (${f(masse * 9.81e-3 / (inp.L * inp.a), 2)} kN/m² tag)`], ['Reaktion pr. vederlag (K2)', f(R) + ' kN'], ...Object.entries(kraft).map(([g, [t, c]]) => [navn[g] + ' max træk / tryk', `${f(t)} / ${f(-c)} kN`]), ['Knæklængder', 'i planen = stanglængde; overprofil ud af planen = ' + (inp.Lz > 0 ? f(inp.Lz, 2) + ' m' : 'stanglængde (åse i hver knude)')]] };
 }
 function gitterSVG(geo, rG, rS, kfi) {
   const xs = geo.N.map(n => n[0]), ys = geo.N.map(n => n[1]), W = Math.max(...xs), H = Math.max(...ys) || 1;
@@ -1138,7 +1138,7 @@ function gitterSVG(geo, rG, rS, kfi) {
   const N = rG.Ns.map((n, k) => kfi * n + 1.5 * kfi * rS.Ns[k]), mx = Math.max(...N.map(Math.abs)) || 1;
   const linjer = rG.stang.map((s, k) => `<line x1="${X(geo.N[s.i][0]).toFixed(1)}" y1="${Y(geo.N[s.i][1]).toFixed(1)}" x2="${X(geo.N[s.j][0]).toFixed(1)}" y2="${Y(geo.N[s.j][1]).toFixed(1)}" stroke="${N[k] >= 0 ? '#2e6f8e' : '#c8102e'}" stroke-width="${(1.5 + 5 * Math.abs(N[k]) / mx).toFixed(1)}" stroke-linecap="round"/>`).join('');
   const h = Math.round(58 + H * sy);
-  return `<svg viewBox="0 0 800 ${h}" width="100%" role="img" aria-label="Gitter med stangkræfter">${linjer}<path d="M${X(0)} ${Y(0)} l-8 14 h16z M${X(W)} ${Y(0)} l-8 14 h16z" fill="none" stroke="currentColor"/><text x="20" y="${h - 4}" font-size="12" fill="currentColor">Blå = træk, rød = tryk (K2, stregtykkelse ∝ kraft)</text></svg>`;
+  return `<svg viewBox="0 0 800 ${h}" width="100%" role="img" aria-label="Gitter med stangkræfter">${linjer}<path d="M${X(0)} ${Y(0)} l-8 14 h16z M${X(W)} ${Y(0)} l-8 14 h16z" fill="none" stroke="currentColor"/><text x="20" y="${h - 4}" font-size="12" fill="currentColor">Blå = træk · rød = tryk</text></svg>`;
 }
 
 if (false) module.exports = Object.assign(module.exports || {}, { bjaelkeFEM, staalbjaelke, traebjaelke2, betonbjaelke2, gitter, gitterGeo });
@@ -1190,8 +1190,8 @@ const MODS = {
 
   'stal-gitter': { mat: 'Stål', navn: 'Taggitter', titel: 'taggitter i stål (SHS/RHS)',
     felter: [H('Gitter'), S('type', 'Type', [['pratt', 'Parallelgitter, N-gitter'], ['warren', 'Parallelgitter, V-gitter'], ['sadel', 'Sadelgitter (trekant/trapez)']], 'pratt'), N('L', 'Spænd L', 18, 'm'), N('h', 'Højde (sadel: i kip)', 1.8, 'm'), ...W(i => i.type === 'sadel', [N('he', 'Højde ved vederlag (0 = spids)', 0.5, 'm')]), N('fag', 'Antal fag (lige tal)', 8, '', 2), N('a', 'Afstand mellem gitre c/c', 6, 'm'), S('kval', 'Stålkvalitet', ['S235', 'S275', 'S355'], 'S355'),
-      H('Laster (karakteristisk)'), N('g', 'Tag egenlast (ekskl. gitter)', 0.6, 'kN/m²'), N('gu', 'Last på undergurt (installationer)', 0.1, 'kN/m²'), N('s', 'Sne s', 0.8, 'kN/m²'),
-      H('Profiler (SHS/RHS, EN 10219)'), S('og', 'Overgurt', RORNAVNE, 'SHS 120x120x5'), S('ug', 'Undergurt', RORNAVNE, 'SHS 100x100x5'), S('di', 'Diagonaler', RORNAVNE, 'SHS 80x80x4'), ...W(i => i.type !== 'warren', [S('lo', 'Lodrette', RORNAVNE, 'SHS 70x70x4')]), N('Lz', 'Overgurt afstivet ud af planen pr. (0 = hver knude)', 0, 'm')],
+      H('Laster (karakteristisk)'), N('g', 'Tag egenlast (ekskl. gitter)', 0.6, 'kN/m²'), N('gu', 'Last på underprofil (installationer)', 0.1, 'kN/m²'), N('s', 'Sne s', 0.8, 'kN/m²'),
+      H('Profiler (SHS/RHS, EN 10219)'), S('og', 'Overprofil', RORNAVNE, 'SHS 120x120x5'), S('ug', 'Underprofil', RORNAVNE, 'SHS 100x100x5'), S('di', 'Diagonaler', RORNAVNE, 'SHS 80x80x4'), ...W(i => i.type !== 'warren', [S('lo', 'Lodrette', RORNAVNE, 'SHS 70x70x4')]), N('Lz', 'Overprofil afstivet ud af planen pr. (0 = hver knude)', 0, 'm')],
     calc: i => gitter({ ...i, fag: Math.max(2, Math.round(i.fag)) }), find: 'gitter', eftervis: 'stænger, knudepunkter efter EC3-1-8 kap. 7, vindsug, stabilitet ud af planen, vederlag og montage', norm: 'DS/EN 1993-1-1 og 1-8 DK NA' },
   'trae-bjaelke': { mat: 'Træ', navn: 'Bjælke', titel: 'træbjælke',
     felter: [H('Tværsnit'), S('mat', 'Materiale', trOpts, 'C24'), N('b', 'Bredde b', 45, 'mm'), N('h', 'Højde h', 220, 'mm'), S('ak', 'Anvendelsesklasse', [['1', '1 – opvarmet'], ['2', '2 – uopvarmet, ventileret']], '1'),
@@ -1355,7 +1355,7 @@ $('#form').addEventListener('input', e => {
 });
 $('#find').addEventListener('click', () => {
   const m = MODS[cur], i = inp(cur);
-  const res = m.find === 'gitter' ? (() => { const o = { og: i.og, ug: i.ug, di: i.di, lo: i.lo }, navn = { og: 'Overgurt', ug: 'Undergurt', di: 'Diagonaler', lo: 'Lodrette' }, liste = ROR.filter(r => r[0].startsWith('SHS')).map(r => r[0]);
+  const res = m.find === 'gitter' ? (() => { const o = { og: i.og, ug: i.ug, di: i.di, lo: i.lo }, navn = { og: 'Overprofil', ug: 'Underprofil', di: 'Diagonaler', lo: 'Lodrette' }, liste = ROR.filter(r => r[0].startsWith('SHS')).map(r => r[0]);
     for (let pas = 0; pas < 2; pas++) for (const g of ['og', 'ug', 'di', 'lo']) { if (g === 'lo' && i.type === 'warren') continue; const bmax = (g === 'di' || g === 'lo') ? Math.min(RORF(o.og)[2], RORF(o.ug)[2]) : 1e9; for (const nv of liste) { if (RORF(nv)[2] > bmax) continue; o[g] = nv; const r = m.calc({ ...i, ...o }), c = r.res.find(x => x.navn.startsWith(navn[g])); if (c && c.u <= 1) break; } }
     return m.calc({ ...i, ...o }).u <= 1 ? o : null; })() : m.find === 'pfprof' ? (() => { const L = pfListe(i.serie), idx = L.map((r, k) => k).sort((a, b) => (L[a][3] || 0) - (L[b][3] || 0) || L[a][1] - L[b][1]); for (const k of idx) if (m.calc({ ...i, prof: k }).u <= 1) return { prof: k }; return null; })() : m.find === 'prof' ? findProf(m.calc)(i) : (() => { const [n, a, st, mx] = m.find; for (let x = a; x <= mx + 1e-9; x += st) { const xv = +x.toFixed(3), o = { [n]: xv }; for (const k of m.findAlle || []) o[k] = xv; if (m.calc({ ...i, ...o }).u <= 1) return o; } return null; })();
   if (!res) { $('#msg').textContent = 'Ingen løsning inden for området'; return; }

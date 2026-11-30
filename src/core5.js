@@ -245,7 +245,7 @@ function gitter(inp) {
   let rG, rS;
   try { rG = gitterAnalyse(geo, A, Gl); rS = gitterAnalyse(geo, A, Sl); } catch (e) { return { res: [{ navn: 'Geometri', u: 9, tekst: 'Gitteret er ustabilt med disse mål', ref: '' }], adv: [], u: 9, what: 'Ustabilt gitter', mel: [] }; }
   const komb = [{ navn: 'K1', fG: 1.2 * kfi, fS: 0 }, { navn: 'K2 sne dom.', fG: kfi, fS: 1.5 * kfi }];
-  const navn = { og: 'Overgurt', ug: 'Undergurt', di: 'Diagonaler', lo: 'Lodrette' };
+  const navn = { og: 'Overprofil', ug: 'Underprofil', di: 'Diagonaler', lo: 'Lodrette' };
   const res = [], kraft = {};
   for (const g of ['og', 'ug', 'di', 'lo']) {
     const idx = rG.stang.map((s, k) => k).filter(k => rG.stang[k].g === g);
@@ -271,15 +271,15 @@ function gitter(inp) {
     kraft[g] = [Nt, Nc];
     res.push({ navn: `${navn[g]} ${nv}`, u: worst.u, tekst: `${worst.txt} (${worst.c})`, ref: 'EC3 6.2.3 / 6.3.1' });
   }
-  // nedbøjning midt: knude i undergurt nærmest midten, karakteristisk sne
+  // nedbøjning midt: knude i underprofil nærmest midten, karakteristisk sne
   const mid = geo.sup[0] + geo.n / 2, wS = Math.abs(rS.u[2 * mid + 1]), wG = Math.abs(rG.u[2 * mid + 1]);
   res.push({ navn: 'Nedbøjning, sne', u: wS / (inp.L * 1000 / 200), tekst: `w = ${f(wS, 1)} mm ≤ L/200 = ${f(inp.L * 5, 1)} mm; w (egenlast) = ${f(wG, 1)} mm`, ref: 'EC3 7.2 DK NA' });
   const masse = stang0.reduce((s, m) => s + prof[m.g][4] * m.l, 0);
   const R = (Gl.reduce((s, x) => s + x[1], 0) * kfi + Sl.reduce((s, x) => s + x[1], 0) * 1.5 * kfi) / 2;
   const svg = gitterSVG(geo, rG, rS, kfi);
-  return { res, svg, adv: ['knudepunkter (EC3-1-8 kap. 7) er ikke kontrolleret – ofte styrende for rørgitre', 'vindsug (tryk i undergurt) og montagestadie er ikke medregnet', 'profildata fra Bjælker/søjler-programmet, status UKONTROLLERET'],
+  return { res, svg, adv: ['knudepunkter (EC3-1-8 kap. 7) er ikke kontrolleret – ofte styrende for rørgitre', 'vindsug (tryk i underprofil) og montagestadie er ikke medregnet', 'profildata fra Bjælker/søjler-programmet, status UKONTROLLERET'],
     u: Math.max(...res.map(r => r.u)), what: `${{ pratt: 'Parallelgitter (N)', warren: 'Parallelgitter (V)', sadel: 'Sadelgitter' }[inp.type]} L = ${f(inp.L, 1)} m, h = ${f(inp.h, 2)} m, ${geo.n} fag, ${inp.kval}`,
-    mel: [['Fagbredde', f(geo.d, 2) + ' m'], ['Antal stænger / knuder', `${geo.S.length} / ${geo.N.length}`], ['Gittervægt', `${f(masse, 0)} kg (${f(masse * 9.81e-3 / (inp.L * inp.a), 2)} kN/m² tag)`], ['Reaktion pr. vederlag (K2)', f(R) + ' kN'], ...Object.entries(kraft).map(([g, [t, c]]) => [navn[g] + ' max træk / tryk', `${f(t)} / ${f(-c)} kN`]), ['Knæklængder', 'i planen = stanglængde; overgurt ud af planen = ' + (inp.Lz > 0 ? f(inp.Lz, 2) + ' m' : 'stanglængde (åse i hver knude)')]] };
+    mel: [['Fagbredde', f(geo.d, 2) + ' m'], ['Antal stænger / knuder', `${geo.S.length} / ${geo.N.length}`], ['Gittervægt', `${f(masse, 0)} kg (${f(masse * 9.81e-3 / (inp.L * inp.a), 2)} kN/m² tag)`], ['Reaktion pr. vederlag (K2)', f(R) + ' kN'], ...Object.entries(kraft).map(([g, [t, c]]) => [navn[g] + ' max træk / tryk', `${f(t)} / ${f(-c)} kN`]), ['Knæklængder', 'i planen = stanglængde; overprofil ud af planen = ' + (inp.Lz > 0 ? f(inp.Lz, 2) + ' m' : 'stanglængde (åse i hver knude)')]] };
 }
 function gitterSVG(geo, rG, rS, kfi) {
   const xs = geo.N.map(n => n[0]), ys = geo.N.map(n => n[1]), W = Math.max(...xs), H = Math.max(...ys) || 1;
@@ -287,7 +287,7 @@ function gitterSVG(geo, rG, rS, kfi) {
   const N = rG.Ns.map((n, k) => kfi * n + 1.5 * kfi * rS.Ns[k]), mx = Math.max(...N.map(Math.abs)) || 1;
   const linjer = rG.stang.map((s, k) => `<line x1="${X(geo.N[s.i][0]).toFixed(1)}" y1="${Y(geo.N[s.i][1]).toFixed(1)}" x2="${X(geo.N[s.j][0]).toFixed(1)}" y2="${Y(geo.N[s.j][1]).toFixed(1)}" stroke="${N[k] >= 0 ? '#2e6f8e' : '#c8102e'}" stroke-width="${(1.5 + 5 * Math.abs(N[k]) / mx).toFixed(1)}" stroke-linecap="round"/>`).join('');
   const h = Math.round(58 + H * sy);
-  return `<svg viewBox="0 0 800 ${h}" width="100%" role="img" aria-label="Gitter med stangkræfter">${linjer}<path d="M${X(0)} ${Y(0)} l-8 14 h16z M${X(W)} ${Y(0)} l-8 14 h16z" fill="none" stroke="currentColor"/><text x="20" y="${h - 4}" font-size="12" fill="currentColor">Blå = træk, rød = tryk (K2, stregtykkelse ∝ kraft)</text></svg>`;
+  return `<svg viewBox="0 0 800 ${h}" width="100%" role="img" aria-label="Gitter med stangkræfter">${linjer}<path d="M${X(0)} ${Y(0)} l-8 14 h16z M${X(W)} ${Y(0)} l-8 14 h16z" fill="none" stroke="currentColor"/><text x="20" y="${h - 4}" font-size="12" fill="currentColor">Blå = træk · rød = tryk</text></svg>`;
 }
 
 if (typeof module !== 'undefined') module.exports = Object.assign(module.exports || {}, { bjaelkeFEM, staalbjaelke, traebjaelke2, betonbjaelke2, gitter, gitterGeo });
