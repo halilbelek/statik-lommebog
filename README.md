@@ -17,6 +17,9 @@ Hurtige statiske overslag efter Eurocodes med danske nationale annekser (DK NA).
 | Fundament (EC7) | Stribe- og punktfundament, DA3 og anneks D, drænet og udrænet, vandret last, moment og excentricitet (B'), glidning |
 | Samlinger | Bolte i stål (inkl. gennemlokning), kantsvejsning (retningsbestemt metode), anker i beton (klæbeanker og betonskrue efter EN 1992-4), anker i mur (ETA eller prøvning efter TR 053), træsamling (Johansen) |
 
+## Skitser og PDF
+Hver fane viser en skitse af det indtastede (statisk model, laster, tværsnit, samling). Knappen **PDF …** laver en PDF-rapport (forside, kolofon, forudsætninger, skitse, resultat og mellemregninger). PDF'en kan gemmes på pc/telefon eller deles, fx på mail. PDF-værktøjet (html2canvas og jsPDF) hentes fra cdnjs første gang og virker derefter også offline.
+
 ## Normgrundlag (kontrolleret mod bygningsreglementet.dk 29-11-2026)
 - DS/EN 1990 DK NA:2024: K_FI, lastkombinationer K1/K2 og ψ-faktorer.
 - DS/EN 1991-1-1 DK NA:2024: nyttelaster og α_n.

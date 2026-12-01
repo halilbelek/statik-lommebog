@@ -70,6 +70,8 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);borde
 .warn{font-size:13px;color:var(--bad);margin:8px 0 0}
 footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 32px;font-size:13px;color:var(--mute)}
 [hidden]{display:none!important}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.dlgk{width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto}
 @media(max-width:600px){.chkrow{grid-template-columns:minmax(0,1fr) 4.5em}.chkrow .bar{grid-column:1/-1;grid-row:2}}
 </style>
 </head>
@@ -93,9 +95,15 @@ footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 32px;font-size:13px;
     <div class="checks" id="checks"></div>
     <div class="warn" id="warn"></div>
     <details><summary>Mellemregninger</summary><table id="mel"></table></details>
-    <div class="row" style="margin-top:14px"><button type="button" id="copy">Kopiér som opgave</button><span id="msg" class="what" style="margin:0"></span></div>
+    <div class="row" style="margin-top:14px"><button type="button" id="copy">Kopiér som opgave</button><button type="button" class="sec" id="pdfknap">PDF …</button><span id="msg" class="what" style="margin:0"></span></div>
     <pre id="opg"></pre>
   </section>
+<div id="pdfdlg" class="dlg" hidden><div class="dlgk card" role="dialog" aria-modal="true" aria-labelledby="pdft">
+  <h2 id="pdft" style="margin:0 0 4px;font-size:22px">PDF-rapport</h2>
+  <p class="what" style="margin:0 0 12px">Felterne huskes til næste gang. Tomme felter står som [UDFYLDES] i PDF'en.</p>
+  <div class="g2" id="kolf"></div>
+  <div class="row" style="margin-top:14px"><button type="button" id="pdflav">Lav PDF</button><button type="button" class="sec" id="pdfgem" disabled>Gem på pc/telefon</button><button type="button" class="sec" id="pdfdel" disabled>Del / send på mail</button><button type="button" class="sec" id="pdfluk">Luk</button></div>
+  <p class="what" id="pdfstatus" style="margin:10px 0 0"></p></div></div>
 </main>
 <footer>Overslag, ikke dokumentation. Alle partialkoefficienter er efter DK NA og kontrolleret mod PDF'erne på bygningsreglementet.dk (29-11-2026): K_FI og lastkombinationer K1/K2 (DS/EN 1990 DK NA:2024), nyttelaster og α_n (DS/EN 1991-1-1 DK NA:2024), stål γ_M0 = 1,10, γ_M1 = 1,20, γ_M2 = 1,35 og f_y/f_u efter produktstandard, f = 1 ved kipning (DS/EN 1993-1-1 DK NA:2019 og 1-8 DK NA:2023), træ γ_M = 1,35 konstruktionstræ, 1,30 limtræ, 1,35 dornforbindelser, k_cr = 1,0 og nedbøjning L/400 (DS/EN 1995-1-1 DK NA:2024; k_mod/k_def uændret fra EN), beton γ_c = 1,45, γ_s = 1,20 og v_min (DS/EN 1992-1-1 DK NA:2024), uarmeret beton γ_c = 1,60 og α_cc,pl = 1,0, fundament DA3 med γ_φ = 1,2, γ_cu = 1,8 og anneks D (DS/EN 1997-1 DK NA). Ankre i beton efter DS/EN 1992-4 DK NA:2024 tabel 4.1: γ_Ms = 1,2·f_uk/f_yk ≥ 1,5 (træk), f_uk/f_yk ≥ 1,35 (forskydning), γ_Mc = 1,45·γ_inst; revnet beton ved tvivl. Svejsning efter DS/EN 1993-1-8 med β_w fra tabel 4.1 og γ_M2 = 1,35. Ankre i mur: bæreevner og γ_Mm skal tages fra ankerets ETA (typisk γ_Mm = 2,5) – der findes ingen DK NA-regel for ankre i murværk. Alle med γ_0 = 1,0 og γ_3 = 1,0 (normal kontrol). Fundament: K_FI = 1,0 for CC1 (geoteknik), LC1–LC4 inkl. gunstig egenlast 0,9, i_q = (1 − H/(V + A'c'cot φ))², i_γ = i_q². Bjælker: statiske modeller regnes lineært elastisk (bjælkeelementer), kontinuerte bjælker med mønsterbelastning af de variable laster; nedbøjning for konsol 2L/400. Taggitre: stangsystem med SHS/RHS (EN 10219, knækkurve c), knudepunkter ikke kontrolleret. Præfab-bjælker: Spæncom- og Peikko-katalog fra Bjælker/søjler-programmet (DATA rev. L) – UKONTROLLERET. Ikke-NA-værdier: træsamlinger regnes med Johansen uden rebeffekt – brug skruens ETA til endelig dokumentation.</footer>
 <script>
@@ -107,11 +115,14 @@ footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 32px;font-size:13px;
 /*CORE4*/
 /*ROR*/
 /*CORE5*/
+/*SKITSE*/
+/*SKABELON*/
+/*PDF*/
 /*MODS*/
 const $ = s => document.querySelector(s);
 const MATS = MATORDER;
 const KEY = 'statik-lommebog-v2';
-let state = {}, cur = 'stal-bjaelke';
+let state = {}, cur = 'stal-bjaelke', last = null;
 try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 const ccFelt = S('cc', 'Konsekvensklasse', ['CC1', 'CC2', 'CC3'], 'CC2');
@@ -166,22 +177,26 @@ function calc() {
   const styr = r.res.reduce((a, c) => (c.u > a.u ? c : a));
   $('#what').textContent = `${r.what} — styrende: ${styr.navn.toLowerCase()}`;
   $('#checks').innerHTML = r.res.map(c => `<div class="chkrow${c.u > 1 ? ' over' : ''}"><b>${esc(c.navn)}</b><div class="bar"><i style="width:${Math.min(100, (isFinite(c.u) ? c.u : 9) * 100)}%"></i></div><span class="pct num">${!isFinite(c.u) || c.u > 5 ? '>500' : Math.round(c.u * 100)} %</span><div class="detail">${esc(c.tekst)} · ${esc(c.ref)}</div></div>`).join('');
-  $('#fig').innerHTML = r.svg || '';
+  $('#fig').innerHTML = skitse(cur, i, r);
+  last = { i, r };
   $('#warn').textContent = r.adv && r.adv.length ? 'Bemærk: ' + r.adv.join('; ') : '';
   $('#mel').innerHTML = [['K_FI (' + i.cc + ')', f(KFI[i.cc], 1)], ...r.mel].map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
   $('#opg').textContent = opgave(m, i, r);
   $('#msg').textContent = '';
 }
-function opgave(m, i, r) {
-  const linjer = felter(cur).filter(x => x.n && x.n !== 'cc' && (!x.when || x.when(i))).map(x => {
+function inputLinjer(i) {
+  return felter(cur).filter(x => x.n && (!x.when || x.when(i))).map(x => {
     let v = i[x.n];
-    if (x.t === 'chk') { if (!v) return null; return '- ' + x.l; }
+    if (x.t === 'chk') return v ? [x.l, 'ja'] : null;
     if (x.t === 'prof') v = i.serie + ' ' + NAVN[i.serie][v];
     else if (x.t === 'pfprof') v = pfListe(i.serie)[v][0];
     else if (x.t === 'sel') v = (x.opts.find(o => String(o[0]) === String(v)) || [v, v])[1];
     else v = f(v, Number.isInteger(v) ? 0 : 2) + (x.u ? ' ' + x.u : '');
-    return `- ${x.l}: ${v}`;
-  }).filter(Boolean).join('\n');
+    return [x.l.replace(/_/g, ''), String(v)];
+  }).filter(Boolean);
+}
+function opgave(m, i, r) {
+  const linjer = inputLinjer(i).filter(([a]) => a !== 'Konsekvensklasse').map(([a, b]) => `- ${a}: ${b}`).join('\n');
   return `OPGAVE – ${m.titel}
 Regn på: ${r.what}
 
@@ -214,6 +229,41 @@ $('#reset').addEventListener('click', () => { state[cur] = {}; save(); build(); 
 $('#copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('#opg').textContent); $('#msg').textContent = 'Kopieret'; }
   catch (e) { const sel = getSelection(), rg = document.createRange(); rg.selectNodeContents($('#opg')); sel.removeAllRanges(); sel.addRange(rg); $('#msg').textContent = 'Markeret – tryk Ctrl+C'; }
+});
+
+// ---------- PDF ----------
+const KOL = [['projekt', 'Projekt'], ['projektnr', 'Projekt nr.'], ['element', 'Element / emne'], ['udarbejdet', 'Udarbejdet af'], ['kontrolleret', 'Kontrolleret af'], ['godkendt', 'Godkendt af'], ['version', 'Version']];
+let pdfBlob = null, pdfNavn = '';
+function kolVals() { try { return JSON.parse(localStorage.getItem('statik-kolofon')) || {}; } catch (e) { return {}; } }
+$('#pdfknap').addEventListener('click', () => {
+  const k = kolVals();
+  $('#kolf').innerHTML = KOL.map(([n, l]) => `<label>${l}<input name="${n}" value="${esc(k[n] ?? (n === 'version' ? '1' : ''))}"></label>`).join('');
+  pdfBlob = null; $('#pdfgem').disabled = $('#pdfdel').disabled = true;
+  $('#pdfstatus').textContent = window.top !== window.self ? 'I Claude-visningen virker "Gem", men "Del / send på mail" kun i appen fra halilbelek.github.io/statik-lommebog.' : '';
+  $('#pdfdlg').hidden = false; $('#kolf input').focus();
+});
+$('#pdfluk').addEventListener('click', () => ($('#pdfdlg').hidden = true));
+$('#pdfdlg').addEventListener('keydown', e => { if (e.key === 'Escape') $('#pdfdlg').hidden = true; });
+$('#pdflav').addEventListener('click', async () => {
+  const kol = {}; for (const el of $('#kolf').querySelectorAll('input')) kol[el.name] = el.value.trim();
+  try { localStorage.setItem('statik-kolofon', JSON.stringify(kol)); } catch (e) {}
+  const m = MODS[cur], { i, r } = last, nu = new Date();
+  const dato = `${String(nu.getDate()).padStart(2, '0')}.${String(nu.getMonth() + 1).padStart(2, '0')}.${nu.getFullYear()}`;
+  const d = { titel: m.titel, what: r.what, res: r.res, adv: r.adv || [], mel: [['K_FI (' + i.cc + ')', f(KFI[i.cc], 1)], ...r.mel], inputs: inputLinjer(i), svg: skitse(cur, i, r), u: r.u, ok: r.u <= 1, pct: $('#pct').textContent, eftervis: m.eftervis, norm: `DS/EN 1990 DK NA:2024, DS/EN 1991-1-1 DK NA:2024, ${m.norm}`, kol, dato };
+  $('#pdflav').disabled = true;
+  try {
+    pdfBlob = await lavPDF(d, s => ($('#pdfstatus').textContent = s));
+    pdfNavn = `Overslag_${m.titel.split(/[ ,(]/)[0]}_${(kol.projektnr || kol.projekt || 'uden-projekt').replace(/[^A-Za-z0-9ÆØÅæøå_-]+/g, '-')}_${dato.split('.').reverse().join('-')}.pdf`;
+    $('#pdfstatus').textContent = `PDF klar: ${pdfNavn} (${Math.round(pdfBlob.size / 1024)} kB)`;
+    $('#pdfgem').disabled = $('#pdfdel').disabled = false;
+  } catch (e) { $('#pdfstatus').textContent = 'PDF kunne ikke laves: ' + e.message + (navigator.onLine ? '' : ' (første gang kræves internet)'); }
+  $('#pdflav').disabled = false;
+});
+$('#pdfgem').addEventListener('click', async () => { try { const v = await gemFil(pdfBlob, pdfNavn); $('#pdfstatus').textContent = v === 'claude' ? `Gemt: ${pdfNavn}` : `Gemt: ${pdfNavn} (se Overførsler)`; } catch (e) { $('#pdfstatus').textContent = e && e.code === 'declined' ? 'Ikke gemt' : 'Kunne ikke gemme: ' + ((e && (e.message || e.code)) || e); } });
+$('#pdfdel').addEventListener('click', async () => {
+  const kol = kolVals(), emne = `Statisk overslag – ${MODS[cur].titel}${kol.projekt ? ' – ' + kol.projekt : ''}`;
+  try { const v = await delFil(pdfBlob, pdfNavn, emne, `Vedhæftet overslag: ${last.r.what}`); $('#pdfstatus').textContent = v === 'delt' ? 'Delt' : 'PDF gemt – mailprogrammet åbnes, vedhæft filen fra Overførsler'; }
+  catch (e) { if (e.name !== 'AbortError') $('#pdfstatus').textContent = 'Kunne ikke dele: ' + e.message; }
 });
 const legacy = { bjaelke: 'stal-bjaelke', soejle: 'stal-soejle', bolte: 'stal-bolte' };
 function route() { const h = location.hash.slice(1); cur = MODS[h] ? h : legacy[h] || 'stal-bjaelke'; build(); }

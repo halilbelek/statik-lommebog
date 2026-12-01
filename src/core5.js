@@ -287,7 +287,7 @@ function gitterSVG(geo, rG, rS, kfi) {
   const N = rG.Ns.map((n, k) => kfi * n + 1.5 * kfi * rS.Ns[k]), mx = Math.max(...N.map(Math.abs)) || 1;
   const linjer = rG.stang.map((s, k) => `<line x1="${X(geo.N[s.i][0]).toFixed(1)}" y1="${Y(geo.N[s.i][1]).toFixed(1)}" x2="${X(geo.N[s.j][0]).toFixed(1)}" y2="${Y(geo.N[s.j][1]).toFixed(1)}" stroke="${N[k] >= 0 ? '#2e6f8e' : '#c8102e'}" stroke-width="${(1.5 + 5 * Math.abs(N[k]) / mx).toFixed(1)}" stroke-linecap="round"/>`).join('');
   const h = Math.round(58 + H * sy);
-  return `<svg viewBox="0 0 800 ${h}" width="100%" role="img" aria-label="Gitter med stangkræfter">${linjer}<path d="M${X(0)} ${Y(0)} l-8 14 h16z M${X(W)} ${Y(0)} l-8 14 h16z" fill="none" stroke="currentColor"/><text x="20" y="${h - 4}" font-size="12" fill="currentColor">Blå = træk · rød = tryk</text></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 ${h}" width="100%" style="max-height:${h}px" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Gitter med stangkræfter">${linjer}<path d="M${X(0)} ${Y(0)} l-8 14 h16z M${X(W)} ${Y(0)} l-8 14 h16z" fill="none" stroke="currentColor"/><text x="20" y="${h - 4}" font-size="12" fill="currentColor">Blå = træk · rød = tryk</text></svg>`;
 }
 
 if (typeof module !== 'undefined') module.exports = Object.assign(module.exports || {}, { bjaelkeFEM, staalbjaelke, traebjaelke2, betonbjaelke2, gitter, gitterGeo });
