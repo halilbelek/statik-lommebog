@@ -1623,7 +1623,7 @@ function calc() {
   try { r = m.calc(i); } catch (e) { $('#what').textContent = 'Kan ikke regnes med disse værdier'; return; }
   const u = r.u, ok = u <= 1 && isFinite(u);
   $('#pct').textContent = !isFinite(u) || u > 5 ? '>500\u202f%' : Math.round(u * 100) + '\u202f%';
-  $('#verdict').textContent = ok ? 'Holder' : 'Holder ikke';
+  $('#verdict').textContent = ok ? 'Den er ok Habibi' : 'Holder ikke';
   $('#verdict').className = 'verdict ' + (ok ? 'ok' : 'bad');
   $('#ptr').style.left = Math.min(100, (isFinite(u) ? u : 9) / 1.3333 * 100) + '%';
   const styr = r.res.reduce((a, c) => (c.u > a.u ? c : a));
